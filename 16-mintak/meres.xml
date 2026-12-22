@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meres>
+  <szakasz jel="A">
+    <utMeter>100</utMeter>
+    <idoMasodperc>20</idoMasodperc>
+  </szakasz>
+  <szakasz jel="B">
+    <utMeter>120</utMeter>
+    <idoMasodperc>30</idoMasodperc>
+  </szakasz>
+</meres>

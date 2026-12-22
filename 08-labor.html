@@ -1,0 +1,91 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>08 · Grafikus felületek műhelye</title>
+<style>
+*{box-sizing:border-box}body{max-width:920px;margin:auto;padding:16px;background:#eef4f6;color:#19354b;font:17px/1.5 system-ui}a,h2{color:#00685e}h1{font-size:clamp(25px,5vw,39px);line-height:1.15}section{border-radius:16px;background:white;padding:18px;margin:18px 0}h2{font-size:22px;margin:0}button,input,select{font:inherit;padding:8px;border:1px solid #8099a6;border-radius:8px;margin:4px 0;background:white;color:inherit;max-width:100%}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:hover,button[aria-pressed=true],button.main{background:#08695f;color:white}:focus-visible{outline:3px solid #c15100;outline-offset:2px}output{display:block;background:#e6f4f1;padding:12px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere;white-space:pre-wrap}p{margin:10px 0}label{display:inline-block;margin-right:8px}input[type=range]{accent-color:#08695f;vertical-align:middle}nav a{display:inline-block;padding:6px}.row{display:flex;flex-wrap:wrap;gap:6px}#desktop{background:linear-gradient(135deg,#16465a,#09776f);padding:16px;border-radius:12px}#wins{display:flex;gap:12px;min-height:174px}.win{flex:1;background:#f6fafb;border-radius:8px;min-width:0;padding:10px;border:3px solid transparent;overflow-wrap:anywhere}.active{border-color:#ffd780}.win b{display:block}.win input{width:100%}.win button{font-size:15px}#bar button{font-size:15px}#bar{padding-top:10px}.folders{display:grid;grid-template-columns:1fr 1fr;gap:10px}.folders div{background:#edf3f7;padding:12px;border-radius:10px;overflow-wrap:anywhere}.folders b{display:block}.folders div.selected{box-shadow:inset 0 0 0 3px #08746a}#sample{padding:18px;border-radius:8px;overflow-wrap:anywhere;line-height:1.5}#sample span{display:inline-block;border:2px solid currentColor;padding:6px;border-radius:6px}#platform button{flex:auto}@media(max-width:600px){body{padding:8px}section{padding:12px}#wins{flex-direction:column}.folders{grid-template-columns:1fr}#desktop{padding:10px}}
+</style>
+<a href="08-gui.pdf">← 08. fejezet</a><h1>Hat felület, közös feladatok</h1>
+<p>Az alábbi modellek a böngészőlap saját adataival dolgoznak. A gép fájljai és rendszerbeállításai érintetlenek maradnak.</p>
+<nav><a href="#quiz">1. Felületek</a><a href="#focus">2. Ablakok</a><a href="#files">3. Fájlok</a><a href="#vision">4. Olvashatóság</a></nav>
+<section id="quiz"><h2>1. Hogyan végeznéd el?</h2>
+<p>Válassz környezetet, majd keresd meg a hozzá tartozó alapértelmezett műveletet. A mobilos kérdések gesztusvezérlést, iPhone-on Face ID-s modellt feltételeznek.</p>
+<div id="platform" class="row"></div>
+<h3 id="question"></h3><div id="options" class="row"></div><output id="feedback" aria-live="polite"></output>
+<button id="next">Következő feladat →</button> <button id="restart">Pontok törlése</button></section>
+<section id="focus"><h2>2. Ablak, fókusz és mentés</h2>
+<p>Írd át az időpontot a Jegyzetben. Kis méret után állítsd vissza az ablakot, majd hasonlítsd össze a bezárással. A sárga keret és a felirat az aktív ablakot jelzi.</p>
+<div id="desktop"><div id="wins"></div><div id="bar" class="row"></div></div>
+<output id="state" aria-live="polite"></output><button id="resetWindows">Kezdőállapot</button></section>
+<section id="files"><h2>3. Két mappa, egy vágólap</h2>
+<p>Másold a menetrendet a Tanóra mappába, majd helyezd át a fotót. A forrásban a menetrendnek meg kell maradnia. Kattints a fájl nevére a kijelöléshez.</p>
+<div id="cabinet"><div id="panes" class="folders"></div>
+<div class="row"><button id="copy">Másolás</button><button id="cut">Kivágás</button><button id="paste" class="main">Beillesztés</button><button id="undo">Visszavonás</button><button id="resetFiles">Elölről</button></div>
+<output id="clip" aria-live="polite"></output></div></section>
+<section id="vision"><h2>4. Betűméret és kontraszt</h2>
+<label>Betűméret <input id="size" type="range" min="14" max="36" value="18"></label>
+<label>Háttér <select id="theme"><option>Világos</option><option>Sötét</option></select></label>
+<label>Szöveg szürkeértéke <input type="range" id="gray" min="0" max="255" value="85"></label>
+<div id="sample"><b>12A · Fő tér</b><p>Indulás 07:45-kor a 3. megállóból.</p><span>+5 perc késés</span></div>
+<output id="ratio"></output><button id="contrast">Maximális kontraszt</button>
+<small>A modell semleges szürkékkel számol. A kontrasztérték csak a mintára vonatkozik. A betűméretet, a tördelést és a szöveg érthetőségét külön is vizsgáld meg.</small></section>
+<script>
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v
+function button(parent,label,fn,pressed){let b=document.createElement('button');b.textContent=label;b.onclick=fn;if(pressed!==undefined)b.setAttribute('aria-pressed',String(pressed));$(parent).append(b);return b}
+const names=['Windows 11','KDE Plasma','GNOME','macOS','Android','iOS']
+const questions=['Alkalmazás vagy ablak váltása','Fájlkezelő','Keresés vagy alkalmazásindítás']
+const answers=[
+['Alt + Tab','Alt + Tab','Super + Tab','⌘ + Tab','Alulról felhúzás, megtartás, majd elengedés','Alulról középig húzás és megállás'],
+['Fájlkezelő (Win + E)','Dolphin','Fájlok (Nautilus)','Finder','Files by Google vagy gyártói fájlkezelő','Fájlok (Apple)'],
+['Win + S','KRunner: Alt + Szóköz','Super, majd gépelés','Spotlight: ⌘ + Szóköz','Alkalmazáslista keresője, ha elérhető','Kezdőképernyő közepén lefelé húzás']]
+let platform=0,q=0,solved=new Set()
+function quiz(){
+Array.from($('platform').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===platform)))
+put('question',names[platform]+' · '+questions[q]);$('options').replaceChildren()
+let correct=answers[q][platform],alts=[['Caps Lock','Ctrl + P','F5'],['Számológép','Naptár','Óra'],['Ctrl + P','Képernyő zárolása','Hangerő fel']][q]
+let options=q===1?[...new Set(answers[q])]:[correct,...alts]
+if(q!==1){let shift=(platform+q+1)%4;options.push(...options.splice(0,shift))}
+let score=()=>solved.size+'/18 megoldva'
+put('feedback',score())
+options.forEach(a=>button('options',a,()=>{let ok=a===correct;if(ok)solved.add(platform+':'+q);put('feedback',(ok?'Helyes: '+a+' · ':'Próbáld újra. ')+score())}))}
+names.forEach((v,i)=>button('platform',v,()=>{platform=i;quiz()}))
+$('next').onclick=()=>{q=(q+1)%3;if(!q)platform=(platform+1)%6;quiz()};$('restart').onclick=()=>{solved.clear();q=platform=0;quiz()};quiz()
+let windows,active
+function status(msg=''){
+put('state',windows.map((w,i)=>w.name+': '+(w.mode||((i===active)?'aktív':'háttérben'))+(w.text!==w.saved?' · mentetlen':'')).join(' | ')+(msg?'\n'+msg:''))}
+function select(i){active=i;windows.forEach((w,j)=>{if(!w.mode){$('w'+j).classList.toggle('active',i===j);put('title'+j,w.name+(i===j?' · aktív':''))}});status()}
+function show(msg=''){
+$('wins').replaceChildren();$('bar').replaceChildren()
+windows.forEach((w,i)=>{
+button('bar',w.name+(w.mode?' · '+w.mode:''),()=>{w.mode='';active=i;show();$('input'+i).focus()})
+if(w.mode)return
+let div=document.createElement('div');div.id='w'+i;div.className='win';div.innerHTML='<b id="title'+i+'"></b><input id="input'+i+'" aria-label="'+w.name+' szövege">';$('wins').append(div)
+let field=$('input'+i);field.value=w.text;field.onfocus=()=>select(i);field.oninput=()=>{w.text=field.value;status()}
+button(div.id,'Mentés',()=>{select(i);w.saved=w.text;status('A minta mentve a lap memóriájába.')})
+function hide(mode){w.mode=mode;active=windows.findIndex(u=>!u.mode);show()}
+button(div.id,'Kis méret',()=>hide('kis méret'))
+button(div.id,'Bezárás',()=>{select(i);if(w.text===w.saved)return hide('bezárva');status('Mentetlen tartalom. Mentsd, vagy válaszd az elvetést.');if(!$('discard'+i)){let b=button(div.id,'Elvetés és bezárás',()=>{w.text=w.saved;hide('bezárva')});b.id='discard'+i}})
+})
+select(active);status(msg)}
+$('resetWindows').onclick=()=>{windows=['Jegyzet','Üzenet'].map((name,i)=>({name,text:i?'Találkozunk a téren.':'Indulás 07:45',saved:i?'Találkozunk a téren.':'Indulás 07:45',mode:''}));active=0;show()};$('resetWindows').click()
+let folders,selected,folder,clip,undo
+const files=['menetrend.pdf','foto.jpg'],dirs=['Letöltések','Tanóra']
+function cabinet(msg=''){
+$('panes').replaceChildren()
+folders.forEach((list,i)=>{let div=document.createElement('div');div.id='dir'+i;div.className=i===folder?'selected':'';$('panes').append(div)
+button(div.id,dirs[i],()=>{selected=null;folder=i;cabinet()},folder===i)
+list.forEach(v=>{let b=button(div.id,v,()=>{selected=v;folder=i;cabinet()},selected===v&&i===folder);b.style.display='block'})
+if(!list.length)div.append(' (üres)')})
+$('copy').disabled=$('cut').disabled=!selected;$('paste').disabled=!clip;$('undo').disabled=!undo.length
+let win=folders[1].length===2&&folders[0].length===1&&folders[0][0]===files[0]
+put('clip','Aktív mappa: '+dirs[folder]+' · Vágólap: '+(clip?(clip.cut?'kivágás ':'másolás ')+clip.name:'üres')+'\n'+(win?'A feladat sikerült. ':'' )+msg)}
+function copy(cut){clip={cut,name:selected,src:folder};cabinet('Válaszd ki a célmappát a nevével.')}
+$('copy').onclick=()=>copy(false);$('cut').onclick=()=>copy(true)
+$('paste').onclick=()=>{if(folders[folder].includes(clip.name))return cabinet('Itt már van ilyen nevű fájl. Nem történt felülírás.')
+undo.push(folders.map(a=>a.slice()));folders[folder].push(clip.name);if(clip.cut)folders[clip.src]=folders[clip.src].filter(x=>x!==clip.name)
+clip=selected=null;cabinet('Beillesztés kész.')}
+$('undo').onclick=()=>{folders=undo.pop();selected=clip=null;cabinet('Utolsó művelet visszavonva.')}
+$('resetFiles').onclick=()=>{folders=[files.slice(),[]];selected=clip=null;folder=0;undo=[];cabinet()};$('resetFiles').click()
+function vision(){let dark=$('theme').selectedIndex,g=+$('gray').value,c=g/255,l=c<=.04045?c/12.92:((c+.055)/1.055)**2.4,r=dark?(l+.05)/.05:1.05/(l+.05)
+Object.assign($('sample').style,{background:dark?'black':'white',color:'rgb('+g+','+g+','+g+')',fontSize:$('size').value+'px'})
+put('ratio',$('size').value+' px · Szürkeérték: '+g+' · Kontraszt: '+r.toFixed(2).replace('.',',')+' : 1')}
+for(let id of ['size','gray','theme'])$(id).oninput=vision;$('contrast').onclick=()=>{$('gray').value=$('theme').selectedIndex?255:0;vision()};vision()
+</script></html>

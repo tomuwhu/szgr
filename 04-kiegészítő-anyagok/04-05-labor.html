@@ -1,0 +1,41 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04-05 · A rekurzív bejárás</title>
+<style>
+*{box-sizing:border-box}body{max-width:950px;margin:auto;padding:16px;background:#edf3f5;color:#18384b;font:17px/1.5 system-ui}a,h2{color:#00675e}h1{font-size:clamp(25px,5vw,39px);line-height:1.15}section{border-radius:16px;background:white;padding:18px;margin:14px 0;min-width:0}h2{font-size:21px;margin:0}button,input,select{font:inherit;padding:8px;border:1px solid #829ba8;border-radius:8px;margin:4px 0;background:white;color:inherit;max-width:100%}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:hover,button.main{background:#08695f;color:white}output,pre{display:block;background:#e6f4f1;padding:12px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere;white-space:pre-wrap}pre{background:#18384b;color:white}label{display:inline-block;margin-right:8px}main{display:grid;grid-template-columns:1fr 1fr;gap:14px}.line{padding:5px;border-radius:6px;overflow-wrap:anywhere}.active{background:#ffdf91;font-weight:bold}.stack{background:#205775;color:white;text-align:center;padding:7px;margin:4px;border-radius:6px;overflow-wrap:anywhere}.stack:first-child{background:#007569}small{display:block}@media(max-width:680px){body{padding:9px}section{padding:12px}main{display:block}}
+</style>
+<a href="04-05-c-nyelv.pdf">← Jegyzet</a><h1>Merre jár a fájlszámláló?</h1>
+<p>A modell a mellékelt mintafát használja. A böngésző nem olvas a háttértárról. A valódi bejárás sorrendje eltérhet.</p>
+<section><label>Első paraméter <select id="root"></select></label>
+<label>Második paraméter <input id="ext" value="txt" size="8" maxlength="24"></label>
+<pre id="cmd"></pre>
+<button id="prev">← Vissza</button> <button class="main" id="next">Egy lépés</button> <button id="end">Végére</button> <button id="reset">Újrakezdés</button>
+<output id="result" aria-live="polite"></output></section>
+<main><section><h2>Könyvtárfa</h2><div id="tree"></div></section><section><h2>Hívási verem</h2><small>Felül az aktuális bejárás. A számláló minden szinten közös.</small><div id="stack"></div><h2>Megtalált fájlok</h2><div id="hits"></div></section></main>
+<script>
+const $=id=>document.getElementById(id),root={minta:{'ora.txt':null,'terv.pdf.txt':null,'.txt':null,'Képek és ábrák':{'rajz.svg':null,'LEÍRÁS.TXT':null},'archiv.txt':{'2025':{'regi.TxT':null,README:null}}}}
+let dirs=[],events=[],pos
+function draw(t,path='',depth=0){for(let [n,v] of Object.entries(t)){let p=path?path+'/'+n:n,d=document.createElement('div');d.className='line';d.style.paddingLeft=(depth*15+4)+'px';d.textContent=(v?'▾ ':'· ')+n+(v?'/':'');d.dataset.path=p;$('tree').append(d);if(v){dirs.push([p,v]);$('root').add(new Option(p));draw(v,p,depth+1)}}}
+draw(root)
+const lower=s=>s.replace(/[A-Z]/g,c=>c.toLowerCase())
+function restart(){
+let [start,t]=dirs[$('root').selectedIndex],raw=$('ext').value,ext=lower(raw.replace(/^\./,'')),hits=[],stack=[]
+$('cmd').textContent='argc = 3\nargv[0] = fajlszam\nargv[1] = '+start+'\nargv[2] = '+raw
+events=[];pos=0
+function log(p,msg){events.push({p,msg,hits:hits.slice(),stack:stack.slice()})}
+function visit(p,t){stack.push(p);log(p,'Belépés a könyvtárba.')
+for(let [n,v] of Object.entries(t)){let path=p+'/'+n;if(v){visit(path,v);continue}
+let k=n.lastIndexOf('.'),ok=k>0&&lower(n.slice(k+1))===ext
+if(ok)hits.push(path)
+log(path,ok?'Egyezés, a számláló eggyel nő.':'Nincs egyezés.')}
+stack.pop();log(p,'Visszatérés a könyvtárból.')}
+if(!ext||/[.\\/*?]/.test(ext))log('','Hibás kiterjesztés. Kilépési kód: 2.')
+else{visit(start,t);log('','Kész. Kilépési kód: 0.')}show()}
+function show(){let f=events[pos]
+for(let e of $('tree').children)e.classList.toggle('active',e.dataset.path===f.p)
+$('stack').replaceChildren();for(let s of f.stack.slice().reverse()){let d=document.createElement('div');d.className='stack';d.textContent=s;$('stack').append(d)}
+if(!f.stack.length)$('stack').textContent='Üres'
+$('hits').innerText=f.hits.join('\n')||'–'
+$('result').textContent=(pos+1)+'/'+events.length+' · db = '+f.hits.length+' · '+f.msg+'\n'+f.p
+$('prev').disabled=!pos;$('next').disabled=$('end').disabled=pos===events.length-1}
+$('root').onchange=$('ext').oninput=$('reset').onclick=restart;$('next').onclick=()=>{pos++;show()};$('prev').onclick=()=>{pos--;show()};$('end').onclick=()=>{pos=events.length-1;show()};restart()
+</script></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="hu">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jegypénztár • Chrome hibakereső labor</title>
+<link rel="stylesheet" href="stilus.css">
+<script defer src="penztar.js"></script>
+<script defer src="labor.js"></script>
+<main>
+<header>22 &nbsp; / &nbsp; CHROME DEVTOOLS</header>
+<h1>Miért hibás a jegypénztár?</h1>
+<p>Válassz esetet, végezd el a próbát, majd hasonlítsd össze a két állapotot.</p>
+<div class="panel">
+<label for="eset">Vizsgálat</label>
+<select id="eset">
+<option value="cimke">01 · HTML – A címke</option>
+<option value="gomb">02 · HTML – A gomb</option>
+<option value="szin">03 · CSS – Az ár színe</option>
+<option value="meret">04 · CSS – A kilógó jegy</option>
+<option value="tipus" selected>05 · JS – A végösszeg</option>
+<option value="kivetel">06 · JS – A kivétel</option>
+<option value="ido">07 · JS – A késői válasz</option>
+</select>
+<button id="valt" aria-pressed="false">Javított változat</button>
+<button id="alap">Alaphelyzet</button>
+</div>
+<p id="utasitas"></p>
+<article id="keret">
+<div id="jegy">
+<div class="fej"><strong>Planetárium</strong><span>1 200 Ft / fő</span></div>
+<form id="urlap">
+<div class="mezok">
+<label><span>Első csoport</span><input id="elso" type="number" min="0" max="99" required value="2"></label>
+<div><label id="cimke" for="masodik">Második csoport</label><input id="masodik" type="number" min="0" max="99" required value="3"></div>
+</div>
+<div class="sor"><button id="szamol" type="button">Számítás</button><button type="button" id="futas" hidden>Két gyors kérés</button>
+<output id="ar" class="osszeg" aria-live="polite">—</output></div>
+</form>
+</div>
+</article>
+<p id="naplo" role="status"></p>
+<details><summary>Támpont a DevToolshoz</summary><p id="sugo"></p></details>
+</main>
+</html>

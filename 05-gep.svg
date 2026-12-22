@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 410" width="640" height="410" role="img" aria-labelledby="title">
+<title id="title">Függvénygép felső tölcsérrel és alsó kiadóval</title>
+<rect width="640" height="410" rx="22" fill="#f1f6f7"/>
+<g stroke="#16384c" stroke-width="4" stroke-linejoin="round">
+<path d="M238 88H402L351 138V163H289V138Z" fill="#91d2c8"/>
+<rect x="228" y="79" width="184" height="14" rx="7" fill="#fff"/>
+<path d="M269 276V312H371V276" fill="#91d2c8"/>
+<rect x="184" y="151" width="272" height="140" rx="22" fill="#137970"/>
+<rect x="184" y="142" width="272" height="137" rx="22" fill="#1e465a"/>
+<rect x="210" y="180" width="220" height="66" rx="10" fill="#fff"/>
+<rect x="252" y="301" width="136" height="16" rx="8" fill="#16384c"/>
+<rect x="274" y="10" width="92" height="43" rx="10" fill="#ffd283"/>
+<rect x="274" y="348" width="92" height="47" rx="10" fill="#ffd283"/>
+<path d="M320 58V72m-8-8 8 8 8-8M320 321v20m-8-8 8 8 8-8" fill="none"/>
+</g>
+<g fill="#91d2c8"><circle cx="205" cy="162" r="5"/><circle cx="205" cy="259" r="5"/><circle cx="435" cy="162" r="5"/><circle cx="435" cy="259" r="5"/></g>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#16384c" font-weight="bold" font-size="26">
+<text id="input" x="320" y="41">7</text><text id="formula" x="320" y="222">f(x) = 2x + 1</text><text id="output" x="320" y="381">15</text>
+<g font-size="19" text-anchor="start"><text x="34" y="38">Bemenet · x</text><text x="34" y="218">Szabály</text><text x="34" y="378">Kimenet · f(x)</text></g>
+<g font-family="monospace" font-size="22" fill="#08695f"><text id="binIn" x="520" y="39">00000111</text><text id="calc" x="545" y="219">2·7 + 1</text><text id="binOut" x="520" y="379">00001111</text></g></g>
+<path d="M162 32H260M128 211H173M176 371H260M381 32H451M381 371H451" stroke="#7ea2ae" stroke-width="2" stroke-dasharray="5 5"/></svg>

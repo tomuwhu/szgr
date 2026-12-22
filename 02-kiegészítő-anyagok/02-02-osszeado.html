@@ -1,0 +1,53 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitlabor · Teljes összeadó</title>
+<style>
+*{box-sizing:border-box}body{margin:4vh auto;max-width:940px;padding:16px;background:#eff4f5;color:#142e44;font:17px/1.5 system-ui}h1{line-height:1.1}section{padding:18px;background:white;border-radius:14px;margin:14px 0;overflow:auto}button,select{font:inherit;border:1px solid #aac3cc;background:white;color:inherit;padding:5px 10px;border-radius:7px;cursor:pointer;margin:2px}button:hover,button:focus-visible{outline:2px solid #ed922e}table{width:100%;text-align:center;font: bold 18px monospace}td,th{padding:4px}th{text-align:left;font:14px system-ui}td button{width:100%;margin:0;font:inherit}.on{background:#09695e;color:white}td:first-of-type{background:#e2ebf5}tr:last-child{color:#995009}small,b{color:#09695e}.warn{color:#9e3f00}#values{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}article{border-left:4px solid #09695e;padding-left:14px}strong{font-size:22px}summary{cursor:pointer}
+</style><small>02 / 02　 •　 DIGITÁLIS ARITMETIKA</small>
+<h1>Egy összeadó, két értelmezés</h1>
+<label>Szóhossz <select id="width"><option>4</option><option selected>8</option></select></label>
+<label>Művelet <select id="op"><option value="0">A + B</option><option value="1">A − B</option></select></label>
+<section><b>Határesetek</b> <span id="cases"></span>
+<p>Kattints az A és B bitekre. Az átvitel jobbról balra halad. A kék oszlop a legnagyobb helyi érték.</p><table id="grid"></table></section>
+<section id="values" aria-live="polite"></section>
+<section><details open><summary>Egy teljes összeadó belseje</summary>
+<label>Bitindex <select id="idx"></select></label><p id="desc"></p></details></section>
+<script>
+const el=id=>document.getElementById(id);
+let a=255,b=1;
+function circuit(a,b,n,m){
+ let c=m,r=0,steps=[];
+ for(let i=0;i<n;i++){
+  const x=a>>i&1,y=b>>i&1,z=y^m,p=x^z,g=x&z,s=p^c,out=g|(p&c);
+  steps.push({i,x,y,z,c,p,g,s,out});
+  r|=s<<i;c=out;
+ }
+ return {steps,r,C:c,V:c^steps[n-1].c};
+}
+function draw(){
+ const n=+el('width').value,M=2**n,m=+el('op').value;
+ a&=M-1;b&=M-1;
+ const {steps,r,C,V}=circuit(a,b,n,m);
+ const signed=x=>x>=M/2?x-M:x;
+ const rows={i:'Index',x:'A',y:'B',z:'B ⊕ mód',c:'Bejövő',s:'Eredmény',out:'Kimenő'};
+ el('grid').innerHTML=Object.entries(rows).map(([k,label])=>'<tr><th>'+label+'</th>'+steps.slice().reverse().map(t=>'<td>'+('xy'.includes(k)?'<button aria-label="'+label+' bit '+t.i+'" aria-pressed="'+!!t[k]+'" class="'+(t[k]?'on':'')+'" onclick="flipBit(this,\''+k+'\','+t.i+')">'+t[k]+'</button>':t[k])+'</td>').join('')+'</tr>').join('');
+ el('values').innerHTML=[false,true].map(sign=>{
+ const [x,y,z]=[a,b,r].map(t=>sign?signed(t):t),val=m?x-y:x+y;
+ return '<article><b>'+(sign?'Kettes komplemens':'Előjel nélkül')+'</b><br><strong>'+x+(m?' − ':' + ')+(y<0?'('+y+')':y)+' = '+val+'</strong><br>Tárolt érték <b>'+z+'</b><br>'+(sign?'V = '+V:'C = '+C+(m?' · kölcsön = '+(1-C):''))+' · '+(val===z?'pontos':'<b class="warn">tartományon kívül</b>')+'</article>';
+ }).join('');
+ const t=steps[+el('idx').value];
+ el('desc').textContent='P = '+t.x+' ⊕ '+t.z+' = '+t.p+'　 G = '+t.x+' ∧ '+t.z+' = '+t.g+'　 S = '+t.p+' ⊕ '+t.c+' = '+t.s+'　 Cki = '+t.g+' ∨ ('+t.p+' ∧ '+t.c+') = '+t.out;
+}
+function flipBit(btn,k,i){const label=btn.getAttribute('aria-label');if(k==='x')a^=1<<i;else b^=1<<i;draw();document.querySelector('[aria-label="'+label+'"]').focus()}
+function init(){
+ const n=+el('width').value,M=2**n;
+ el('idx').innerHTML=Array.from({length:n},(_,i)=>'<option>'+i+'</option>').join('');
+ el('idx').value=n-1;
+ el('cases').replaceChildren();
+ for(const [x,y,m] of [[M-1,1,0],[M/2-1,1,0],[M/2,M/2,0],[0,1,1],[M/2,1,1]]){
+ let btn=document.createElement('button');btn.textContent=x+(m?' − ':' + ')+y;
+ btn.onclick=()=>{a=x;b=y;el('op').value=m;draw()};el('cases').append(btn);
+ }
+ draw();
+}
+el('width').onchange=init;el('idx').onchange=el('op').onchange=draw;init();
+</script></html>

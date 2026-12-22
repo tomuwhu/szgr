@@ -1,0 +1,77 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06 · Operációsrendszer-labor</title>
+<style>
+*{box-sizing:border-box}body{max-width:980px;margin:auto;padding:16px;background:#eff4f5;color:#18384b;font:17px/1.5 system-ui}a,h2{color:#00675e}h1{font-size:clamp(26px,5vw,39px);line-height:1.15}section{border-radius:16px;background:white;padding:20px;margin:18px 0}h2{font-size:22px;margin:0}button,input,select{font:inherit;padding:8px;border:1px solid #829ba8;border-radius:8px;margin:4px 0;background:white;color:inherit;max-width:100%}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:hover,button.main{background:#08695f;color:white}output{display:block;background:#e6f4f1;padding:12px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere;white-space:pre-wrap}output.warn{background:#fff0cd}p{margin:10px 0}label{display:inline-block;margin-right:8px}input[type=range]{accent-color:#08695f;vertical-align:middle}small{display:block}.lane{display:grid;gap:3px;margin:6px 0}.lane span,.lane b{text-align:center;border-radius:5px;font:600 15px/38px system-ui;background:#edf2f4}.lane .A{background:#155470;color:white}.lane .B{background:#007569;color:white}.lane .io{background:#ffde93}.lane .hot{box-shadow:inset 0 0 0 3px #ba5700}.lane .late{background:#a63138;color:white}nav a{display:inline-block;padding:6px}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:7px;border-bottom:1px solid #ccdade}tr.active{background:#fff1ca}#history{overflow-wrap:anywhere}@media(max-width:600px){body{padding:8px;font-size:16px}section{padding:12px}.lane{gap:1px}.lane span,.lane b{font-size:12px}td,th{padding:4px}}
+</style>
+<a href="06-operacios-rendszerek.pdf">← 06. fejezet</a><h1>Ki használja most a gépet?</h1>
+<nav><a href="#cpu">1. CPU és I/O</a><a href="#ram">2. Memória</a><a href="#file">3. Fájlhozzáférés</a><a href="#time">4. Határidő</a></nav>
+<section id="cpu"><h2>1. Egy processzormag, két munka</h2>
+<p>A két egységig számol, adatot olvas, majd még egy egységig számol. B négy egységnyi számítást kér. Mindkét munka a 0. időpontban érkezik.</p>
+<label>Szabály <select id="policy"><option>A várakozásakor B dolgozhat</option><option>Előbb A teljesen befejeződik</option></select></label>
+<label>Olvasás <input id="delay" type="range" min="1" max="8" value="4"><b id="duration"></b></label>
+<div id="chart"></div>
+<button id="step" class="main">Egy időegység</button> <button id="all">Befejezés</button> <button id="reset">Újrakezdés</button>
+<output id="stats" aria-live="polite"></output>
+<small>Balról jobbra halad az idő. Az első cella a [0, 1) időszak. A és B a futó munkák, az „–” üresjárat, az „O” az olvasás. A váltás idejét elhanyagoljuk. Ha A újra kész, elsőbbséget kap.</small></section>
+<section id="ram"><h2>2. Azonos cím, másik adat</h2><p>A virtuális címek 0 és 15 közé esnek. Egy lap négy bájt. A fizikai memória hat keretből áll.</p>
+<label>Folyamat <select id="proc"><option>A</option><option>B</option></select></label>
+<label>Cím <input type="range" id="addr" min="0" max="15" value="6"> <b id="va"></b></label>
+<label><input id="share" type="checkbox"> Az 1. lap közös</label>
+<table><thead><tr><th>Lap</th><th>Címek</th><th>A kerete</th><th>B kerete</th></tr></thead><tbody id="pages"></tbody></table>
+<div id="memory"></div><output id="translation"></output><small>„–” jelöli a le nem képezett lapot. A modellben ez érvénytelen hozzáférés. A keretek számozása nullától indul.</small></section>
+<section id="file"><h2>3. Ki módosíthatja a menetrendet?</h2>
+<p>Egy már létező fájlon háromféle műveletet vizsgálunk. A tulajdonos Anna, a szerkesztőcsoport tagja Béla, a többi felhasználót Csilla képviseli.</p>
+<label>Felhasználó <select id="who"><option>Anna</option><option>Béla</option><option>Csilla</option></select></label>
+<label>Művelet <select id="op"><option>Olvasás</option><option>Írás</option><option>Végrehajtás</option></select></label>
+<table><thead><tr><th>Osztály</th><th>r</th><th>w</th><th>x</th></tr></thead><tbody id="rights"></tbody></table>
+<label><input type="checkbox" id="group"> Anna is csoporttag</label>
+<output id="access"></output><button id="defaults">Alaphelyzet</button>
+<p>Egyszerűsített Unix-jogosultságok. A könyvtár elérhető, nincs külön ACL, kivételes jogosultság vagy további korlátozás. Csak az engedélybitet vizsgáljuk, a fájl tényleges futtathatóságát nem.</p></section>
+<section id="time"><h2>4. Megérkezik-e időben a válasz?</h2>
+<p>Egy érzékelő feladata öt időegység alatt kér választ. A háttérmunka már foglalja a processzort. Mindkét munka időigénye egész szám.</p>
+<label>Hátralévő háttérmunka <input type="range" id="bg" min="1" max="8" value="4"> <b id="bgnum"></b></label>
+<label>Érzékelő számítása <input type="range" id="cost" min="1" max="7" value="2"> <b id="num"></b></label>
+<label><input type="checkbox" id="preempt"> Az érzékelő azonnal megszakíthatja a háttérmunkát</label>
+<div id="timeline"></div><output id="deadline"></output>
+<small>H = háttérmunka, É = érzékelő. A piros cellák a későn végzett érzékelőmunkát mutatják. A modellben a megszakítás és a váltás időigénye nulla. Egyetlen futás eredménye nem garantálja az összes későbbi határidőt.</small></section>
+<script>
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v
+function lane(name,cells){return '<b>'+name+'</b><div class="lane" style="grid-template-columns:repeat('+cells.length+',minmax(0,1fr))">'+cells.map(([c,k])=>'<span class="'+k+'">'+c+'</span>').join('')+'</div>'}
+let pos,seq,d
+function reset(){
+d=+$('delay').value;put('duration',d);pos=0;seq='AA'
+let b=4;for(let i=0;i<d;i++){if(!$('policy').selectedIndex&&b){seq+='B';b--}else seq+='–'}
+seq+='A'+'B'.repeat(b);paint()}
+function paint(){
+let line=Array.from(seq,(c,i)=>i>=pos?['·','']:[c,c])
+let io=Array.from(seq,(_,i)=>i>=pos?['·','']:i>=2&&i<2+d?['O','io']:['–',''])
+$('chart').innerHTML=lane('CPU',line)+lane('Eszköz',io)
+let used=seq.slice(0,pos).replaceAll('–','').length
+put('stats','Eltelt idő: '+pos+' · Hasznos CPU-idő: '+used+' · Kihasználtság: '+(pos?(100*used/pos).toFixed(1).replace('.',',')+'%':'–')+'\n'+['A','B'].map(c=>c+': '+(pos>seq.lastIndexOf(c)?'kész (t = '+(seq.lastIndexOf(c)+1)+')':seq[pos]===c?'futás következik':c==='A'&&pos>=2&&pos<2+d?'olvasásra vár':'futásra kész')).join(' · '))
+$('all').disabled=$('step').disabled=pos>=seq.length}
+$('delay').oninput=$('policy').onchange=$('reset').onclick=reset;$('all').onclick=()=>{pos=seq.length;paint()};$('step').onclick=()=>{pos++;paint()};reset()
+function memory(){
+let v=+$('addr').value,p=Math.floor(v/4),r=v%4,rows=[[3,1],[4,$('share').checked?4:2],[0,5],[null,null]],f=rows[p][$('proc').selectedIndex];put('va',v)
+$('pages').innerHTML=rows.map(([a,b],i)=>'<tr class="'+(i===p?'active':'')+'"><th>'+i+'</th><td>'+4*i+'–'+(4*i+3)+'</td><td>'+(a??'–')+'</td><td>'+(b??'–')+'</td></tr>').join('')
+$('memory').innerHTML=lane('Fizikai keretek',Array.from({length:6},(_,i)=>[i,f===i?'A':'']))
+put('translation','Lap: '+p+' · Eltolás: '+r+' · '+(f===null?'Érvénytelen cím.':'Fizikai cím: '+f+' × 4 + '+r+' = '+(4*f+r)))
+$('translation').className=f===null?'warn':''}
+for(let id of ['proc','addr','share'])$(id).oninput=memory;memory()
+const classes=['Tulajdonos','Csoport','Egyéb']
+function defaults(){
+$('who').selectedIndex=1;$('op').selectedIndex=1;$('group').checked=false
+$('rights').innerHTML=classes.map((s,i)=>'<tr><th>'+s+'</th>'+['Olvasás','Írás','Végrehajtás'].map((a,j)=>'<td><input type="checkbox" aria-label="'+s+' '+a+'" id="r'+i+j+'" '+(i+j<2?'checked':'')+'></td>').join('')+'</tr>').join('');access()}
+function access(){
+let i=$('who').selectedIndex,j=$('op').selectedIndex,ok=$('r'+i+j).checked
+Array.from($('rights').rows).forEach((row,k)=>row.className=i===k?'active':'')
+let code=classes.map((_,k)=>[4,2,1].reduce((a,v,l)=>a+($('r'+k+l).checked?v:0),0)).join('')
+put('access',code+' · '+classes[i]+' · '+(ok?'Engedélyezett':'Megtagadva')+(i===0&&$('group').checked?' · A tulajdonosi sor dönt, a csoportbit nem adódik hozzá.':''));$('access').className=ok?'':'warn'}
+$('file').onchange=access;$('defaults').onclick=defaults;defaults()
+function time(){
+let h=+$('bg').value,c=+$('cost').value,p=$('preempt').checked,t=p?c:h+c,s='H'.repeat(h),a='É'.repeat(c),str=(p?a+s:s+a).padEnd(5,'–')
+put('num',c);put('bgnum',h)
+$('timeline').innerHTML=lane('Időszak vége',Array.from(str,(_,i)=>[i+1,i===4?'hot':'']))+lane('CPU',Array.from(str,(v,i)=>[v,v==='É'?(i>=5?'late':'B'):v==='H'?'A':'']))
+put('deadline','Válaszidő: '+t+' · '+(t>5?'Késés: '+(t-5):'Határidő teljesült. Tartalék: '+(5-t)))
+$('deadline').className=t>5?'warn':''}
+for(let id of ['bg','cost','preempt'])$(id).oninput=time;time()
+</script></html>

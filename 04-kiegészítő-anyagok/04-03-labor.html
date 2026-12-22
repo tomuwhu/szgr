@@ -1,0 +1,84 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04-03 · Rendezési labor</title>
+<style>
+*{box-sizing:border-box}body{max-width:920px;margin:auto;padding:16px;background:#edf3f5;color:#18384b;font:17px/1.5 system-ui}a,h2{color:#00675e}h1{font-size:clamp(26px,5vw,39px);line-height:1.15}section{border-radius:16px;background:white;padding:18px;margin:18px 0}h2{font-size:21px;margin:0}button,input,select{font:inherit;padding:8px;border:1px solid #829ba8;border-radius:8px;margin:4px 0;background:white;color:inherit;max-width:100%}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:hover,button.main{background:#08695f;color:white}output{display:block;background:#e6f4f1;padding:12px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere;white-space:pre-wrap}p{margin:10px 0}label{display:inline-block;margin-right:8px}input[type=range]{accent-color:#08695f;vertical-align:middle}nav a{display:inline-block;padding:6px}.row{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}.row span{background:#e8eff4;text-align:center;padding:5px;border-radius:6px;min-width:36px;flex:1}.row small{display:block;font-size:12px}.row .done{background:#b4e5cf}.row .hit{box-shadow:inset 0 0 0 3px #bc6700}svg{display:block;width:100%;max-height:300px}i{display:block;background:#00736c;height:9px;margin:5px 0 10px;border-radius:6px}#treeview{max-width:700px;margin:auto}#queue{overflow-wrap:anywhere}@media(max-width:600px){body{padding:9px}section{padding:12px}}
+</style>
+<a href="04-03-rendezes.pdf">← Jegyzet</a><h1>Növekedés, rendezés és kupac</h1>
+<nav><a href="#growth">1. Növekedés</a><a href="#sort">2. Rendezés</a><a href="#heap">3. Kupac</a><a href="#printer">4. Prioritási sor</a></nav>
+<section id="growth"><h2>1. Mi történik kétszeres méretnél?</h2>
+<label>n = 2 hatványa <input type="range" min="1" max="16" id="power" value="10"></label>
+<div id="bars"></div><small>A sáv hossza a függvényérték kettes alapú logaritmusával arányos, közös skálán. A nyíl utáni szám a kétszeres bemenethez tartozik.</small></section>
+<section id="sort"><h2>2. Két rendezés ugyanazon a bemeneten</h2>
+<p>Adj meg 1–15 egész számot 0 és 99 között, szóközzel vagy vesszővel elválasztva.</p>
+<input id="list" aria-label="Bemeneti tömb" value="4 1 3 2" size="31">
+<select id="type" aria-label="Algoritmus"><option value="buborek">Buborékrendezés</option><option value="kupac">Kupacrendezés</option></select>
+<div><button id="asc">Növekvő</button> <button id="desc">Csökkenő</button> <button id="slow">Kicsi a végén</button> <button id="mix">Véletlen</button></div>
+<div id="cells" class="row"></div><div id="sorttree"></div>
+<button id="back">← Vissza</button> <button id="next" class="main">Lépés →</button> <button id="end">Végére</button> <button id="start">Elölről</button>
+<output id="report" aria-live="polite"></output><small>Felül az index, alul az érték. A narancssárga keret a vizsgált pár, a zöld háttér a végleges hely. A fa a még aktív tömbrészt mutatja.</small>
+<output id="both"></output></section>
+<section id="heap"><h2>3. Egy kupac két ábrázolása</h2>
+<p>A tömb és a hivatkozásokkal összekötött fa külön fut. A fa csomópontjainak kiválasztásával követheted az elérési utat.</p>
+<label>Kulcs <input id="key" type="number" min="0" max="99" value="10"></label>
+<button id="insert" class="main">Beszúrás</button> <button id="pop">Maximum kivétele</button> <button id="reset">Alaphelyzet</button>
+<div id="treeview"><div id="array" class="row"></div><div id="tree"></div></div>
+<label>Csomópont (1-től) <select id="pick"></select></label>
+<output id="path"></output><output id="check" aria-live="polite"></output></section>
+<section id="printer"><h2>4. A nyomtató várólistája</h2>
+<p>Nagyobb prioritás előbb indul. Egyezéskor a korábban érkező munka nyer. Egy indítás egy teljes munkát fogyaszt el.</p>
+<label>Név <input id="job" maxlength="24" size="12" value="D"></label>
+<label>Prioritás <select id="priority"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<button id="add">Sorba állítás</button> <button id="take" class="main">Következő indítása</button> <button id="again">Alaphelyzet</button>
+<output id="queue" aria-live="polite"></output></section>
+<script src="04-03-algoritmusok.js"></script><script>
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v
+function growth(){let p=+$('power').value,n=2**p
+$('bars').innerHTML='n = '+n+' → '+(2*n)+'<br>'+[['log₂ n',p,p+1],['n',n,2*n],['n log₂ n',n*p,2*n*(p+1)],['n²',n*n,4*n*n]].map(([s,x,y])=>s+': '+x+' → '+y+' ('+(y/x).toFixed(2).replace('.',',')+'×)<i style="width:'+100*Math.log2(x)/34+'%"></i>').join('')}
+$('power').oninput=growth;growth()
+function cells(a,end=a.length,h=[]){return a.map((v,i)=>'<span class="'+(i>=end?'done ':'')+(h.includes(i)?'hit':'')+'"><small>'+i+'</small><b>'+v+'</b></span>').join('')}
+function tree(a,h=[],click=false){
+if(!a.length)return ''
+let pos=i=>{let l=Math.floor(Math.log2(i+1)),w=2**l;return [480*(i+1.5-w)/w,22+l*56]}
+let svg='<svg viewBox="0 0 480 '+(44+56*Math.floor(Math.log2(a.length)))+'" role="img" aria-label="Bináris fa">'
+for(let i=1;i<a.length;i++){let [x,y]=pos(i),[u,v]=pos((i-1)>>1);svg+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="#8ba8b5" stroke-width="2"/>'}
+return svg+a.map((v,i)=>'<g transform="translate('+pos(i).join(' ')+')" '+(click?'style="cursor:pointer" onclick="choose('+(i+1)+')"':'')+'><circle r="19" fill="'+(h.includes(i)?'#ffd380':'#d0eee9')+'" stroke="#17675e"/><text font-size="17" y="6" fill="#16364b" text-anchor="middle">'+v+'</text></g>').join('')+'</svg>'}
+let frames,idx
+function render(){
+let f=frames[idx];$('back').disabled=!idx;$('next').disabled=$('end').disabled=idx>=frames.length-1
+$('cells').innerHTML=f?cells(f.a,f.veg,[f.i,f.j]):''
+$('sorttree').innerHTML=f&&$('type').selectedIndex?tree(f.a.slice(0,f.veg),[f.i,f.j]):''
+put('report',f?idx+'/'+(frames.length-1)+' · '+f.esemeny+' · Összehasonlítás: '+f.hasonlitas+' · Csere: '+f.csere:'Ellenőrizd a számokat és az elemszámot.')}
+function start(){
+frames=[];idx=0;let a=$('list').value.trim().split(/[ ,]+/)
+put('both','')
+if(a.length<=15&&a.every(x=>/^\d{1,2}$/.test(x))){a=a.map(Number)
+rendez(a.slice(),$('type').value,f=>frames.push(f))
+put('both',['buborek','kupac'].map((t,i)=>{let r=rendez(a.slice(),t);return (i?'Kupac':'Buborék')+': '+r.hasonlitas+' összehasonlítás, '+r.csere+' csere'}).join('\n'))}
+render()}
+$('list').oninput=$('type').onchange=$('start').onclick=start
+$('back').onclick=()=>{idx--;render()};$('next').onclick=()=>{idx++;render()};$('end').onclick=()=>{idx=frames.length-1;render()}
+function set(a){$('list').value=a.join(' ');start()}
+$('asc').onclick=()=>set([1,2,3,4,5,6,7,8]);$('desc').onclick=()=>set([8,7,6,5,4,3,2,1]);$('slow').onclick=()=>set([2,3,4,5,6,7,8,1]);$('mix').onclick=()=>set(Array.from({length:8},()=>Math.floor(100*Math.random())));start()
+let h,l
+function choose(k){
+$('pick').value=k;let path=[],p=k
+while(p){path.unshift(p-1);p=Math.floor(p/2)}
+let a=Array.from({length:l.meret},(_,i)=>l.hely(i+1).kulcs)
+$('tree').innerHTML=tree(a,path,true);$('array').innerHTML=cells(h.a,h.meret,path)
+put('path',k?k+' = '+k.toString(2)+'₂ · Gyökér'+[...k.toString(2).slice(1)].map(v=>v==='0'?' → bal':' → jobb').join('')+' · Tömbindex: '+(k-1):'Üres kupac.')}
+function refresh(msg){
+$('pick').replaceChildren();h.a.forEach((v,i)=>$('pick').add(new Option(i+1,i+1)))
+$('insert').disabled=h.meret>=15;$('pop').disabled=$('pick').disabled=!h.meret
+choose(h.meret);put('check',msg+' · '+(h.meret===l.meret&&h.a.every((v,i)=>l.hely(i+1).kulcs===v)?'A két tárolás egyezik.':'Eltérés!'))}
+$('pick').onchange=()=>choose(+$('pick').value)
+$('reset').onclick=()=>{h=new TombKupac();l=new LancoltKupac();for(let x of [9,7,8,2,4,5]){h.betesz(x);l.betesz(x)}refresh('Kezdőállapot')}
+$('insert').onclick=()=>{let x=$('key').valueAsNumber;if(!Number.isInteger(x)||x<0||x>99)return put('check','0 és 99 közötti egész kell.');h.betesz(x);l.betesz(x);refresh('Beszúrva: '+x)}
+$('pop').onclick=()=>{let x=h.kivesz(),y=l.kivesz();refresh('Kivett értékek: '+x+' és '+y)};$('reset').click()
+let q,waiting,done
+function print(){let label=j=>j.nev+' ('+j.prioritas+', #'+j.sorszam+')'
+put('queue','Érkezési sorrendben vár: '+(waiting.map(label).join(', ')||'–')+'\nKövetkező: '+(q.meret?label(q.kovetkezo()):'–')+'\nElindult: '+(done.join(' → ')||'–'));$('take').disabled=!q.meret}
+function add(nev,prioritas){q.felvesz(nev,prioritas);waiting.push({nev,prioritas,sorszam:waiting.length+done.length});print()}
+$('again').onclick=()=>{q=nyomtato();waiting=[];done=[];add('A',1);add('B',3);add('C',3)}
+$('add').onclick=()=>{if($('job').value.trim())add($('job').value.trim(),+$('priority').value)}
+$('take').onclick=()=>{let x=q.indit();waiting=waiting.filter(j=>j.sorszam!==x.sorszam);done.push(x.nev);print()};$('again').click()
+</script></html>

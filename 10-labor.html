@@ -1,0 +1,102 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10 · Ütemezési labor</title>
+<style>
+*{box-sizing:border-box}body{max-width:950px;margin:auto;padding:16px;background:#edf3f5;color:#18384b;font:17px/1.5 system-ui}a,h2{color:#00675e}h1{font-size:clamp(25px,5vw,39px);line-height:1.15}section{border-radius:16px;background:white;padding:18px;margin:18px 0;min-width:0}h2{font-size:22px;margin:0}button,input,select{font:inherit;padding:8px;border:1px solid #829ba8;border-radius:8px;margin:4px 0;background:white;color:inherit;max-width:100%}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:hover,button.main{background:#08695f;color:white}output{display:block;background:#e6f4f1;padding:12px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere;white-space:pre-wrap}p{margin:10px 0}label{display:inline-block;margin-right:8px}nav a{display:inline-block;padding:6px}table{width:100%;border-collapse:collapse;font-size:16px;text-align:center}td,th{padding:7px;border-bottom:1px solid #c9dbe0}th{background:#e5f1f3}input[type=number]{width:65px}small{display:block}.row{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}.row span{background:#e8eff4;text-align:center;padding:6px;border-radius:6px;min-width:32px;flex:auto}.row .on,.warn{background:#ffdf91}.lane{display:grid;grid-template-columns:repeat(auto-fit,minmax(34px,1fr));gap:3px;margin:12px 0}.lane span{text-align:center;border-radius:6px;background:#edf1f3;line-height:1.6}.lane b{display:block;color:white;background:#566575;border-radius:4px}.lane .A{background:#18537a}.lane .B{background:#007262}.lane .C{background:#944819}.lane .D{background:#6b4795}.scroll{overflow:auto}#panel,#safety,#states{padding:6px;background:white}tr.sel{background:#fff1cd}@media(max-width:600px){body{padding:8px}section{padding:12px}td,th{font-size:14px;padding:4px}input[type=number]{width:52px}}
+</style>
+<a href="10-folyamatok.pdf">← Jegyzet</a><h1>Ki futhat, kinek kell várnia?</h1>
+<p>Az időegység a modellben szabadon választott. A szimulátorok csak a böngészőlap adatait változtatják.</p>
+<nav><a href="#life">1. Állapotok</a><a href="#race">2. Szálak</a><a href="#cpu">3. Ütemezés</a><a href="#bank">4. Bankáralgoritmus</a></nav>
+<section id="life"><h2>1. A végrehajtás állapotai</h2>
+<p>Kövesd egyetlen szál életútját. Minden gomb egy eseményt jelent, csak a megengedett átmenetek választhatók.</p>
+<div id="states"><div id="state" class="row"></div><output id="event" aria-live="polite"></output></div><div id="actions"></div><button id="restart">Újrakezdés</button></section>
+<section id="race"><h2>2. Két növelés, egy számláló</h2>
+<p>A közös változó értéke kezdetben 7. A két szál külön olvas, a saját példányát növeli, majd visszaírja. A gombokkal te választod a lépések sorrendjét.</p>
+<label><input id="lock" type="checkbox"> Kölcsönös kizárás az olvasástól a visszaírásig</label>
+<div><button id="left">A lép</button> <button id="right">B lép</button> <button id="alternate">Váltakozó próba</button> <button id="reset">Alaphelyzet</button></div>
+<output id="counter" aria-live="polite"></output><div id="history"></div><small>A zárolás átállítása új próbát indít. A modell oszthatatlan elemi lépéseket és közös sorrendet feltételez.</small></section>
+<section id="cpu"><h2>3. Öt CPU-ütemező összehasonlítása</h2>
+<p>Egy mag, négy feladat, feladatonként egy CPU-szakasz. Nincs I/O és váltási költség. Az érkezés 0–12, a futásigény 1–12, a prioritás 1–9 egész lehet. A kisebb prioritásszám az erősebb.</p>
+<table><thead><tr><th>Feladat</th><th>Érkezés</th><th>CPU-igény</th><th>Prioritás</th></tr></thead><tbody id="jobs"></tbody></table>
+<label>Eljárás <select id="method"><option>FCFS</option><option>SJF</option><option>SRTF</option><option>Prioritás (nem megszakító)</option><option selected>Round Robin</option></select></label>
+<label>Kvantum <input type="number" id="quantum" min="1" max="12" value="2"></label>
+<div><button id="prev">← Vissza</button> <button class="main" id="next">Egy időegység</button> <button id="finish">Végére</button> <button id="start">Elölről</button> <button id="defaults">Alapadatok</button></div>
+<div id="panel"><div id="gantt" class="lane"></div><output id="progress" aria-live="polite"></output>
+<div class="scroll"><table><thead><tr><th>Feladat</th><th>Első indulás</th><th>Befejezés</th><th>Várakozás</th><th>Átfutás</th><th>Válasz</th></tr></thead><tbody id="metrics"></tbody></table></div></div>
+<small>A cella fölötti szám az intervallum kezdete. A „–” üresjárat. A táblázat csak a már ismert értékeket írja ki. A várakozás a befejezéskor jelenik meg.</small>
+<h3>A teljes futások átlagai</h3><div class="scroll"><table><thead><tr><th>Algoritmus</th><th>Várakozás</th><th>Átfutás</th><th>Válasz</th><th>Váltás</th></tr></thead><tbody id="summary"></tbody></table></div>
+<small>Azonos rangnál a korábban érkező, majd a kisebb betűjel nyer. Round Robinnál a kvantum végén érkezők a visszaálló feladat elé kerülnek. Váltásnak csak két közvetlenül egymást követő különböző feladatot számolunk.</small></section>
+<section id="bank"><h2>4. Kiadjuk az utolsó szabad egységet?</h2>
+<p>Három folyamat osztozik három X és három Y egységen. A próba mindig az eredeti állapotból indul. A táblázat az ideiglenes kiosztást mutatja, ha a kérés megengedett.</p>
+<label>Kérő <select id="who"><option>A</option><option>B</option><option selected>C</option></select></label>
+<label>X <input id="x" type="number" min="0" max="3" value="1"></label>
+<label>Y <input id="y" type="number" min="0" max="3" value="0"></label>
+<div><button id="zero">Eredeti állapot</button> <button id="safe">B kér (1, 0)</button> <button id="unsafe">C kér (1, 0)</button></div>
+<div id="safety"><table><thead><tr><th>Folyamat</th><th>Maximum</th><th>Kiosztva</th><th>Hátralévő igény</th></tr></thead><tbody id="matrix"></tbody></table><output id="decision" aria-live="polite"></output></div>
+<small>A vizsgálat elméletben befejezi mindazokat a folyamatokat, amelyek teljes hátralévő igénye kielégíthető. A visszaadott egységekkel folytatja a keresést. A nem biztonságos állapot még nem bizonyított holtpont.</small></section>
+<script>
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v,names='ABCD',cells=a=>a.map(v=>'<td>'+v+'</td>').join('')
+const labels=['Új','Futásra kész','Fut','Várakozik','Befejeződött'],edges=[[0,1,'Befogadás'],[1,2,'CPU-t kap'],[2,1,'Kvantum lejár'],[2,3,'Blokkoló olvasás'],[3,1,'Adat megérkezik'],[2,4,'Kilépés']]
+let state,trace
+function life(){ $('state').innerHTML=labels.map((n,i)=>'<span class="'+(i===state?'on':'')+'">'+n+'</span>').join('')
+put('event',trace.slice(-6).join(' → '));$('actions').replaceChildren()
+for(let [s,t,label] of edges){let b=document.createElement('button');b.textContent=label;b.disabled=state!==s;b.onclick=()=>{state=t;trace.push(labels[t]);life()};$('actions').append(b)}}
+$('restart').onclick=()=>{state=0;trace=['Új'];life()};$('restart').click()
+let pc,local,val,owner,log
+function race(){for(let i=0;i<2;i++)$(i?'right':'left').disabled=pc[i]===3||(owner!==null&&owner!==i)
+put('counter','Közös: '+val+' · A: '+(local[0]??'–')+' · B: '+(local[1]??'–')+' · Zár: '+(owner===null?'szabad':names[owner])+(pc.every(p=>p===3)?(val===9?' · Mindkét növelés megmaradt.':' · Egy növelés elveszett.'):''))
+$('history').innerHTML=log.join('<br>')}
+function tick(i){if(pc[i]===3||owner!==null&&owner!==i)return
+let p=pc[i]++;if(!p){local[i]=val;if($('lock').checked)owner=i}else if(p===1)local[i]++;else{val=local[i];owner=null}
+log.push(names[i]+' · '+['olvas','helyben növel','visszaír'][p]+' → '+local[i]);race()}
+function reset(){pc=[0,0];local=[null,null];val=7;owner=null;log=[];race()}
+$('left').onclick=()=>tick(0);$('right').onclick=()=>tick(1);$('lock').onchange=$('reset').onclick=reset;$('alternate').onclick=()=>{reset();for(let i=0;i<6;i++)tick(owner??(i%2));for(let i=0;i<2;i++)while(pc[i]<3)tick(i)};reset()
+const initial=[[0,7,3],[2,4,1],[4,1,2],[5,4,2]]
+function simulate(jobs,m,q){
+let remaining=jobs.map(j=>j[1]),first=[],finish=[],line=[],queue=[],cur=-1,slice=0,sw=0,t=0
+while(remaining.some(r=>r>0)){
+let ready=[]
+jobs.forEach(([a],i)=>{if(a===t)queue.push(i);if(a<=t&&remaining[i])ready.push(i)})
+if(m===4){
+if(cur>=0&&slice===q){queue.push(cur);cur=-1}
+if(cur<0){cur=queue.shift()??-1;slice=0}
+}else if(cur<0||m===2){
+let rank=i=>[jobs[i][0],jobs[i][1],remaining[i],jobs[i][2]][m]
+ready.sort((i,j)=>rank(i)-rank(j)||jobs[i][0]-jobs[j][0]||i-j);cur=ready[0]??-1
+}
+if(cur>=0&&line.at(-1)>=0&&line.at(-1)!==cur)sw++
+line.push(cur)
+if(cur>=0){first[cur]??=t;slice++;if(--remaining[cur]===0){finish[cur]=t+1;cur=-1}}
+t++
+}
+let rows=jobs.map(([a,b],i)=>[first[i],finish[i],finish[i]-a-b,finish[i]-a,first[i]-a])
+return {rows,line,sw,avg:[2,3,4].map(j=>rows.reduce((s,r)=>s+r[j],0)/jobs.length)}}
+let runs,pos
+function paint(){
+let m=$('method').selectedIndex,r=runs[m]
+$('quantum').disabled=m!==4
+$('prev').disabled=!pos;$('next').disabled=$('finish').disabled=!r||pos===r.line.length
+$('gantt').innerHTML=r?r.line.map((v,i)=>'<span>'+i+'<b class="'+(i<pos?names[v]||'':'')+'">'+(i<pos?names[v]||'–':'·')+'</b></span>').join(''):''
+$('metrics').innerHTML=r?r.rows.map((row,i)=>'<tr>'+cells([names[i],...row.map((v,j)=>(j===0||j===4?row[0]<pos:row[1]<=pos)?v:'–')])+'</tr>').join(''):''
+put('progress',r?'Idő: '+pos+' / '+r.line.length+' · '+(pos===r.line.length?'Kész':'Következő: '+(names[r.line[pos]]||'üresjárat')):'Ellenőrizd az egész értékeket és a határokat.')
+$('summary').innerHTML=runs.map((z,i)=>'<tr class="'+(i===m?'sel':'')+'">'+cells([['FCFS','SJF','SRTF','Prioritás','RR'][i],...z.avg.map(v=>String(v).replace('.',',')),z.sw])+'</tr>').join('')}
+function change(){let ins=Array.from($('jobs').querySelectorAll('input'));let a=initial.map((row,i)=>row.map((_,j)=>+ins[3*i+j].value))
+runs=[...ins,$('quantum')].every(e=>e.value&&e.validity.valid&&Number.isInteger(+e.value))?[0,1,2,3,4].map(m=>simulate(a,m,+$('quantum').value)):[]
+pos=0;paint()}
+$('defaults').onclick=()=>{$('jobs').innerHTML=initial.map((row,i)=>'<tr><th>'+names[i]+'</th>'+cells(row.map((v,j)=>'<input aria-label="'+names[i]+' '+['érkezés','igény','prioritás'][j]+'" type="number" min="'+(j?1:0)+'" max="'+(j===2?9:12)+'" value="'+v+'">'))+'</tr>').join('');$('quantum').value=2;change()}
+$('jobs').oninput=$('quantum').oninput=$('method').onchange=change
+$('prev').onclick=()=>{pos--;paint()};$('next').onclick=()=>{pos++;paint()};$('finish').onclick=()=>{pos=runs[$('method').selectedIndex].line.length;paint()};$('start').onclick=change;$('defaults').click()
+const max=[[2,1],[2,1],[2,2]],plus=(a,b)=>a.map((v,i)=>v+b[i]),minus=(a,b)=>a.map((v,i)=>v-b[i]),fits=(a,b)=>a.every((v,i)=>v<=b[i]),pair=a=>'('+a.join(', ')+')'
+function bank(){
+let alloc=[[1,0],[1,1],[0,1]],free=[1,1],p=$('who').selectedIndex,req=[+$('x').value,+$('y').value],err=''
+if(!['x','y'].every(id=>$(id).value&&$(id).validity.valid))err='0–3 közötti egész kell.'
+else if(!fits(req,minus(max[p],alloc[p])))err='A kérés túllépi a bejelentett igényt.'
+else if(!fits(req,free))err='Nincs most elég szabad egység. Várakozás.'
+else{free=minus(free,req);alloc[p]=plus(alloc[p],req)}
+let need=max.map((v,i)=>minus(v,alloc[i]))
+$('matrix').innerHTML=alloc.map((v,i)=>'<tr class="'+(i===p?'sel':'')+'">'+cells([names[i],pair(max[i]),pair(v),pair(need[i])])+'</tr>').join('')
+let seq=[],out=['Szabad: '+pair(free)]
+while(!err&&seq.length<3){let i=need.findIndex((v,i)=>!seq.includes(i)&&fits(v,free));if(i<0)break;seq.push(i);free=plus(free,alloc[i]);out.push(names[i]+' befejezhető → '+pair(free))}
+$('decision').className=err||seq.length<3?'warn':'';put('decision',err||out.join('\n')+'\n'+(seq.length===3?'Biztonságos sorrend: '+seq.map(i=>names[i]).join(' → '):'Nincs biztonságos sorrend. A kérést elhalasztjuk.'))}
+for(let id of ['who','x','y'])$(id).oninput=bank
+for(let [id,i,v] of [['zero',0,0],['safe',1,1],['unsafe',2,1]])$(id).onclick=()=>{$('who').selectedIndex=i;$('x').value=v;$('y').value=0;bank()};bank()
+</script></html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Két útvonal • cdnjs labor</title>
+  <link rel="stylesheet" href="./stilus.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.umd.min.js"
+    integrity="sha384-XcdcwHqIPULERb2yDEM4R0XaQKU3YnDsrTmjACBZyfdVVqjh6xQ4/DCMd7XLcA6Y" crossorigin="anonymous"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/10.1.0/standalone/umd/vis-network.min.js"
+    integrity="sha384-Kp7cMaDnHOrgpE8FT6l7tUuGIo7kBcBVcttockpXN/whrsQBcy9ZcpKmr/1a/nMo" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css"
+    integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"
+    integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+  <script defer src="./labor.js"></script>
+</head>
+<body>
+<main>
+  <header>23 &nbsp; / &nbsp; CDNJS LABOR</header>
+  <h1>Melyik útvonal gyorsabb?</h1>
+  <p>Juss el A-ból D-be! Válassz egy szakaszt a gráfon vagy a listából, majd változtasd meg a menetidőt.</p>
+  <div class="vezerlo">
+    <label>Szakasz <select id="el"><option>AB</option><option>BD</option><option>AC</option><option>CD</option></select></label>
+    <label>Menetidő <input type="range" min="1" max="15" value="4" id="ido"> <output id="perc" for="ido"></output></label>
+    <button id="alap">Alaphelyzet</button>
+  </div>
+  <div class="panelek">
+    <section><h2>Úthálózat</h2><div id="graf" class="abra"></div><small id="visInfo"></small></section>
+    <section><h2>Menetidő percben</h2><div class="abra"><canvas id="diagram" aria-label="Két útvonal menetideje"></canvas></div><small id="chartInfo"></small></section>
+  </div>
+  <section class="eredmeny">
+    <h2 id="dontes" aria-live="polite"></h2>
+    <div id="keplet"></div>
+    <p id="adatok"></p>
+    <small id="texInfo"></small>
+  </section>
+  <p id="allapot" role="status">Könyvtárak betöltése… Internetkapcsolat szükséges.</p>
+</main>
+</body>
+</html>

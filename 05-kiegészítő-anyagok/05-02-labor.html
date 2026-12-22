@@ -1,0 +1,81 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05-02 · Megállási labor</title>
+<style>
+*{box-sizing:border-box}body{max-width:870px;margin:auto;padding:16px;background:#eef3f6;color:#17364a;font:17px/1.5 system-ui}a,h2{color:#006759}h1{font-size:clamp(25px,5vw,39px);line-height:1.15}section{border-radius:16px;background:white;padding:18px;margin:16px 0}h2{font-size:21px;margin:0}button,input,select{font:inherit;padding:8px;border:1px solid #829ba8;border-radius:8px;margin:4px 0;background:white;color:inherit;max-width:100%}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:hover,button.main{background:#08695f;color:white}output,pre{display:block;background:#e6f4f1;padding:12px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere;white-space:pre-wrap}pre{background:#17364a;color:white;font:16px/1.6 Consolas,monospace}.wait{background:#fff0cd}p{margin:10px 0}#route{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#route b{padding:7px;background:#edf3f7;border-radius:6px}#route .repeat{background:#ffdf91}#trace{font-family:monospace;overflow-wrap:anywhere}label{display:inline-block}small{display:block}#graph label{margin-right:12px}@media(max-width:550px){body{padding:9px}section{padding:12px}}
+</style>
+<a href="05-02-megallas.pdf">← Jegyzet · 05-02</a>
+<h1>Megáll, vagy még várjunk?</h1>
+<section><h2>1. A lépéskorlát kísérlete</h2>
+<p>A gép egyetlen természetes számot tárol. Egy lépés a szabály egyszeri alkalmazása. A nullára érkezés azonnal megállítja a gépet.</p>
+<label>Szabály <select id="mode"><option>Csökkentés</option><option>Váltakozás</option><option>Növelés</option><option>Felezés lefelé</option></select></label>
+<label>Kezdeti x <input id="x" type="number" min="0" max="9999" value="12"></label>
+<pre id="program"></pre>
+<button id="step" class="main">Egy lépés</button> <button id="ten">Tíz lépés</button> <button id="reset">Újrakezdés</button>
+<output id="result" aria-live="polite"></output><div id="trace"></div>
+<details id="reason"><summary>Mi bizonyítható a szabályból?</summary><p id="proof"></p></details></section>
+<section><h2>2. A saját jóslatát megfordító program</h2>
+<p>Te helyettesíted a feltételezett H eldöntőt. Jósolj a D program saját kódján való futásáról. A szimulátor csak a jóslat következményét vezeti le.</p>
+<pre>D(e):
+  ha H(e,e) = igen: ismételj örökké
+  egyébként: állj meg</pre>
+<button id="yes">H szerint megáll</button> <button id="no">H szerint örökké fut</button>
+<output id="oracle" aria-live="polite">Mi történik D(d) futtatásakor, ha d a D kódja?</output></section>
+<section><h2>3. Egy véges gép teljes elemzése</h2>
+<p>A nyilak jobb oldalán változtatható a következő állapot. A teljes állapotot egyetlen betű adja meg. Indulás A-ból, megállás a STOP jelzésnél.</p>
+<div id="graph"></div>
+<button id="advance" class="main">Egy átmenet</button> <button id="solve">Döntés</button> <button id="cycle">Kör példa</button> <button id="exit">Megálló példa</button>
+<div id="route"></div><output id="verdict" aria-live="polite"></output></section>
+<section><h2>4. Visszavezetés egy kimenet vizsgálatára</h2>
+<p>Az új Q program figyelmen kívül hagyja saját bemenetét. Elindítja a kiválasztott P programot a rögzített 3 bemenettel, majd P megállása után 42-t ír ki.</p>
+<label>P viselkedése <select id="inner"><option>Három lépés után 0-t ad</option><option>Három lépés után 1-et ad</option><option>Ugyanazt az állapotot ismétli</option></select></label>
+<label>Q bemenete <input id="dummy" value="alma" size="9" maxlength="24"></label>
+<pre>Q(y):
+  szimuláld P(3)-at a megállásig
+  írd ki: 42
+  állj meg</pre>
+<button class="main" id="tick">Egy lépés</button> <button id="again">Újrakezdés</button>
+<output id="wrapper" aria-live="polite"></output>
+<p>Változtasd meg az y értékét, és futtasd újra. Melyik feltétel dönti el, hogy a vezérlés eljut-e a kiíráshoz?</p></section>
+<script>
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v
+let m,x,t,seen,repeat,trail
+function render(){
+let known=x===0||repeat!==null
+$('result').className=known?'':'wait'
+put('result',t+'. lépés · x = '+x+' · '+(x===0?'Megállt.':repeat!==null?'Végtelen futás bizonyítva. Ugyanez az állapot a(z) '+repeat+'. lépésben már előfordult.':'A futás eddig nem állt meg. A megfigyelés még nem dönt.'))
+put('trace',(t>=12?'… → ':'')+trail.join(' → '));$('step').disabled=$('ten').disabled=known}
+function reset(){
+m=$('mode').selectedIndex;x=$('x').valueAsNumber;t=0;repeat=null;seen=new Map([[x,0]]);trail=[x];$('reason').open=false
+put('program','amíg x > 0: '+['x ← x − 1','x ← 2, ha x = 1, különben 1','x ← x + 1','x ← ⌊x / 2⌋'][m])
+if(!Number.isInteger(x)||x<0||x>9999){put('result','Adj meg 0 és 9999 közötti egész számot.');$('step').disabled=$('ten').disabled=true;put('trace','');put('proof','');return}
+put('proof',x===0?'A kezdőérték már nulla.':[
+'Az érték egyesével csökken. Pontosan '+x+' lépés után nulla.',
+'Pozitív kezdőértékből legfeljebb egy lépés után az 1 és a 2 között váltakozik.',
+'Minden lépés növeli a pozitív számot. Nulla nem érhető el, bár egyetlen állapot sem ismétlődik.',
+'A pozitív érték mindig kisebb természetes számra változik. A lépések száma: '+x.toString(2).length+'.'][m]);render()}
+function advance(n){while(n-->0&&x>0&&repeat===null){
+x=[x-1,x===1?2:1,x+1,Math.floor(x/2)][m];t++;trail.push(x);if(trail.length>12)trail.shift()
+if(seen.has(x))repeat=seen.get(x);else seen.set(x,t)
+}render()}
+$('x').oninput=reset;$('mode').onchange=reset;$('reset').onclick=reset;$('step').onclick=()=>advance(1);$('ten').onclick=()=>advance(10);reset()
+$('yes').onclick=()=>put('oracle','H(d,d) = igen → D az ismétlést választja → D(d) nem áll meg. A jóslat hibás.')
+$('no').onclick=()=>put('oracle','H(d,d) = nem → D a megállást választja → D(d) megáll. A jóslat hibás.')
+const names=['A','B','C','D'];let route,done
+for(let name of names){let label=document.createElement('label'),s=document.createElement('select');s.id='to'+name;for(let v of [...names,'STOP'])s.add(new Option(v,v));s.onchange=()=>start();label.append(name+' → ',s);$('graph').append(label)}
+function start(values){if(values)names.forEach((v,i)=>$('to'+v).value=values[i]);route=['A'];done=false;graph()}
+function graph(){
+let last=route.at(-1),first=route.indexOf(last),loop=first!==route.length-1
+done=loop||last==='STOP';$('advance').disabled=$('solve').disabled=done
+$('route').innerHTML=route.map((v,i)=>'<b class="'+(loop&&i>=first?'repeat':'')+'">'+v+'</b>').join(' → ')
+put('verdict',(route.length-1)+' átmenet · '+(loop?'Körbe került. A kiemelt szakasz ismétlődik.':done?'Megállt.':'Még nincs döntés.'))}
+function one(){if(!done){route.push($('to'+route.at(-1)).value);graph()}}
+$('advance').onclick=one;$('solve').onclick=()=>{for(let i=0;i<4&&!done;i++)one()}
+$('cycle').onclick=()=>start(['B','C','D','B']);$('exit').onclick=()=>start(['B','C','D','STOP']);$('cycle').click()
+let q
+function view(){
+let p=$('inner').selectedIndex
+put('wrapper','y = '+JSON.stringify($('dummy').value)+' · '+q+'. lépés · '+(p===2?(q?'P az induló állapotban maradt. Q nem jut el a kiíráshoz.':'P indul.'):q<3?'P még fut.':q===3?'P megállt, eredménye '+p+'. A kiírás következik.':'Q kiírta a 42-t és megállt.'))
+$('tick').disabled=p!==2&&q===4}
+function fresh(){q=0;view()}
+$('tick').onclick=()=>{q++;view()};$('again').onclick=fresh;$('dummy').oninput=fresh;$('inner').onchange=fresh;fresh()
+</script></html>

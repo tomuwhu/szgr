@@ -1,0 +1,110 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memórialabor · 03–05</title>
+<style>
+*{box-sizing:border-box}body{max-width:1180px;margin:24px auto;padding:0 3%;background:#eef3f6;color:#16344d;font:16px/1.5 system-ui}h1{font-size:clamp(30px,5vw,47px);letter-spacing:-.04em;margin:4px 0 15px}h2,h3,p{margin:4px 0 12px}h2{font-size:23px}h3{font-size:17px}small,a,b,output{color:#056859;font-weight:650}nav,.flex,.buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}nav{margin:14px 0}main{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px}article,aside{padding:20px;border-radius:16px;background:white;min-width:0}button,input,textarea,select{font:inherit;border:1px solid #b5c7d0;border-radius:8px;background:white;color:inherit;padding:8px 11px}button{cursor:pointer}button.active,button:hover:enabled,#next{background:#086b60;color:white}button:disabled{opacity:.5;cursor:default}input,select,textarea{width:100%;margin:4px 0 9px;accent-color:#086b60}textarea{font:15px/1.45 Consolas,monospace;resize:vertical}label{font-size:14px;display:block;font-weight:600}.cols,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.stats{margin:14px 0}.stats div,#why{background:#edf6f5;padding:12px;border-radius:10px;font-size:14px}.stats strong{font-size:23px;display:block;color:#07695e}#why{font-size:16px;margin:12px 0;border-left:4px solid #08786d}table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}th,td{padding:6px;border-bottom:1px solid #dfe9eb}th{font-size:13px}tr.focus{background:#fff1cf}.bits{display:flex;gap:5px;margin:12px 0;flex-wrap:wrap}.bits span{padding:9px 13px;border-radius:7px;background:#16344d;color:white;flex:auto}.bits span:nth-child(2){background:#08695d}.bits span:nth-child(3){background:#914117}code{font:bold 19px monospace;letter-spacing:2px;display:block}.scroll{overflow:auto}#err{color:#a73515}#hint{font-size:14px;margin:15px 0 0}.bar{height:16px;background:#dfebec;border-radius:5px;margin:6px 0 15px;overflow:hidden}.bar i{display:block;height:100%;background:#128479}canvas{width:100%;max-width:420px;display:block;margin:auto}footer{margin:18px 0;font-size:14px}.bank{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 14px}.bank span{background:#e5edf3;text-align:center;padding:8px;border-radius:5px}.bank .open{background:#09695e;color:white}.bank .chosen{background:#994519;color:white} @media(max-width:820px){main{grid-template-columns:1fr}aside,article{padding:13px}body{margin-top:12px}.stats strong{font-size:19px}}
+</style>
+<small>03–05　 /　 SZÁMÍTÓGÉPES RENDSZEREK</small>
+<h1>Memórialabor</h1>
+<nav id="tabs"></nav>
+<main><aside><div id="inputs"></div><div id="err" role="alert"></div><div id="hint"></div></aside>
+<article><h2 id="title"></h2><div class="buttons" id="actions"><button id="back">Vissza</button><button id="next">Lépés →</button><button id="end">Végig</button><button id="reset">Elejére</button><b id="pos"></b></div><div id="out" aria-live="polite"></div></article></main>
+<footer><a href="03-05-memoria.pdf">A fejezet PDF-ben</a> · Oktatási modell. Az időértékek a megadott paraméterekből származnak. A program helyben fut.</footer>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),num=s=>Number($(s).value),fmt=v=>v.toLocaleString('hu-HU',{maximumFractionDigits:3}),pct=x=>fmt(x*100)+'%',hex=x=>'0x'+x.toString(16).toUpperCase().padStart(2,'0');
+const opt=(id,label,options,def=0)=>'<label>'+label+'<select id="'+id+'">'+options.map((x,i)=>'<option '+(def===i?'selected':'')+'>'+x+'</option>').join('')+'</select></label>';
+const slide=(id,label,min,max,value,step=1)=>'<label>'+label+'　<output id="'+id+'v">'+value+'</output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+value+'" step="'+step+'"></label>';
+const stats=a=>'<div class="stats">'+a.map(([name,n])=>'<div>'+name+'<strong>'+n+'</strong></div>').join('')+'</div>';
+const table=(heads,rows,focus=-1)=>'<div class="scroll"><table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(focus===i?'focus':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const bar=(s,x)=>'<div>'+s+'</div><div class="bar"><i style="width:'+100*x+'%"></i></div>';
+const presets=['0 1 4 0 16 0 4 5','0 16 0 16 0 16','W0 1 W1 16 0','0 8 0 16 0','13 14 15 16 13','0 4 8 12 16 0'];
+const dramPresets=['0 4 32 36 64 0','0 64 4 68 8 72','0 4 8 64 68 72','0 32 64 96 128 160'];
+let tab=0,step=0,total=0;
+function trace(list){return '<label>Címek, szóközzel elválasztva<textarea rows="3" id="trace">'+list[0]+'</textarea></label>'}
+function setup(i){
+ tab=i;step=0;[...$('tabs').children].forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j)});
+ $('title').textContent=['Mi van a gyorsítótárban?','A mátrix bejárási sorrendje','Nyitott sorok két DRAM-bankban','Egy olvasás várható ideje'][i];
+ $('actions').hidden=i===3;$('actions').style.display=i===3?'none':'flex';
+ $('inputs').innerHTML=[
+ opt('example','Címsorozat',['Vegyes','Ütközés','Írás és kiszorítás','LRU vagy FIFO','Sorhatár','Kapacitás'])+trace(presets)+'<div class="cols">'+opt('ways','Utak száma',[1,2,4])+opt('line','Sorhossz (B)',[2,4,8,16],1)+'</div>'+opt('policy','Kiszorítás',['LRU','FIFO'])+opt('write','Írás',['Visszaíró (WB)','Átíró (WT)']),
+ opt('order','Bejárás',['Soronként','Oszloponként','Csempékben'])+'<div class="cols">'+opt('n','Oldalhossz',[8,16,32],1)+opt('tile','Csempe oldala',[2,4,8],1)+opt('lines','Cache-sorok',[4,8,16,32],1)+opt('mw','Utak',[1,2,4],1)+'</div>'+opt('pad','Sorvégi kitöltés (elem)',[0,1,4]),
+ opt('example','Címsorozat',['Vegyes','Váltakozó sorok','Csoportosított','Váltakozó bankok'])+trace(dramPresets)+opt('close','Sorpolitika',['Nyitva tartás','Lezárás olvasás után'])+slide('pre','PRE (ns)',5,30,15)+slide('act','ACT → RD (ns)',5,30,15)+slide('read','RD → adat (ns)',5,30,10),
+ slide('t1','L1 keresés (ns)',.5,5,1,.5)+slide('m1','L1 tévesztés (%)',0,100,5)+slide('t2','L2 többlet (ns)',1,30,5)+slide('m2','L2 helyi tévesztés (%)',0,100,20)+slide('t3','L3 többlet (ns)',2,60,15)+slide('m3','L3 helyi tévesztés (%)',0,100,40)+slide('ram','RAM többlet (ns)',20,200,80)+'<button id="defaults">Alapértékek</button>'
+ ][i];
+ $('hint').textContent=['Négy tárolóhely, kezdetben üresen. A cím 0–255 lehet. W előtag egy bájt írását jelzi. Mindkét írási politika betölti a hiányzó sort.','Egy elem 4 bájt, egy cache-sor 16 bájt. A színek az aktuális bejárás találatait és tévesztéseit jelölik. LRU-csere.','32 bájt soronként, bankonként négy sor. A kérések sorban futnak, átfedés nélkül. A narancsszín az utoljára olvasott sort jelöli.','A helyi arány az adott szintre eljutó kérésekre vonatkozik. A szinteket egymás után vizsgáljuk.'][i];
+ if($('defaults'))$('defaults').onclick=()=>setup(3);
+ render()
+}
+function parse(){
+ let a=$('trace').value.trim().split(/[\s,]+/);
+ if(a.length>256||a.some(x=>!(tab===0?/^w?\d{1,3}$/i:/^\d{1,3}$/).test(x)||Number(x.replace(/^w/i,''))>255))throw Error('Adj meg 1–256 címet 0 és 255 között.'+(tab===0?' Írás például W12.':''));
+ return a.map(x=>[Number(x.replace(/^w/i,'')),/^w/i.test(x)])
+}
+function cache(count,ways,len,lru=true,wb=true){
+ let sets=count/ways,slots=Array(count).fill(null),hits=0,bytes=0,tick=0;
+ function access(addr,write=false){
+ let block=Math.floor(addr/len),set=block%sets,tag=Math.floor(block/sets),offset=addr%len,first=set*ways,idx=slots.findIndex(s=>s?.block===block),hit=idx>=0,old=null;
+ tick++;
+ if(hit){hits++;if(lru)slots[idx].age=tick}
+ else{
+ idx=first;for(let j=first;j<first+ways;j++){if(!slots[j]){idx=j;break}if(slots[j].age<slots[idx].age)idx=j}
+ old=slots[idx];bytes+=len+(old?.dirty?len:0);slots[idx]={block,tag,age:tick,dirty:false};
+ }
+ if(write){if(wb)slots[idx].dirty=true;else bytes++}
+ return {addr,write,block,set,tag,offset,hit,idx,old,hits,bytes}
+ }
+ return {slots,access,sets}
+}
+function addressLab(){
+ let a=parse(),w=num('ways'),len=num('line'),wb=!$('write').selectedIndex,c=cache(4,w,len,!$('policy').selectedIndex,wb);
+ total=a.length;let history=a.slice(0,step).map(x=>c.access(...x)),v=history.at(-1),q=v||c.access(...a[0]);
+ if(!step)c.slots.fill(null);
+ let b=Math.log2(len),s=Math.log2(c.sets),field=(name,x,n)=>'<span>'+name+' · '+x+'<code>'+(n?x.toString(2).padStart(n,'0'):'–')+'</code></span>';
+ let html=stats([['Találat',v?.hits||0],['Tévesztés',step-(v?.hits||0)],['Forgalom',(v?.bytes||0)+' B'],['Adattár',4*len+' B']]);
+ html+='<h3>'+(step?'Utolsó':'Első')+' cím · '+q.addr+' = '+hex(q.addr)+'</h3><div class="bits">'+field('Címke',q.tag,8-b-s)+field('Halmaz',q.set,s)+field('Eltolás',q.offset,b)+'</div>';
+ html+='<div id="why">'+(v?((v.write?'Írás':'Olvasás')+' · '+(v.hit?'Találat. A blokk már a cache-ben van.':'Tévesztés. '+(v.old?'Kiszorul a(z) '+v.old.block+'. blokk.'+(v.old.dirty?' Visszaírás: '+len+' B.':''):'Üres hely áll rendelkezésre.')+' Betöltés: '+len+' B.')+(v.write?(wb?' A sor módosított.':' Továbbírt bájt: 1 B.'):'') ):'A cache üres. Lépj egyet a kezdő blokk betöltéséhez.')+'</div>';
+ html+=table(['Halmaz','Út','Címke','Címtartomány','Módosított','Korjelző¹'],c.slots.map((x,i)=>[Math.floor(i/w),i%w,x?.tag??'–',x?x.block*len+'–'+(x.block*len+len-1):'üres',x?x.dirty?'igen':'nem':'–',x?.age??'–']),v?.idx);
+ html+='<p>¹ '+($('policy').selectedIndex?'Betöltés':'Utolsó használat')+' lépésszáma. A legkisebb kerül ki, ha nincs üres hely.</p><h3>Legutóbbi lépések</h3>'+table(['Lépés','Cím','Blokk','Esemény','Összes bájt'],history.slice(-6).map((e,i,r)=>[step-r.length+i+1,(e.write?'W':'')+e.addr,e.block,e.hit?'találat':'tévesztés',e.bytes]));
+ $('out').innerHTML=html
+}
+function matrixLab(){
+ let n=num('n'),tile=num('tile'),pad=num('pad'),which=$('order').selectedIndex;total=n*n;
+ function visit(order){
+ let c=cache(num('lines'),num('mw'),16),r=[];
+ function take(x,y){r.push({x,y,...c.access(((n+pad)*y+x)*4)})}
+ if(order===2){for(let j=0;j<n;j+=tile)for(let i=0;i<n;i+=tile)for(let y=j;y<j+tile;y++)for(let x=i;x<i+tile;x++)take(x,y)}
+ else for(let j=0;j<n;j++)for(let i=0;i<n;i++)order?take(j,i):take(i,j);
+ return r
+ }
+ let all=[0,1,2].map(visit),r=all[which],v=r[step-1];
+ $('out').innerHTML=stats([['Találat',v?.hits||0],['Tévesztés',step-(v?.hits||0)],['Betöltve',(v?.bytes||0)+' B']])+'<canvas width="512" height="512" id="grid"></canvas><div id="why">'+(v?'['+v.y+', '+v.x+'] · '+v.addr+'. bájt · '+v.set+'. halmaz · '+(v.hit?'találat':'tévesztés'):'A bejárás a bal felső sarokban kezdődik.')+' Zöld = találat, narancs = tévesztés.</div><h3>Teljes bejárások találati aránya</h3>'+all.map((a,i)=>{let h=a.at(-1).hits;return bar(['Sor','Oszlop','Csempe'][i]+' · '+pct(h/total)+' · '+(total-h)+' tévesztés',h/total)}).join('');
+ let ctx=$('grid').getContext('2d'),d=512/n;r.forEach(({x,y,hit},i)=>{ctx.fillStyle=i>=step?'#e1ebee':hit?'#067967':'#bb511e';ctx.fillRect(d*x,d*y,d-2,d-2);if(i===step-1){ctx.lineWidth=3;ctx.strokeStyle='#102b45';ctx.strokeRect(d*x+1.5,d*y+1.5,d-5,d-5)}})
+}
+function dramLab(){
+ let a=parse(),auto=$('close').selectedIndex,open=[-1,-1],sum=0,hits=0,conflict=0;total=a.length;
+ let events=a.slice(0,step).map(([addr],i)=>{
+ let bank=(addr>>5)&1,row=addr>>6,col=addr%32,prev=open[bank],hit=prev===row,change=!hit&&prev>=0;
+ let cost=num('read')+(!hit?num('act'):0)+((change||auto)?num('pre'):0);
+ sum+=cost;if(hit)hits++;if(change)conflict++;open[bank]=auto?-1:row;
+ return {addr,bank,row,col,cmd:(change?'PRE → ':'')+(!hit?'ACT → ':'')+'RD'+(auto?' → PRE':''),cost,label:hit?'Sortalálat':change?'Sorütközés':'Zárt bank',i}
+ });
+ let v=events.at(-1);
+ $('out').innerHTML=stats([['Sortalálat',hits],['Sorütközés',conflict],['Zárt bank',step-hits-conflict],['Összes idő',sum+' ns']])+open.map((r,b)=>'<b>Bank '+b+' · '+(r<0?'zárva':'nyitva a(z) '+r+'. sor')+'</b><div class="bank">'+[0,1,2,3].map(j=>'<span class="'+(v?.bank===b&&v.row===j?'chosen':j===r?'open':'')+'">'+(64*j+32*b)+'–'+(64*j+32*b+31)+'</span>').join('')+'</div>').join('')+'<div id="why">'+(v?v.label+' · cím '+v.addr+' · bank '+v.bank+' · sor '+v.row+' · oszlop '+v.col+'<br>'+v.cmd+' · '+v.cost+' ns':'Mindkét bank zárva. A cellák a sorokhoz tartozó bájtcímeket mutatják.')+'</div>'+table(['Lépés','Cím','Bank','Sor','Parancsok','ns'],events.slice(-8).map(e=>[e.i+1,e.addr,e.bank,e.row,e.cmd,e.cost]))+'<p>Lezáró politikánál az utolsó PRE idejét is elszámoljuk. A modell kihagyja az adatbusz idejét és a frissítést.</p>'
+}
+function average(){
+ let a=num('m1')/100,b=num('m2')/100,c=num('m3')/100,probs=[1,a,a*b,a*b*c],names=['L1','L2','L3','RAM'],times=['t1','t2','t3','ram'].map(num),part=times.map((x,i)=>x*probs[i]),sum=part.reduce((x,y)=>x+y);
+ $('out').innerHTML=stats([['Átlagidő',fmt(sum)+' ns'],['RAM-ig jut',pct(probs[3])]])+table(['Szint','Eléri','Itt teljesül','Többlet (ns)','Súlyozott (ns)'],names.map((s,i)=>[s,pct(probs[i]),pct(probs[i]-(probs[i+1]||0)),fmt(times[i]),fmt(part[i])]))+'<div id="why">Az átlagidő összetevői<br>'+part.map(fmt).join(' + ')+' = '+fmt(sum)+' ns</div>'+part.map((x,i)=>bar(names[i]+' · '+pct(x/sum)+' az átlagidőből',x/sum)).join('')+'<p>A kijelzett részértékek kerekítettek. A csúszkák egymástól független modellparaméterek.</p>'
+}
+function render(){
+ $('err').textContent='';
+ try{[addressLab,matrixLab,dramLab,average][tab]();$('pos').textContent=step+' / '+total;$('back').disabled=$('reset').disabled=!step;$('next').disabled=$('end').disabled=step>=total}
+ catch(e){$('err').textContent=e.message;$('out').textContent='';$('pos').textContent='';for(let b of $('actions').querySelectorAll('button'))b.disabled=true}
+}
+$('inputs').oninput=e=>{
+ let id=e.target.id;if($(id+'v'))$(id+'v').value=e.target.value;
+ if(id==='example')$('trace').value=(tab===0?presets:dramPresets)[e.target.selectedIndex];
+ step=0;render()
+};
+$('next').onclick=()=>{step++;render()};$('back').onclick=()=>{step--;render()};$('end').onclick=()=>{step=total;render()};$('reset').onclick=()=>{step=0;render()};
+['Cache és címzés','Lokalitás','DRAM','Átlagidő'].forEach((s,i)=>{let b=document.createElement('button');b.textContent='0'+(i+1)+'　'+s;b.onclick=()=>setup(i);$('tabs').append(b)});setup(0)
+</script></html>

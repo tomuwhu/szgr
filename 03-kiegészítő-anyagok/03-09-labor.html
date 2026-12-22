@@ -1,0 +1,109 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hálózati labor · 03–09</title>
+<style>
+*{box-sizing:border-box}body{max-width:1180px;margin:24px auto;padding:0 3%;background:#eef3f6;color:#16344d;font:16px/1.5 system-ui}h1{font-size:clamp(30px,5vw,47px);letter-spacing:-.04em;margin:4px 0 15px}h2,h3,p{margin:4px 0 12px}h2{font-size:23px}h3{font-size:17px}small,a,b,output{color:#056859;font-weight:650}nav,.flex,.buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}nav{margin:14px 0}main{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px}article,aside{padding:20px;border-radius:16px;background:white;min-width:0}button,input,textarea,select{font:inherit;border:1px solid #b5c7d0;border-radius:8px;background:white;color:inherit;padding:8px 11px}button{cursor:pointer}button.active,button:hover:enabled,#next{background:#086b60;color:white}button:disabled{opacity:.5;cursor:default}input,select,textarea{width:100%;margin:4px 0 9px;accent-color:#086b60}textarea{font:15px/1.45 Consolas,monospace;resize:vertical}label{font-size:14px;display:block;font-weight:600}.cols,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.stats{margin:14px 0}.stats div,#why{background:#edf6f5;padding:12px;border-radius:10px;font-size:14px}.stats strong{font-size:23px;display:block;color:#07695e}#why{font-size:16px;margin:12px 0;border-left:4px solid #08786d}table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}th,td{padding:6px;border-bottom:1px solid #dfe9eb}th{font-size:13px}tr.focus{background:#fff1cf}.bits{display:flex;gap:5px;margin:12px 0;flex-wrap:wrap}.bits span{padding:9px 13px;border-radius:7px;background:#16344d;color:white;flex:auto}.bits span:nth-child(2){background:#08695d}.bits span:nth-child(3){background:#914117}code{font:bold 19px monospace;letter-spacing:2px;display:block}.scroll{overflow:auto}#err{color:#a73515}#hint{font-size:14px;margin:15px 0 0}.bar{height:16px;background:#dfebec;border-radius:5px;margin:6px 0 15px;overflow:hidden}.bar i{display:block;height:100%;background:#128479}canvas{width:100%;max-width:420px;display:block;margin:auto}footer{margin:18px 0;font-size:14px}.bank{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 14px}.bank span{background:#e5edf3;text-align:center;padding:8px;border-radius:5px}.bank .open{background:#09695e;color:white}.bank .chosen{background:#994519;color:white} @media(max-width:820px){main{grid-template-columns:1fr}aside,article{padding:13px}body{margin-top:12px}.stats strong{font-size:19px}}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:6px 0 14px}.cells div{text-align:center;background:#e6edf2;padding:7px 1px;border-radius:6px;font-size:14px}.cells .valid{color:white;background:#09695e}.cells .stale{background:#ffdebe;color:#772d0a;text-decoration:line-through}.cells .recent{outline:3px solid #e6a22f}.cells small{display:block;color:inherit;font-size:11px}svg{display:block;width:100%;margin:auto;max-height:340px}#out{overflow-wrap:anywhere}.flex{justify-content:space-between}#why{font-size:15px}svg{font:16px system-ui}tr.focus{font-weight:bold}.path{border-left:4px solid #097569;padding-left:12px;margin:12px 0}.stats strong{font-size:20px}#inputs label{margin-bottom:4px}button:hover{cursor:pointer}canvas{max-width:100%;margin:16px 0}.keys{display:grid;grid-template-columns:52px repeat(3,1fr);gap:7px;align-items:center;text-align:center;margin:15px 0}.keys button{padding:14px 0;font-weight:bold}.keys .phantom{background:#ffdebc;color:#8a300a;border:2px dashed #993d18}.keys .scan{box-shadow:0 0 0 3px #d4942b}button:focus-visible{outline:3px solid orange}#result{color:#08685f;font-weight:600}.swatch{flex:auto;padding:16px;text-align:center;border-radius:8px}audio{max-width:100%}#reset{margin-bottom:5px}td,th{overflow-wrap:anywhere}table{table-layout:fixed}button{margin:2px}.path{background:#edf5f5;padding:12px}#out{overflow-wrap:anywhere}#out h3{margin-top:14px}.port{flex:1;background:#e6edf2;text-align:center;border-radius:8px;padding:12px 0}.port.in{background:#16344d;color:white}.port.send{background:#086b60;color:white}.timeline{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:6px 0 15px}.timeline i{display:block}input[type=text]{font-family:monospace}</style>
+<small>03–09　 /　 SZÁMÍTÓGÉPES RENDSZEREK</small>
+<h1>Hálózati labor</h1>
+<nav id="tabs"></nav>
+<main><aside><div id="inputs"></div><div id="err" role="alert"></div><div id="hint"></div></aside>
+<article><h2 id="title"></h2><button id="reset">Alapértékek</button><div id="out" aria-live="polite"></div></article></main>
+<footer><a href="03-09-halozat.pdf">A fejezet PDF-ben</a> · Oktatási modell. A szimulációk nem mérik a saját eszközeidet. A program helyben fut.</footer>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),num=s=>Number($(s).value),fmt=v=>v.toLocaleString('hu-HU',{maximumFractionDigits:3}),pct=x=>fmt(x*100)+'%',hex=x=>'0x'+x.toString(16).toUpperCase().padStart(2,'0');
+const opt=(id,label,options,def=0)=>'<label>'+label+'<select id="'+id+'">'+options.map((x,i)=>'<option '+(def===i?'selected':'')+'>'+x+'</option>').join('')+'</select></label>';
+const slide=(id,label,min,max,value,step=1)=>'<label>'+label+'　<output id="'+id+'v">'+value+'</output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+value+'" step="'+step+'"></label>';
+const stats=a=>'<div class="stats">'+a.map(([name,n])=>'<div>'+name+'<strong>'+n+'</strong></div>').join('')+'</div>';
+
+
+const ix=id=>$(id).selectedIndex,why=s=>'<div id="why">'+s+'</div>',out=s=>$('out').innerHTML=s;
+const table=(h,rows,focus=-1)=>'<table><thead><tr>'+h.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(i===focus?'focus':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const strip=(a,b,c)=>'<div class="timeline">'+[a,b,c].map((n,i)=>'<i style="width:'+100*n/(a+b+c)+'%;background:'+['#086b60','#b7521b','#dbe7eb'][i]+'"></i>').join('')+'</div>';
+let tab=0,step=0,historyList=[];
+function setup(i){
+ tab=i;step=0;historyList=[];[...$('tabs').children].forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',j===i)});
+ $('title').textContent=['Egy csomag útja','Mit tanult a kapcsoló?','Leghosszabb illeszkedő előtag','Ki mennyi ideig használja a csatornát?','Megtelik-e a fogadási sor?'][i];
+ $('inputs').innerHTML=[
+ opt('dest','Cél',['Távoli szerver','Helyi nyomtató'])+opt('arp','Laptop ARP-tára',['Üres','A szükséges bejegyzés ismert'])+opt('nat','Forráscím-fordítás',['NAPT','Kikapcsolva'])+opt('ttl','Kezdő TTL',[1,2,64],2),
+ opt('vlan','Portkiosztás',['P1–P4 közös VLAN','P4 külön VLAN-ban'])+opt('from','Küldő',['A','B','C','D'])+opt('to','Cél',['A','B','C','D','Mindenki'],1)+'<div class="buttons"><button id="send">Keret küldése</button><button id="demo">Mintasor</button><button id="undo">Vissza</button></div>',
+ opt('preset','Példacím',['10.20.30.145','10.20.30.8','10.20.7.9','10.99.0.5','203.0.113.8'])+'<label>Cél IPv4-címe<input id="ip" type="text" value="10.20.30.145"></label>'+opt('more','10.20.30.128/25',['Aktív','Kikapcsolva'])+opt('def','Alapértelmezett út',['Aktív','Kikapcsolva']),
+ opt('ra','A állomás (Mbit/s)',[6,12,24,54,150,300,600],5)+opt('rb','B állomás (Mbit/s)',[6,12,24,54,150,300,600],2)+slide('bytes','Hasznos bájt keretenként',100,1500,1500,100)+slide('over','Többlet keretenként (µs)',0,300,100,10)+opt('share','Elosztás',['Felváltva egy-egy keret','Azonos rádióidő','Csak A ad']),
+ opt('cap','Fogadóhelyek száma',[4,8,16,32],1)+slide('burst','Keret egy aktív körben',1,12,6)+slide('service','Kiszolgálás körönként',1,12,4)+opt('pattern','Érkezés',['Három aktív, három üres kör','Folyamatos','Egy aktív, egy üres kör'])
+ ][i];
+ $('hint').textContent=['A laptop címe 192.168.10.20/24. Az átjáró 192.168.10.1. A pirosas jelölés a feldolgozás helyét mutatja.','A, B, C és D rendre P1, P2, P3 és P4 porthoz kötött állomás. A mintasor A→B, B→A, A→B, A→mindenki. A táblázat nem öregszik.','A cél minden aktív útvonallal összevetésre kerül. A portnevek egy elképzelt router kimenetei.','Egyetlen megosztott rádiócsatorna. Ütközés, újraküldés és párhuzamos adás nélkül. Az azonos idő hosszú távú átlag.','Minden kör elején érkezés, a végén kiszolgálás történik. A megtelt sorból kilógó új keretek elvesznek.'][i];
+ if(i===1){
+ $('send').onclick=()=>{historyList.push([ix('from'),ix('to')]);switchLab()};
+ $('demo').onclick=()=>{historyList=[[0,1],[1,0],[0,1],[0,4]];switchLab()};
+ $('undo').onclick=()=>{historyList.pop();switchLab()}
+ }
+ render()
+}
+function buttons(last,fn){
+ $('prev').onclick=()=>{if(step)step--;fn()};$('next').onclick=()=>{if(step<last)step++;fn()};$('end').onclick=()=>{step=last;fn()};
+ $('prev').disabled=!step;$('next').disabled=$('end').disabled=step>=last
+}
+const controls=last=>'<div class="buttons"><button id="prev">Vissza</button><button id="next">Lépés →</button><button id="end">Végig</button><b>'+step+' / '+last+'</b></div>';
+function journey(){
+ let local=ix('dest'),ttl=num('ttl'),nat=!ix('nat'),gw='192.168.10.1',dst=local?'192.168.10.50':'203.0.113.8',target=local?dst:gw,peer=local?'P':'R',src='192.168.10.20',frames=[];
+ $('nat').disabled=!!local;
+ function add(at,title,desc,mac='–',ip='–',life='–'){frames.push({at,title,desc,mac,ip,life})}
+ add(0,'Cél kiválasztása',local?'Azonos /24 hálózat. A nyomtató saját MAC-címe kell.':'Másik hálózat. A következő ugrás az alapértelmezett átjáró. A végcél továbbra is a szerver.');
+ if(!ix('arp')){
+ add(0,'ARP-kérés','Kinek a címe '+target+'? Az AP továbbítja a kérést a vezetékes LAN-ba.','L → broadcast');
+ add(2,'Elárasztás','A switch megtanulja az L forrást az AP portján. Az ARP-kérés a VLAN többi portjára is eljut.','L → broadcast');
+ add(local?3:4,'ARP-válasz',target+' a saját hardvercímével válaszol. A laptop eltárolja a megfeleltetést.',peer+' → L')
+ }
+ let path=src+' → '+dst;
+ add(0,'IP-csomag elkészítése','A végső IP-cím és a következő helyi címzett már ismert.','L → '+peer,path,ttl);
+ add(1,'Wi-Fi → Ethernet','A rádiós vevő az AP. A híd a vezetékes oldalon a laptop forráscímét használja.','L → '+peer,path,ttl);
+ add(2,'Kapcsolás','A modellben a célport ekkor ismert. A switch a keretet a megfelelő kimenetre küldi.','L → '+peer,path,ttl);
+ if(local)add(3,'Helyi kézbesítés','A nyomtató megkapta a csomagot. Nem történt útválasztás.','L → P',path,ttl);
+ else if(ttl===1)add(4,'A TTL lejárt','A router nem továbbítja a csomagot. A modell itt megáll.','L → R',path,1);
+ else{
+ let newPath=(nat?'203.0.113.1':src)+' → '+dst;
+ add(4,'Útválasztás','A router kiválasztja a WAN-portot és csökkenti a TTL-t. '+(nat?'A forrásport 51000 helyett 40001 lesz.':'A magáncím változatlan. A modell nem feltételez nyilvános visszautat.'),'W → S',newPath,ttl-1);
+ add(5,'Távoli szegmens','A szerver a példában közvetlenül a router másik hálózatán található. A WAN-oldali címfeloldást ismertnek vettük.','W → S',newPath,ttl-1)
+ }
+ let e=frames[step],last=frames.length-1;
+ let nodes=[[9,22,'Laptop · L'],[220,22,'Wi-Fi AP'],[430,22,'Switch'],[430,186,'Nyomtató · P'],[220,186,'Router · R/W'],[9,186,'Szerver · S']];
+ let graph='<svg viewBox="0 0 600 265" role="img" aria-label="A laptop és a szerver közötti útvonal"><path d="M88 51H510V214 M510 51L300 214H88" fill="none" stroke="#799ba8" stroke-width="4"/>'+nodes.map(([x,y,s],j)=>'<rect x="'+x+'" y="'+y+'" width="160" height="57" rx="8" fill="'+(j===e.at?'#ab471b':j===4?'#09695e':'#16344d')+'"/><text x="'+(x+80)+'" y="'+(y+34)+'" fill="white" text-anchor="middle">'+s+'</text>').join('')+'</svg>';
+ out(controls(last)+graph+why('<b>'+e.title+'</b><br>'+e.desc)+table(['Mező','A modellen látható érték'],[['Helyi címek (Ethernet-nézet)',e.mac],['IPv4 forrás → cél',e.ip],['TTL',e.life],['Laptop következő ugrása',target]]));buttons(last,journey)
+}
+function switchLab(){
+ const names='ABCD',v=i=>ix('vlan')&&i===3?20:10,db=new Map(),log=[];
+ let ports=[],from=-1;
+ for(let [s,t] of historyList){
+ from=s;let id=v(s);db.set(id+'-'+names[s],s);
+ let p=db.get(id+'-'+names[t]),flood=p===undefined;
+ ports=flood?[0,1,2,3].filter(i=>i!==s&&v(i)===id):p===s?[]:[p];
+ log.push([names[s]+' → '+(names[t]||'összes'),t===4?'broadcast':flood?'ismeretlen cél':p===s?'szűrés':'ismert cél',ports.map(k=>'P'+(k+1)).join(', ')||'–'])
+ }
+ $('undo').disabled=!historyList.length;
+ out(stats([['Keret',log.length],['Tanult cím',db.size],['Utolsó kimenetek',ports.length]])+'<div class="flex">'+[0,1,2,3].map(i=>'<div class="port '+(i===from?'in':ports.includes(i)?'send':'')+'">P'+(i+1)+' · '+names[i]+'<br>VLAN '+v(i)+'</div>').join('')+'</div>'+why('Sötétkék: bemenet. Zöld: továbbítás. Szürke: ezen a porton nincs másolat.')+'<h3>Kapcsolótábla</h3>'+table(['VLAN','Forrás MAC-jele','Port'],[...db].map(([s,p])=>[...s.split('-'),'P'+(p+1)]))+'<h3>Legutóbbi keretek</h3>'+table(['Irány','Döntés','Kimenet'],log.slice(-6)))
+}
+function routing(){
+ let s=$('ip').value.trim(),a=s.split('.');
+ if(a.length!==4||a.some(x=>!/^\d{1,3}$/.test(x)||+x>255)){out(why('Négy 0 és 255 közötti számot adj meg pontokkal elválasztva.'));return}
+ let bits=x=>x.map(y=>(+y).toString(2).padStart(8,'0')).join(''),b=bits(a);
+ let rules=[['10.20.30.128',25,'Műhely',!ix('more')],['10.20.30.0',24,'Oktatás',true],['10.20.0.0',16,'Kampusz',true],['10.0.0.0',8,'Belső',true],['0.0.0.0',0,'Külső',!ix('def')]];
+ let match=rules.map(([net,n,p,on])=>on&&bits(net.split('.')).slice(0,n)===b.slice(0,n)),best=match.indexOf(true),n=best<0?0:rules[best][1];
+ out(stats([['Illeszkedő utak',match.filter(Boolean).length],['Kimenet',best<0?'Nincs út':rules[best][2]]])+'<p>Célcím bitenként · zöld a kiválasztott előtag</p><div style="font: bold clamp(11px,2.4vw,19px) monospace;overflow-wrap:anywhere"><span style="color:white;background:#09695e">'+b.slice(0,n)+'</span>'+b.slice(n)+'</div><br>'+table(['Előtag','Kimenet','Egyezés'],rules.map(([net,n,p,on],i)=>[net+'/'+n,p,!on?'inaktív':match[i]?'igen':'nem']),best)+why(best<0?'A router nem tudja továbbítani a csomagot.':'Az első '+n+' bit alapján a legpontosabb aktív út: '+rules[best][0]+'/'+n+'.'))
+}
+function wireless(){
+ let bits=num('bytes')*8,h=num('over'),a=bits/num('ra')+h,b=bits/num('rb')+h,s=[a/(a+b),.5,1][ix('share')],x=s*bits/a,y=(1-s)*bits/b;
+ out(stats([['A hasznos Mbit/s',fmt(x)],['B hasznos Mbit/s',fmt(y)],['Együtt Mbit/s',fmt(x+y)]])+'<h3>Rádióidő aránya</h3>'+strip(s,1-s,0)+'<p>Zöld A: '+pct(s)+' · narancs B: '+pct(1-s)+'</p><h3>Hasznos adat aránya</h3>'+strip(x,y,0)+'<p>A: '+pct(x/(x+y))+' · B: '+pct(y/(x+y))+'</p>'+table(['Állomás','Nyers ráta (Mbit/s)','Egy keret (µs)'],[['A',num('ra'),fmt(a)],['B',num('rb'),fmt(b)]])+why('Az időtöbblet mindkét állomásnál '+h+' µs keretenként. A csatornára jutó összes hasznos adat percenként '+fmt((x+y)*60/8)+' MB.'))
+}
+function queue(){
+ let cap=num('cap'),service=num('service'),count=0,drops=0,done=0,rows=[];
+ for(let i=0;i<step;i++){
+ let n=(ix('pattern')===1||(ix('pattern')===0?i%6<3:i%2===0))?num('burst'):0,drop=Math.max(0,count+n-cap),take=Math.min(service,count+n-drop);
+ count+=n-drop-take;drops+=drop;done+=take;rows.push([i+1,n,drop,take,count])
+ }
+ out(controls(12)+stats([['Sorban áll',count],['Kiszolgálva',done],['Elveszett',drops]])+'<div class="cells">'+Array.from({length:cap},(_,i)=>'<div class="'+(i<count?'valid':'')+'">'+(i<count?'keret':'üres')+'</div>').join('')+'</div>'+why('A sor a kör végén látható. Egy hely egy keretet fogad. A számlálók összege a beérkezett keretek száma: '+(count+drops+done)+'.')+table(['Kör','Érkező','Eldobva','Kivett','Marad'],rows,step-1));buttons(12,queue)
+}
+function render(){[journey,switchLab,routing,wireless,queue][tab]()}
+$('inputs').oninput=e=>{let id=e.target.id;if($(id+'v'))$(id+'v').value=e.target.value;if(id==='preset')$('ip').value=e.target.value;if(id==='vlan')historyList=[];step=0;render()};
+$('reset').onclick=()=>setup(tab);
+['Csomagút','Switch','Router','Wi-Fi','Hálózati kártya'].forEach((s,i)=>{let b=document.createElement('button');b.textContent='0'+(i+1)+'　'+s;b.onclick=()=>setup(i);$('tabs').append(b)});setup(0)
+</script></html>

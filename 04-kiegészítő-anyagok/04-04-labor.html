@@ -1,0 +1,103 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04-04 · Adatszerkezetek</title>
+<style>
+*{box-sizing:border-box}body{max-width:900px;margin:auto;padding:16px;background:#edf3f5;color:#18384b;font:17px/1.5 system-ui}a,h2{color:#00675e}h1{font-size:clamp(25px,5vw,39px);line-height:1.15}section{border-radius:16px;background:white;padding:18px;margin:18px 0}h2{font-size:22px;margin:0}button,input,select{font:inherit;padding:8px;border:1px solid #829ba8;border-radius:8px;margin:4px 0;background:white;color:inherit;max-width:100%}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:hover,button.main{background:#08695f;color:white}output{display:block;background:#e6f4f1;padding:12px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere;white-space:pre-wrap}p{margin:10px 0}label{display:inline-block;margin-right:8px}nav a{display:inline-block;padding:6px}.row{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0;align-items:center}.row span{background:#e8eff4;text-align:center;padding:6px;border-radius:6px;min-width:36px;flex:auto}.row small{display:block;font-size:13px}.row .hit,.hit{background:#ffdf91}.row .past{background:#b4e5cf}.row .out{background:#f4f6f7;color:#627584}.level{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:4px 0}.level b{border-radius:6px;padding:8px 0;text-align:center;background:#e4eff4}.level .hit{background:#ffdf91}.level .past{background:#b4e5cf}.level .empty{background:white;color:#7a929f}svg{display:block;width:100%;max-height:270px}#chart{padding:10px;background:white}#chart .row{flex-wrap:nowrap}#chart .row span{min-width:0}small{display:block}@media(max-width:600px){body{padding:8px}section{padding:12px}#chart{padding:0}}
+</style>
+<a href="04-04-adatszerkezetek.pdf">← Jegyzet</a><h1>Ugyanazok az adatok, más kapcsolatok</h1>
+<nav><a href="#list">1. Lista</a><a href="#store">2. Verem és sor</a><a href="#search">3. Keresés</a><a href="#skip">4. Ugrólista</a></nav>
+<section id="list"><h2>1. A mutatók átállítása</h2><p>A címek szimbolikusak. A lista rendezett, minden kulcs csak egyszer szerepelhet. Legfeljebb nyolc csomópontot jelenítünk meg.</p>
+<label>Kulcs <input type="number" id="key" min="0" max="99" value="6"></label>
+<button id="insert" class="main">Beszúrás</button> <button id="del">Törlés</button> <button id="reset">Kezdőlista</button>
+<div id="nodes" class="row"></div><output id="pointer" aria-live="polite"></output></section>
+<section id="store"><h2>2. Verem vagy sor?</h2>
+<p>A tömb négy cellából áll. A láncolt változat ugyanazokat az elfogadott műveleteket követi. A módváltás üres állapotból indít.</p>
+<label>Szabály <select id="type"><option>Sor · FIFO</option><option>Verem · LIFO</option></select></label>
+<label>Érték <input type="number" min="0" max="99" value="1" id="item"></label>
+<button id="push" class="main">Betesz</button> <button id="pop">Kivesz</button> <button id="empty">Ürítés</button>
+<div id="storage"><b>Tömb fizikai sorrendben</b><div id="cells" class="row"></div><b>Lánc a következő kivehető elemtől</b><div id="chain" class="row"></div><output id="data"></output></div></section>
+<section id="search"><h2>3. Keresés ugyanazon a rendezett halmazon</h2>
+<label>Egész célérték <input id="target" type="number" min="0" max="16" value="10"></label>
+<select id="method" aria-label="Keresési módszer"><option>Rendezett lista</option><option>Bináris keresés</option><option>Keresőfa</option></select>
+<label><input id="skew" type="checkbox"> Növekvően épített fa</label>
+<div id="chart"></div>
+<button id="prev">← Vissza</button> <button id="next" class="main">Következő vizsgálat</button> <button id="end">Végére</button>
+<output id="trace" aria-live="polite"></output><output id="counts"></output><small>Sárga az aktuális kulcs, zöld a korábban vizsgált kulcs. A számláló minden megvizsgált elemet egyszer számol. A bináris változat az első legalább ekkora elemet keresi, utána külön vizsgálja az egyezést.</small></section>
+<section id="skip"><h2>4. Ugrólista</h2>
+<p>A célértéket a keresési kísérlettel közösen állítjuk. A felső szinttől indulva a következő kulcsot vizsgáljuk. Jobbra csak a célnál kisebb kulcsra lépünk.</p>
+<label>Keresett szám <input id="goal" type="number" min="0" max="16" value="10"></label>
+<div id="levels"></div>
+<button id="sstep" class="main">Egy lépés</button> <button id="send">Végére</button> <button id="coin">Új pénzfeldobások</button> <button id="flat">Csak alsó szint</button> <button id="original">Minta</button>
+<output id="report" aria-live="polite"></output><small>F a fejelem. A sárga mező a jelenlegi helyet mutatja. A vonalak a kihagyott kulcsok helyén állnak. A modell legfeljebb négy szintet használ.</small></section>
+<script>
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v,valid=id=>Number.isInteger($(id).valueAsNumber)&&$(id).validity.valid
+let head,serial
+function link(action){
+if(action==='reset'){head={x:2,id:40,next:{x:4,id:12,next:{x:8,id:71,next:null}}};serial=80}
+else{
+if(!valid('key'))return put('pointer','0 és 99 közötti egész kell.')
+let x=+$('key').value,pre=null,p=head
+while(p&&p.x<x){pre=p;p=p.next}
+let name=pre?'@'+pre.id+'.kov':'fej',msg
+if(action==='insert'){
+if(p&&p.x===x)return put('pointer','Már létezik ez a kulcs.')
+if($('nodes').querySelectorAll('span').length>=8)return put('pointer','A rajz megtelt.')
+let node={x,id:serial++,next:p};msg='1. @'+node.id+'.kov ← '+(p?'@'+p.id:'NULL')+'\n2. '+name+' ← @'+node.id;p=node
+}else{
+if(!p||p.x!==x)return put('pointer','Nincs ilyen kulcs.')
+msg='1. '+name+' ← '+(p.next?'@'+p.next.id:'NULL')+'\n2. free(@'+p.id+')';p=p.next}
+if(pre)pre.next=p;else head=p;put('pointer',msg)}
+let str='fej → ';for(let p=head;p;p=p.next)str+='<span><small>@'+p.id+'</small><b>'+p.x+'</b><small>kov: '+(p.next?'@'+p.next.id:'NULL')+'</small></span> → '
+$('nodes').innerHTML=str+'NULL';if(action==='reset')put('pointer','A 6-os kulcs helye a 4 és a 8 között van.')}
+for(let id of ['reset','insert','del'])$(id).onclick=()=>link(id);link('reset')
+let a,f,n,stack,order
+function draw(msg){
+$('cells').innerHTML=a.map((x,i)=>'<span class="'+(n&&i===(stack?n-1:f)?'hit':'')+'"><small>'+i+'</small>'+(x??'–')+'</span>').join('')
+$('chain').innerHTML=order.map(v=>'<span>'+v+'</span> → ').join('')+'NULL'
+put('data',msg+' · Méret: '+n+' · '+(stack?'Tetőindex: '+(n?n-1:'–'):'Fejindex: '+f)+' · Következő beírás: '+(n===4?'tele':(f+n)%4))}
+function empty(){stack=$('type').selectedIndex;a=Array(4).fill(null);n=f=0;order=[];$('item').value=1;draw('Üres')}
+$('empty').onclick=$('type').onchange=empty;empty()
+$('push').onclick=()=>{if(n===4)return draw('Nincs szabad cella');if(!valid('item'))return draw('0–99 közötti egész kell')
+let x=+$('item').value;a[(f+n)%4]=x;n++;if(stack)order.unshift(x);else order.push(x);$('item').value=(x+1)%100;draw('Bekerült: '+x)}
+$('pop').onclick=()=>{if(!n)return draw('Üres szerkezet');let i=stack?n-1:f,x=a[i];a[i]=null;n--;if(!stack)f=(f+1)%4;if(x!==order.shift())throw Error('Sorrend');draw('Kivett érték: '+x)}
+const values=[2,4,6,8,10,12,14]
+let x,idx,frames,mode,high,si,steps
+function search(m,skew){
+let list=[],l=0,r=7
+while(l<r){
+let j=m===0||(m===2&&skew)?l:Math.floor((l+r)/2),v=values[j]
+list.push({j,l,r})
+if(m!==1&&(v===x||(m===0&&v>x)))break
+if(v<x)l=j+1;else r=j}
+return {list,l}}
+function paint(){
+let {list,l}=frames,finish=idx===list.length,now=list[idx],past=list.slice(0,idx).map(o=>o.j),color=i=>now?.j===i?'hit':past.includes(i)?'past':now&&(i<now.l||i>=now.r)?'out':''
+if(mode===2){
+let skew=$('skew').checked,svg='<svg viewBox="0 0 420 '+(skew?310:182)+'" role="img" aria-label="Keresőfa">'
+function node(lo,hi,y,parent){if(lo>=hi)return;let j=skew?lo:Math.floor((lo+hi)/2),u=j*60+30
+if(parent)svg+='<line x1="'+parent[0]+'" y1="'+parent[1]+'" x2="'+u+'" y2="'+y+'" stroke="#597788" stroke-width="2"/>'
+node(lo,j,y+(skew?44:66),[u,y]);node(j+1,hi,y+(skew?44:66),[u,y])
+svg+='<circle cx="'+u+'" cy="'+y+'" r="20" fill="'+({hit:'#ffdf91',past:'#b4e5cf'}[color(j)]||'#e4eff4')+'" stroke="#17675e"/><text x="'+u+'" y="'+(y+6)+'" text-anchor="middle" font-size="18">'+values[j]+'</text>'}
+node(0,7,24,null);$('chart').innerHTML=svg+'</svg>'
+}else $('chart').innerHTML='<div class="row">'+values.map((v,i)=>'<span class="'+color(i)+'"><small>'+(mode===1?i:'')+'</small>'+v+'</span>').join(mode===0?'→':'')+'</div>'
+let text=finish?((mode===1?values[l]:values[list.at(-1).j])===x?'Találat':'Nincs találat')+(mode===1?' · Alsó határ indexe: '+l:''):'Vizsgált kulcs: '+values[now.j]+(mode===1?' · Tartomány: ['+now.l+', '+now.r+')':'')
+put('trace',text+'\nEddigi vizsgálatok: '+list.slice(0,idx+1).map(z=>values[z.j]).join(' → '))
+$('prev').disabled=!idx;$('next').disabled=$('end').disabled=finish}
+function start(){mode=$('method').selectedIndex;idx=0;$('skew').disabled=mode!==2;frames=search(mode,$('skew').checked);paint()
+put('counts','Teljes keresési út hossza · lista: '+search(0).list.length+' · felezés: '+search(1).list.length+' · kiegyensúlyozott fa: '+search(2,false).list.length+' · lánccá nyúlt fa: '+search(2,true).list.length)}
+$('method').onchange=$('skew').onchange=start;$('prev').onclick=()=>{idx--;paint()};$('next').onclick=()=>{idx++;paint()};$('end').onclick=()=>{idx=frames.list.length;paint()}
+function skip(){
+steps=[];si=0;let j=-1
+for(let level=Math.max(...high)-1;level>=0;level--){
+while(true){let k=j+1;while(k<7&&high[k]<=level)k++
+let action=k<7&&values[k]<x
+steps.push([level,j,(k===7?'Nincs jobb szomszéd':('Következő: '+values[k]))+' · '+(action?'jobbra':level?'lefelé':'egyezés vizsgálata')])
+if(!action)break;j=k}}
+steps.push([0,j,values[j+1]===x?'Találat: '+x:'Nincs találat.']);drawSkip()}
+function drawSkip(){let [z,j,msg]=steps[si],html=''
+for(let i=Math.max(...high)-1;i>=0;i--)html+='<div class="level">'+[-1,0,1,2,3,4,5,6].map(k=>'<b class="'+(z===i&&j===k?'hit':high[k]<=i?'empty':'')+'">'+(k===-1?'F':high[k]>i?values[k]:'—')+'</b>').join('')+'</div>'
+$('levels').innerHTML=html;put('report','Cél: '+x+' · Szint: '+z+' · '+msg);$('sstep').disabled=$('send').disabled=si===steps.length-1}
+$('sstep').onclick=()=>{si++;drawSkip()};$('send').onclick=()=>{si=steps.length-1;drawSkip()}
+$('original').onclick=()=>{high=[1,2,1,3,1,2,1];skip()};$('flat').onclick=()=>{high=values.map(()=>1);skip()};$('coin').onclick=()=>{high=values.map(()=>{let h=1;while(h<4&&Math.random()<.5)h++;return h});skip()}
+for(let id of ['target','goal'])$(id).oninput=()=>{if(!valid(id)){ $(id).reportValidity();return }x=+$(id).value;$(id==='target'?'goal':'target').value=x;start();skip()}
+x=10;start();$('original').click()
+</script></html>

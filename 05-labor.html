@@ -1,0 +1,68 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05 · Függvénygép</title><style>
+*{box-sizing:border-box}body{max-width:900px;margin:auto;padding:16px;background:#edf3f5;color:#16384c;font:17px/1.5 system-ui}section{border-radius:16px;background:white;margin:14px 0;padding:16px}h1,h2,a{color:#00695d}h1,h2{margin:8px 0}h2{font-size:21px}input,select,button{font:inherit;padding:8px;border:1px solid #8099a6;border-radius:8px;background:white;color:inherit;max-width:100%;margin:4px 0}button{background:#08695f;color:white;cursor:pointer}svg{display:block;width:100%;max-width:610px;height:auto;margin:8px auto}output{display:block;overflow-wrap:anywhere;background:#ecf6f3;padding:10px;border-radius:8px}#x{width:80px}p{margin:8px 0}#trace{font-family:monospace;overflow-wrap:anywhere}
+</style>
+<a href="05-fuggvenyek.pdf">← 05. fejezet</a><h1>Függvénygép</h1>
+<section><h2>1. Mit ad ki a gép?</h2>
+<label>Szabály <select id="rule"><option>Kétszerezés, majd +1</option><option>Maradék kettővel osztva</option><option>Négyzet</option></select></label>
+<label>Bemenet <input id="x" type="number" min="0" max="127" value="7"></label> <button id="go">Bedobás ↓</button>
+<p id="limit"></p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 410" width="640" height="410" role="img" aria-labelledby="title">
+<title id="title">Függvénygép felső tölcsérrel és alsó kiadóval</title>
+<rect width="640" height="410" rx="22" fill="#f1f6f7"/>
+<g stroke="#16384c" stroke-width="4" stroke-linejoin="round">
+<path d="M238 88H402L351 138V163H289V138Z" fill="#91d2c8"/>
+<rect x="228" y="79" width="184" height="14" rx="7" fill="#fff"/>
+<path d="M269 276V312H371V276" fill="#91d2c8"/>
+<rect x="184" y="151" width="272" height="140" rx="22" fill="#137970"/>
+<rect x="184" y="142" width="272" height="137" rx="22" fill="#1e465a"/>
+<rect x="210" y="180" width="220" height="66" rx="10" fill="#fff"/>
+<rect x="252" y="301" width="136" height="16" rx="8" fill="#16384c"/>
+<rect x="274" y="10" width="92" height="43" rx="10" fill="#ffd283"/>
+<rect x="274" y="348" width="92" height="47" rx="10" fill="#ffd283"/>
+<path d="M320 58V72m-8-8 8 8 8-8M320 321v20m-8-8 8 8 8-8" fill="none"/>
+</g>
+<g fill="#91d2c8"><circle cx="205" cy="162" r="5"/><circle cx="205" cy="259" r="5"/><circle cx="435" cy="162" r="5"/><circle cx="435" cy="259" r="5"/></g>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#16384c" font-weight="bold" font-size="26">
+<text id="input" x="320" y="41">7</text><text id="formula" x="320" y="222">f(x) = 2x + 1</text><text id="output" x="320" y="381">15</text>
+<g font-size="19" text-anchor="start"><text x="34" y="38">Bemenet · x</text><text x="34" y="218">Szabály</text><text x="34" y="378">Kimenet · f(x)</text></g>
+<g font-family="monospace" font-size="22" fill="#08695f"><text id="binIn" x="520" y="39">00000111</text><text id="calc" x="545" y="219">2·7 + 1</text><text id="binOut" x="520" y="379">00001111</text></g></g>
+<path d="M162 32H260M128 211H173M176 371H260M381 32H451M381 371H451" stroke="#7ea2ae" stroke-width="2" stroke-dasharray="5 5"/></svg>
+<output id="result" aria-live="polite"></output><p id="trace"></p>
+</section>
+<section><h2>2. Hogyan lesz a bitsorozatból egyetlen szám?</h2>
+<label>Bitminta <input id="bits" value="001" maxlength="64" spellcheck="false"></label>
+<button id="zero">0 eléírása</button> <button id="empty">Üres szó</button>
+<output id="encoded"></output>
+<p>Az első 1-es a hossz megőrzésére szolgál. Az összehasonlításhoz próbáld ki az 1, 01 és 001 mintákat.</p>
+<label>Természetes szám <input id="num" value="8" maxlength="20" inputmode="numeric"></label>
+<output id="decoded"></output></section>
+<section><h2>3. Szövegből szám</h2><label>Rövid szöveg <input id="txt" value="A" maxlength="24"></label>
+<output id="textcode"></output><p>Próbáld ki az A, Á, 7 és 007 szövegeket. A számításhoz UTF-8 kódolást és pontos BigInt aritmetikát használunk.</p></section>
+<script>
+const el=id=>document.getElementById(id),put=(id,v)=>el(id).textContent=v,bin=x=>x.toString(2).padStart(8,'0'),enc=s=>BigInt('0b1'+s)-1n,dec=n=>(n+1n).toString(2).slice(1)
+let history=[]
+function clearMachine(){
+let i=el('rule').selectedIndex,max=i===2?15:127
+el('x').max=max;put('limit','Megengedett egész bemenet: 0–'+max+'. Mindkét értéket nyolc biten mutatjuk.')
+put('formula',['f(x) = 2x + 1','f(x) = x mod 2','f(x) = x²'][i])
+for(let k of ['input','output','binIn','binOut','calc'])put(k,'?')
+put('result','Jósold meg a kimenetet, majd dobd be a számot!')}
+function run(){
+clearMachine()
+let x=el('x').valueAsNumber,i=el('rule').selectedIndex
+if(!Number.isInteger(x)||x<0||x>+el('x').max)return put('result','Ez a bemenet kívül esik az értelmezési tartományon.')
+let y=[2*x+1,x%2,x*x][i]
+put('input',x);put('output',y);put('binIn',bin(x));put('binOut',bin(y))
+put('calc',['2·'+x+' + 1',x+' mod 2',x+'²'][i])
+put('result','f('+x+') = '+y+'   ·   '+bin(x)+' → '+bin(y))
+history.unshift(x+' → '+y);put('trace','Utolsó próbák: '+history.slice(0,5).join(' | '))}
+el('x').oninput=clearMachine;el('rule').onchange=()=>{history=[];put('trace','');clearMachine()};el('go').onclick=run;run()
+function encode(){let s=el('bits').value;put('encoded',/^[01]*$/.test(s)?'Jelölőbittel: 1'+s+' → '+(enc(s)+1n)+' − 1 = '+enc(s):'Csak 0 és 1 adható meg.')}
+function decode(){let s=el('num').value;put('decoded',/^\d+$/.test(s)?'Eggyel növelve, kettesben: '+(BigInt(s)+1n).toString(2)+' → eredeti szó: '+(dec(BigInt(s))||'ε'):'Nemnegatív egész számot írj be.')}
+function chars(){let a=Array.from(new TextEncoder().encode(el('txt').value)),b=a.map(bin)
+put('textcode','Bájtok: '+(a.join(' ')||'∅')+' · Bitek: '+(b.join(' ')||'ε')+' · Hosszmegőrző kód: '+enc(b.join('')))}
+el('bits').oninput=encode;el('num').oninput=decode;el('txt').oninput=chars
+el('zero').onclick=()=>{if(el('bits').value.length<64)el('bits').value='0'+el('bits').value;encode()}
+el('empty').onclick=()=>{el('bits').value='';encode()};encode();decode();chars()
+</script></html>

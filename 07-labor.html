@@ -1,0 +1,85 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07 · Kernel és rendszerhívások</title>
+<style>
+*{box-sizing:border-box}body{max-width:920px;margin:auto;padding:16px;background:#edf3f5;color:#18384b;font:17px/1.5 system-ui}a,h2{color:#00675e}h1{font-size:clamp(25px,5vw,39px);line-height:1.15}section{border-radius:16px;background:white;padding:20px;margin:18px 0}h2{font-size:22px;margin:0}button,input,select{font:inherit;padding:8px;border:1px solid #829ba8;border-radius:8px;margin:4px 0;background:white;color:inherit;max-width:100%}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:hover,button.main{background:#08695f;color:white}output{display:block;background:#e6f4f1;padding:12px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere;white-space:pre-wrap}p{margin:10px 0}label{display:inline-block;margin-right:8px}input[type=range]{accent-color:#08695f;vertical-align:middle}small{display:block}nav a{display:inline-block;padding:6px}.boxes{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0}.boxes span{padding:9px;background:#edf3f5;border-radius:6px;flex:auto;text-align:center}.boxes .on{background:#18455d;color:white}.boxes .hit{background:#ffdf91}#bytes span{font-family:monospace;white-space:pre}#bars i{display:block;background:#097767;min-height:12px;margin:5px 0 12px;border-radius:6px}#bars i:first-of-type{background:#18455d}ol{padding-left:24px}li.current{font-weight:bold;background:#ffedc1}li.future{color:#677784}code{overflow-wrap:anywhere}@media(max-width:600px){body{padding:9px}section{padding:12px}.boxes span{padding:6px}}
+</style>
+<a href="07-kernel.pdf">← 07. fejezet</a><h1>Egy olvasási kérés útja</h1>
+<nav><a href="#call">1. Rendszerhívás</a><a href="#ipc">2. Architektúra</a><a href="#read">3. Fájlpozíció</a><a href="#cost">4. Pufferelés</a></nav>
+<section id="call"><h2>1. Kié most a vezérlés?</h2>
+<p>A program négy bájtot kér. A gép egyetlen magján közben egy másik szál is munkára kész. A folyamatábra egy lehetséges futást mutat.</p>
+<label>Eset <select id="scenario"><option>Találat a lapgyorsítótárban</option><option>Olvasás a háttértárról</option><option>Érvénytelen fájlleíró</option></select></label>
+<div id="layers" class="boxes"></div>
+<button id="prev">← Vissza</button> <button id="next" class="main">Következő →</button> <button id="finish">Végére</button> <button id="restart">Elölről</button>
+<output id="event" aria-live="polite"></output><ol id="log"></ol>
+<small>A módváltásokat csak a felhasználói és a kernelmód közötti átlépéseknél számoljuk. A szálváltást külön mérjük. A modellben B felhasználói módban fut, amikor megérkezik a megszakítás.</small></section>
+<section id="ipc"><h2>2. Hol működik a fájlszolgáltatás?</h2>
+<label>Felépítés <select id="arch"><option>Kernelben működő fájlrendszer</option><option>Mikrokernel és külön fájlszerver</option></select></label>
+<label><input id="fail" type="checkbox"> Szolgáltatáshiba</label>
+<div id="actors" class="boxes"></div>
+<button id="send" class="main">Egy lépés</button> <button id="start">Új kérés</button>
+<output id="message" aria-live="polite"></output>
+<p>A modellben az adat már memóriában van. A hiba egy komponens váratlan leállását jelenti. A valós következmény a konkrét hibától és a helyreállítási megoldástól függ.</p></section>
+<section id="read"><h2>3. Két leíró és egy fájl</h2>
+<p>A fájl tíz ASCII-bájtot tartalmaz. A felső szám az eltolás. A sárga mezők a legutóbb kiolvasott bájtok.</p>
+<label>Második leíró <select id="link"><option>dup – közös pozíció</option><option>új open – önálló pozíció</option></select></label>
+<label>Kérés <input id="amount" type="range" min="1" max="12" value="4"><b id="quantity"></b> bájt</label>
+<div id="bytes" class="boxes"></div>
+<button class="main" id="a">read(3)</button> <button class="main" id="b">read(4)</button> <button id="close">close(3)</button> <button id="reset">Újranyitás</button>
+<output id="data" aria-live="polite"></output><div id="history"></div>
+<small>A 3 és 4 itt példabeli leíróértékek. A modell a fájl végéig minden rendelkezésre álló bájtot azonnal átad.</small></section>
+<section id="cost"><h2>4. Mennyi munkát takarít meg a puffer?</h2>
+<label>Adatméret <select id="size"><option>1000</option><option selected>4096</option><option>10000</option></select> bájt</label>
+<label>Blokkméret <select id="block"><option>1</option><option>8</option><option selected>64</option><option>256</option><option>4096</option></select> bájt</label>
+<label>Hívásonkénti állandó költség <input id="fixed" type="range" min="0" max="100" value="20"> <b id="value"></b></label>
+<output id="summary"></output><div id="bars"></div>
+<p>A másolás bájtonként egy időegység. A fájl hosszát ismerjük, ezért nincs külön fájlvégpróba. A költségek szemléltető egységek, nem valódi futásidők.</p></section>
+<script>
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v
+const U='Felhasználói mód',K='Kernelmód'
+const begin=[[U,'A','Az alkalmazás meghívja a read függvényt.'],[K,'A','Belépés a kernelbe, a leíró ellenőrzése.']]
+const end=[[K,'A','Négy bájt átvétele a felhasználói pufferbe.'],[U,'A','Visszatérés: 4 bájt.']]
+const cases=[
+[...begin,[K,'A','A keresett lap már a memóriában van.'],...end],
+[...begin,[K,'A','Nincs találat. A rendszer elindítja az olvasást.'],[K,'B','A várakozik, az ütemező B-re vált.'],[U,'B','B dolgozik, az eszköz adatot továbbít.'],[K,'B','Megszakítás érkezik B futása közben. A művelet befejeződött.'],[K,'B','A ismét futásra kész.'],[K,'A','Az ütemező visszavált A-ra.'],...end],
+[...begin,[K,'A','A leíróhoz nincs nyitott fájl.'],[U,'A','A könyvtári függvény −1-et ad, errno = EBADF.']]]
+let pos,steps
+function call(){
+let [mode,thread,detail]=steps[pos],m=0,s=0
+for(let i=1;i<=pos;i++){m+=steps[i][0]!==steps[i-1][0];s+=steps[i][1]!==steps[i-1][1]}
+$('layers').innerHTML=[U,K,'A szál','B szál'].map(v=>'<span class="'+(v===mode||v===thread+' szál'?'on':'')+'">'+v+'</span>').join('')
+put('event',(pos+1)+'/'+steps.length+' · Módváltás: '+m+' · Szálváltás: '+s+'\n'+detail)
+$('log').innerHTML=steps.map(([u,t,d],i)=>'<li class="'+(pos===i?'current':pos<i?'future':'')+'">'+t+' · '+d+'</li>').join('')
+$('prev').disabled=!pos;$('next').disabled=$('finish').disabled=pos===steps.length-1}
+function init(){steps=cases[$('scenario').selectedIndex];pos=0;call()}
+$('scenario').onchange=$('restart').onclick=init;$('prev').onclick=()=>{pos--;call()};$('next').onclick=()=>{pos++;call()};$('finish').onclick=()=>{pos=steps.length-1;call()};init()
+let route,index
+function ipc(){
+let [active,msg]=route[index]
+$('actors').innerHTML=['Kliens','Kernel','Fájlszerver'].slice(0,$('arch').selectedIndex+2).map((v,i)=>'<span class="'+(i===active?'on':'')+'">'+v+'</span>').join('')
+put('message',(index+1)+'/'+route.length+' · '+msg);$('send').disabled=index===route.length-1}
+function rebuild(){
+index=0;let micro=$('arch').selectedIndex,fail=$('fail').checked
+route=[[0,'A kliens olvasást kér.'],[1,micro?'A kernel közvetíti az üzenetet.':'A kernel meghívja a fájlrendszer kódját.']]
+if(micro)route.push([2,'A külön folyamat fogadja a kérést.'])
+if(fail)route.push(micro?[2,'A szerver leállt. A kliens hibakezelést igényel, a kernel működhet tovább.']:[1,'A kernelben bekövetkezett súlyos hiba az egész rendszert leállíthatja.'])
+else{if(micro)route.push([2,'A szerver elkészíti a választ.']);route.push([1,micro?'A kernel közvetíti a választ.':'A kernel befejezi az olvasást.'],[0,'A kliens feldolgozza az adatot.'])}ipc()}
+$('arch').onchange=$('fail').onchange=$('start').onclick=rebuild;$('send').onclick=()=>{index++;ipc()};rebuild()
+let offsets,closed,notes;const file='ABCDEFGHIJ'
+function draw(start=-1,end=-1){
+$('bytes').innerHTML=Array.from(file,(v,i)=>'<span class="'+(i>=start&&i<end?'hit':'')+'">'+i+'<br>'+v+'</span>').join('')
+put('data','3-as: '+(closed?'lezárva':offsets[0])+' · 4-es: '+offsets[1]+'\n'+(notes.at(-1)||'Még nem történt olvasás.'))
+$('history').innerHTML=notes.slice(-6,-1).join('<br>');$('close').disabled=closed}
+function read(i){
+let p=offsets[i],q=Math.min(file.length,p+ +$('amount').value)
+if(!i&&closed){notes.push('read(3) → −1, EBADF');draw();return}
+offsets[i]=q;if(!$('link').selectedIndex)offsets[1-i]=q
+notes.push('read('+(i+3)+', …, '+$('amount').value+') → '+(q-p)+' · '+(file.slice(p,q)||'fájlvég'));draw(p,q)}
+function reset(){offsets=[0,0];closed=false;notes=[];draw()}
+$('a').onclick=()=>read(0);$('b').onclick=()=>read(1);$('close').onclick=()=>{closed=true;notes.push('close(3) → 0');draw()}
+$('link').onchange=$('reset').onclick=reset;$('amount').oninput=()=>put('quantity',$('amount').value);$('amount').oninput();reset()
+function cost(){
+let n=+$('size').value,b=+$('block').value,c=+$('fixed').value,h=Math.ceil(n/b),total=n+h*c,ref=n*(1+c)
+put('value',c);put('summary','Adatot adó hívások: '+h+' · Utolsó rész: '+(n-(h-1)*b)+' bájt\nKöltség: '+n+' + '+h+' × '+c+' = '+total)
+$('bars').innerHTML='Bájtonként: '+ref+'<i></i>Blokkonként: '+total+'<i style="width:'+100*total/ref+'%"></i>'}
+for(let id of ['size','block','fixed'])$(id).oninput=cost;cost()
+</script></html>

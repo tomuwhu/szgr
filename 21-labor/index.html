@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="hu">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21. Chrome DevTools – Képtár</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./stilus.css">
+<script defer src="./keptar.js"></script>
+<main>
+<header>21 &nbsp; / &nbsp; CHROME DEVTOOLS</header>
+<h1>Mennyi helyet foglal a képtár?</h1>
+<p>A 19. fejezet világítótornya négy formátumban. Válassz korlátot, és figyeld meg, hogyan változik a lista.</p>
+<div class="vezerlo">
+<label for="hatar">Fájlméret</label>
+<select id="hatar"><option value="0">Összes kép</option><option value="30000">30 000 bájt alatt</option><option value="40000">40 000 bájt alatt</option></select>
+<button id="betolt">Újratöltés</button>
+</div>
+<section aria-live="polite">
+<h2 id="osszeg">Betöltés…</h2>
+<ul id="lista"></ul>
+</section>
+<div class="proba">
+<button id="hiba">404-es próba</button>
+<button id="meres">Rendezés mérése</button>
+<button id="torol">Szűrő törlése</button>
+</div>
+<p id="uzenet" role="status"></p>
+<small>Az összeg a képfájlok mérete. Ez az oldal csak a méretadatokat tölti le.</small>
+</main>
+</html>

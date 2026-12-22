@@ -1,0 +1,80 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04-01 · Nyelvek és gépek</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1060px;padding:24px;background:#eff4f5;color:#142d44;font:16px/1.5 system-ui}a,small{color:#006959}h1{font-size:clamp(28px,5vw,44px);margin:8px 0;letter-spacing:-.04em}button,input,select{font:inherit;border:1px solid #96aeb8;border-radius:8px;padding:9px 13px;background:white;color:inherit;max-width:100%}button{cursor:pointer}button:hover,tr.on{background:#d0f4e9}button:disabled{opacity:.45;cursor:default}#next,#play{background:#00695d;color:white}section,aside{background:white;border:1px solid #d3dfe4;border-radius:14px;padding:19px;margin-top:16px;min-width:0}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}main{display:grid;grid-template-columns:3fr 2fr;gap:14px}h2{font-size:19px;margin:0 0 12px}#tape{display:flex;flex-wrap:wrap;gap:4px;padding:20px 0}#tape b{background:#e5edf1;border-radius:5px;text-align:center;min-width:29px;font: bold 20px/42px monospace}#tape .past{color:#607381;background:#f4f6f7}#tape .head{background:#ffcf74;color:#382100;box-shadow:inset 0 -4px #b15a00}#state{background:#18374c;color:white;border-radius:9px;padding:14px;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:6px;border-bottom:1px solid #dfe7ea}#log{font:15px/1.7 monospace;overflow-wrap:anywhere}#error{color:#962f20}label{display:block;font-weight:600}#word{width:180px}#rule{color:#006959;font-weight:600} @media(max-width:760px){main{display:block}body{padding:10px}section,aside{padding:12px}}
+</style>
+<a href="04-01-elmelet.pdf">← 04-01 · Jegyzet</a>
+<h1>Nyelvek és gépek</h1>
+<label for="mode">Kísérlet</label>
+<select id="mode"><option>1 · Nyelvtani levezetés</option><option>2 · Véges automata – jegykapu</option><option>3 · Veremautomata – csoport</option><option>4 · Turing-gép – párosítás</option><option>5 · Turing-gép – végtelen futás</option></select>
+<p id="intro"></p>
+<section><div class="row"><label for="word" id="label">Bemenet</label><input id="word" maxlength="24" autocomplete="off" spellcheck="false"><button id="reset">Újrakezdés</button><span id="examples" class="row"></span></div><div role="alert" id="error"></div></section>
+<main><section><small id="count"></small><div id="tape"></div><div id="state" aria-live="polite"></div><p id="rule"></p>
+<div class="row"><button id="back">← Vissza</button><button id="next">Lépés →</button><button id="play">Lejátszás</button><button id="end">Végére</button></div>
+<p id="legend"></p><h2>Az utolsó hat lépés</h2><div id="log"></div></section>
+<aside><h2>Szabályok</h2><table id="rules"></table><p id="tip"></p></aside></main>
+<script>
+const $=id=>document.getElementById(id)
+const descriptions=[
+'Az S → jSa és S → ε szabályokkal építs szót. Add meg a kívánt párok számát 0 és 12 között.',
+'Azonnali belépés. Minden j (jegy) után pontosan egy a (áthaladás) következzen.',
+'Csoportos belépés. Először az összes jegy, majd ugyanannyi áthaladás. A verem minden jegyhez egy jelet tárol.',
+'Ugyanaz a csoportszabály egyetlen írható szalagon. Minden körben egy j és egy a kap jelölést.',
+'A fej minden lépésben jobbra halad, az üres mezőkön is. A labor 30 lépés után szünetet tart.']
+const examples=[['3','0','5'],['jaja','jjaa','jaaj',''],['jjaa','jaja','jjja',''],['jjaa','jaja','jaa','jjja',''],['ja','']]
+const dfa={Z:{j:'N',a:'H'},N:{j:'H',a:'Z'},H:{j:'H',a:'H'}}
+const tm={K:{X:'XRK',j:'XRP',Y:'YRE','□':'□SA'},P:{j:'jRP',Y:'YRP',a:'YLV'},V:{j:'jLV',Y:'YLV',X:'XRK'},E:{Y:'YRE','□':'□SA'}}
+let mode,frames,pos,timer,rows
+function build(m,w){
+let out=[],q=m===1?'Z':m===2?'J':m===4?'∞':'K',s=w,h=0,stack=0
+function push(key,action,result=''){out.push({q,s,h,stack,key,action,result})}
+if(!m){q='S';s='S';for(let i=0;i<Number(w);i++){push('grow','S → jSa');s='j'+s+'a';h++}push('finish','S → ε');s=s.replace('S','');h=-1;push('','','Kész szó: '+(s||'ε'));return out}
+if(m<3){
+for(let c of w){
+if(m===1){let n=dfa[q][c];push(q+c,q+' → '+n+' ('+c+')');q=n}
+else if(c==='j'&&q==='J'){push('add','Egy jel a verembe');stack++}
+else if(c==='a'&&stack){push('pop','Egy jel lekerül');stack--;q='Á'}
+else{push('bad','Tiltott lépés','Elutasítva');return out}
+h++}
+push('','',(m===1?q==='Z':stack===0)?'Elfogadva':'Elutasítva');return out}
+s+='□'
+for(;;){
+if(q==='A'||q==='R'){push('','',q==='A'?'Elfogadva':'Elutasítva');return out}
+if(m===4&&h===30){push('','','Lépéskorlát · a gép még fut');return out}
+let c=s[h],r=m===4?c+'R∞':tm[q][c], [write,dir,n]=r||c+'SR'
+push(m===4?'loop':r?q+c:'bad',q+' olvas: '+c+' · ír: '+write+' · '+({L:'←',R:'→',S:'marad'})[dir]+' · '+n)
+s=s.slice(0,h)+write+s.slice(h+1);h+=dir==='R'?1:dir==='L'?-1:0;if(h===s.length)s+='□';q=n
+}}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Lejátszás'}
+function show(){
+let f=frames[pos],last=pos===frames.length-1
+if(last)stop()
+$('count').textContent=pos+'. lépés'
+$('tape').innerHTML=Array.from(f.s+(mode===1||mode===2?'⊣':'' )||'ε',(c,i)=>'<b class="'+(i===f.h?'head':i<f.h&&mode<3?'past':'')+'">'+c+'</b>').join('')
+$('state').textContent=(mode?'Állapot: '+f.q+'   ':'')+(mode===2?' · Verem: ⊥'+'I'.repeat(f.stack)+'   ':'')+(f.result?' · '+f.result:'')
+$('rule').textContent=f.action?(last?'Ok: ':'Következik: ')+f.action:'A kísérlet vége'
+$('back').disabled=!pos;for(let id of ['next','end','play'])$(id).disabled=last
+$('log').innerHTML=frames.slice(Math.max(0,pos-6),pos).map((v,i)=>Math.max(0,pos-6)+i+1+'. '+v.action).join('<br>')||'Kezdőhelyzet'
+$('rules').innerHTML='<tr><th>Feltétel</th><th>Művelet</th></tr>'+rows.map(([k,a,b])=>'<tr class="'+(k===f.key?'on':'')+'"><td>'+a+'</td><td>'+b+'</td></tr>').join('')
+}
+function reset(){
+stop();let w=$('word').value
+let ok=mode?/^[ja]*$/.test(w):/^(?:[0-9]|1[012])$/.test(w)
+$('error').textContent=ok?'':mode?'Csak j és a használható. Az üres mező az üres szó.':'Adj meg egy egész számot 0 és 12 között.'
+$('error').closest('section').nextElementSibling.hidden=!ok
+document.querySelector('main').style.display=ok?'':'none'
+if(ok){frames=build(mode,w);pos=0;show()}}
+function setup(){
+mode=$('mode').selectedIndex
+$('intro').textContent=descriptions[mode];$('label').textContent=mode?'Szó (0–24 jel)':'Párok'
+$('examples').replaceChildren()
+examples[mode].forEach(w=>{let b=document.createElement('button');b.textContent=w||'ε';b.onclick=()=>{$('word').value=w;reset()};$('examples').append(b)})
+rows=[[['grow','Van még pár','S → jSa'],['finish','Nincs több','S → ε']],Object.entries(dfa).flatMap(([q,t])=>Object.entries(t).map(([c,n])=>[q+c,q+', '+c,n])),[['add','J és j','I betolása'],['pop','J vagy Á, a és I','I levétele, Á'],['bad','Egyéb jelhelyzet','Elutasítás']],Object.entries(tm).flatMap(([q,t])=>Object.entries(t).map(([c,r])=>[q+c,q+', '+c,[...r].join(' · ')])).concat([['bad','Egyéb','Marad, R állapot']]),[['loop','∞, bármely jel','Változatlan, →, ∞']]][mode]
+$('legend').textContent=['A sárga S helyére kerül a következő szabály jobb oldala.','Sárga a következő jel. ⊣ a bemenet vége. Z zárt, N nyitott, H hiba.','A verem teteje jobbra van. ⊥ az alja. J a jegyszakasz, Á az áthaladási szakasz.','Sárga a fej helye. □ üres mező. A táblázat sorrendje írt jel, mozgás (L balra, R jobbra, S marad), új állapot.','A látható szalag szükség szerint bővül.'][mode]
+$('tip').textContent=['ε az üres szó.','Csak Z fogad el a szó végén.','A szó végén csak az üres verem fogad el.','K keres, P párt keres, V visszalép, E ellenőriz. A elfogad, R elutasít.','Nincs megállító átmenet.'][mode]
+$('word').value=examples[mode][0];reset()}
+$('mode').onchange=setup;$('word').oninput=reset;$('reset').onclick=reset
+$('back').onclick=()=>{stop();pos--;show()};$('next').onclick=()=>{stop();pos++;show()};$('end').onclick=()=>{stop();pos=frames.length-1;show()}
+$('play').onclick=()=>{if(timer)return stop();$('play').textContent='Szünet';timer=setInterval(()=>{pos++;show()},650)}
+setup()
+</script></html>

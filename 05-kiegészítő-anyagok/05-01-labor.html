@@ -1,0 +1,65 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05-01 · Cantor-labor</title>
+<style>
+*{box-sizing:border-box}body{max-width:920px;margin:auto;padding:16px;background:#edf3f5;color:#17364a;font:17px/1.5 system-ui}a,h2{color:#006759}h1{font-size:clamp(26px,5vw,39px);margin:8px 0}section{border-radius:16px;background:white;padding:18px;margin:16px 0}h2{font-size:21px;margin:0}button,input{font:inherit;padding:8px;border:1px solid #829ba8;border-radius:8px;margin:3px;background:white;color:inherit;max-width:100%}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:hover,button.main{background:#08695f;color:white}output{display:block;background:#e6f4f1;padding:12px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere}table{border-collapse:collapse;text-align:center;width:100%;margin:12px 0}td,th{padding:5px;border-bottom:1px solid #d5e0e6}#grid button{width:100%;margin:0;padding:7px 0;min-width:31px}#grid td{padding:2px}.diag{background:#ffda8b;font-weight:bold}.chosen{background:#fff1cd}#grid tfoot{background:#16485d;color:white}#grid tfoot td.hit{background:#08695f;box-shadow:inset 0 -4px #ffbd3c}.scroll{overflow:auto}#words{display:flex;flex-wrap:wrap}#words button{font:16px monospace}p{margin:10px 0}input[type=range]{width:90%;accent-color:#08695f}small{display:block}button[aria-pressed=true]{background:#16485d;color:white}#count{font-weight:bold}@media(max-width:550px){body{padding:8px}section{padding:12px}td,th{padding:4px}#grid{font-size:15px}}
+</style>
+<a href="05-01-kiszamithatosag.pdf">← Jegyzet · 05-01</a><h1>Hogyan hiányozhat mindig egy sor?</h1>
+<section><h2>1. A véges szavak sorszáma</h2>
+<p>A lista nullával kezdődik. Kattints egy szóra, vagy adj meg saját sorszámot. Az ε az üres szó.</p><div id="words"></div>
+<label>Sorszám <input id="index" inputmode="numeric" maxlength="24" size="14" value="8"></label>
+<output id="decode"></output>
+<label>Bitsor <input id="word" maxlength="64" size="14" value="001" spellcheck="false"></label>
+<output id="encode"></output>
+</section>
+<section><h2>2. Építsd meg az ellenátlót!</h2>
+<p>Minden sor egy függvény első néhány értéke. A számozás nulláról indul. Kattints egy bitre az átírásához. A sárga mezők alkotják a főátlót, az utolsó sorban minden átlóbeli bit ellenkezője áll.</p>
+<button id="step" class="main">Következő eltérés</button><button id="random">Véletlen tábla</button><button id="reset">Eredeti tábla</button>
+<div class="scroll"><table id="grid" aria-label="Szerkeszthető függvénytáblázat"></table></div>
+<output id="proof" aria-live="polite"></output>
+<button id="append">A hiányzó sor felvétele</button>
+<p>A bővítés egy új oszlopot is kér. A régi sorok folytatását és az új sor utolsó bitjét itt nullának választjuk. Nyolc sor a kijelző határa.</p>
+<div id="added"></div>
+</section>
+<section><h2>3. Hány függvény fér el egy véges listán?</h2>
+<label for="n">Bemenetek száma: <b id="count"></b></label><input id="n" type="range" min="1" max="12" value="3">
+<output id="total"></output><div class="scroll"><table id="finite"></table></div>
+<p>A teljes táblázatban minden lehetséges sor szerepel. Az első n sorból képzett ellenátló helyét is megjelöltük. A további sorokhoz már nincs saját átlós oszlop.</p></section>
+<section><h2>4. Várakozás vagy elakadás?</h2>
+<p>Négy mintaprogram fut ugyanazon a bemeneten. Minden körben a kiválasztott ütemezés szerint egy lépést kapnak a soron következő programok.</p>
+<button id="round" class="main">Egy kör</button><button id="schedule">Ütemezés váltása</button><button id="restart">Elölről</button>
+<output id="policy"></output>
+<table><thead><tr><th>Program</th><th>Lépések</th><th>Eredmény</th></tr></thead><tbody id="tasks"></tbody></table>
+<details><summary>Mit tudunk a programok szabályából?</summary><p>P₀ két lépés után nullát ad. P₁ egyetlen állapotban marad örökké. P₂ négy lépés után egyet, P₃ kilenc lépés után nullát ad. P₁ végtelen futását a szabály bizonyítja. A várakozás hossza önmagában nem dönt.</p></details>
+</section>
+<script>
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v,word=i=>(BigInt(i)+1n).toString(2).slice(1)
+function decode(){let v=$('index').value;if(!/^\d+$/.test(v))return put('decode','Nemnegatív egész kell.');let s=word(v);put('decode','Eggyel növelve: 1'+s+'₂ → az első bit elhagyása után: '+(s||'ε'))}
+function encode(){let s=$('word').value;put('encode',/^[01]*$/.test(s)?(s||'ε')+' → 1'+s+'₂ → sorszám: '+(BigInt('0b1'+s)-1n):'Csak 0 és 1 adható meg.')}
+for(let i=0;i<15;i++){let b=document.createElement('button');b.textContent=i+' · '+(word(i)||'ε');b.onclick=()=>{$('index').value=i;$('word').value=word(i);decode();encode()};$('words').append(b)}
+$('index').oninput=decode;$('word').oninput=encode;decode();encode()
+let a,k
+function diagonal(){return a.map((r,i)=>1-r[i])}
+function draw(){
+let g=diagonal(),t='<thead><tr><th>x</th>'+a.map((_,j)=>'<th>'+j+'</th>').join('')+'</tr></thead><tbody>'
+a.forEach((r,i)=>{t+='<tr class="'+(k===i?'chosen':'')+'"><th>f<sub>'+i+'</sub></th>'+r.map((v,j)=>'<td><button class="'+(i===j?'diag':'')+'" aria-label="Sor '+i+', oszlop '+j+', érték '+v+'" onclick="flip('+i+','+j+')">'+v+'</button></td>').join('')+'</tr>'})
+$('grid').innerHTML=t+'</tbody><tfoot><tr><th>g</th>'+g.map((v,j)=>'<td class="'+(j===k?'hit':'')+'">'+v+'</td>').join('')+'</tr></tfoot>'
+put('proof','A(z) '+k+'. sor kizárva: f'+k+'('+k+') = '+a[k][k]+', míg g('+k+') = '+g[k]+'. A '+g.join('')+' kezdetű függvény mind a(z) '+a.length+' sortól eltér.')
+$('append').disabled=a.length>=8}
+function flip(i,j){a[i][j]^=1;k=i;put('added','');draw();$('grid').querySelectorAll('button')[i*a.length+j].focus({preventScroll:true})}
+function reset(){a=['01010','11100','10011','00110','11001'].map(s=>Array.from(s,Number));k=0;put('added','');draw()}
+$('reset').onclick=reset;$('step').onclick=()=>{k=(k+1)%a.length;draw()}
+$('random').onclick=()=>{a=a.map(r=>r.map(()=>Math.random()<.5?0:1));put('added','');draw()}
+$('append').onclick=()=>{let g=diagonal();k=a.length;a.forEach(r=>r.push(0));a.push([...g,0]);draw();put('added','Felvett sor: '+g.join('')+'0. Új ellenátló: '+g.join('')+'1. Az új koordináta ismét megkülönbözteti őket.')};reset()
+function finite(){let n=+$('n').value,num=2**n,bits=i=>i.toString(2).padStart(n,'0'),g=Array.from({length:n},(_,i)=>1-Number(bits(i)[i])).join(''),idx=parseInt(g,2)
+put('count',n);put('total',num+' függvény. Az első '+n+' sor ellenátlója: '+g+'. Megtalálható a(z) '+idx+'. indexen.')
+let rows=Array.from({length:Math.min(num,Math.max(n,8))},(_,i)=>i)
+if(!rows.includes(idx))rows.push(idx)
+$('finite').innerHTML='<tr><th>Index</th><th>Értékek</th></tr>'+rows.map(i=>'<tr class="'+(idx===i?'chosen':'')+'"><td>'+i+'</td><td>'+bits(i)+'</td></tr>').join('')+(rows.length<num?'<tr><td colspan="2">Kivonat a teljes listából</td></tr>':'')}
+$('n').oninput=finite;finite()
+let ticks,rounds,fair=true,limits=[2,Infinity,4,9]
+function show(){put('policy',(fair?'Körönként minden futó program lép.':'Csak az első befejezetlen program lép.')+' Körök: '+rounds)
+$('tasks').innerHTML=ticks.map((v,i)=>'<tr><td>P'+i+'</td><td>'+v+'</td><td>'+(v===limits[i]?(i===2?1:0):v?'még fut':'vár')+'</td></tr>').join('')}
+function restart(){ticks=[0,0,0,0];rounds=0;show()}
+$('round').onclick=()=>{rounds++;for(let i=0;i<4;i++)if(ticks[i]<limits[i]){ticks[i]++;if(!fair)break}show()}
+$('schedule').onclick=()=>{fair=!fair;restart()};$('restart').onclick=restart;restart()
+</script></html>

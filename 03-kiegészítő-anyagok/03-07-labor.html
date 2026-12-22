@@ -1,0 +1,77 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alaplaplabor · 03–07</title>
+<style>
+*{box-sizing:border-box}body{max-width:1180px;margin:24px auto;padding:0 3%;background:#eef3f6;color:#16344d;font:16px/1.5 system-ui}h1{font-size:clamp(30px,5vw,47px);letter-spacing:-.04em;margin:4px 0 15px}h2,h3,p{margin:4px 0 12px}h2{font-size:23px}h3{font-size:17px}small,a,b,output{color:#056859;font-weight:650}nav,.flex,.buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}nav{margin:14px 0}main{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px}article,aside{padding:20px;border-radius:16px;background:white;min-width:0}button,input,textarea,select{font:inherit;border:1px solid #b5c7d0;border-radius:8px;background:white;color:inherit;padding:8px 11px}button{cursor:pointer}button.active,button:hover:enabled,#next{background:#086b60;color:white}button:disabled{opacity:.5;cursor:default}input,select,textarea{width:100%;margin:4px 0 9px;accent-color:#086b60}textarea{font:15px/1.45 Consolas,monospace;resize:vertical}label{font-size:14px;display:block;font-weight:600}.cols,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.stats{margin:14px 0}.stats div,#why{background:#edf6f5;padding:12px;border-radius:10px;font-size:14px}.stats strong{font-size:23px;display:block;color:#07695e}#why{font-size:16px;margin:12px 0;border-left:4px solid #08786d}table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}th,td{padding:6px;border-bottom:1px solid #dfe9eb}th{font-size:13px}tr.focus{background:#fff1cf}.bits{display:flex;gap:5px;margin:12px 0;flex-wrap:wrap}.bits span{padding:9px 13px;border-radius:7px;background:#16344d;color:white;flex:auto}.bits span:nth-child(2){background:#08695d}.bits span:nth-child(3){background:#914117}code{font:bold 19px monospace;letter-spacing:2px;display:block}.scroll{overflow:auto}#err{color:#a73515}#hint{font-size:14px;margin:15px 0 0}.bar{height:16px;background:#dfebec;border-radius:5px;margin:6px 0 15px;overflow:hidden}.bar i{display:block;height:100%;background:#128479}canvas{width:100%;max-width:420px;display:block;margin:auto}footer{margin:18px 0;font-size:14px}.bank{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 14px}.bank span{background:#e5edf3;text-align:center;padding:8px;border-radius:5px}.bank .open{background:#09695e;color:white}.bank .chosen{background:#994519;color:white} @media(max-width:820px){main{grid-template-columns:1fr}aside,article{padding:13px}body{margin-top:12px}.stats strong{font-size:19px}}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:6px 0 14px}.cells div{text-align:center;background:#e6edf2;padding:7px 1px;border-radius:6px;font-size:14px}.cells .valid{color:white;background:#09695e}.cells .stale{background:#ffdebe;color:#772d0a;text-decoration:line-through}.cells .recent{outline:3px solid #e6a22f}.cells small{display:block;color:inherit;font-size:11px}svg{display:block;width:100%;margin:auto;max-height:340px}#out{overflow-wrap:anywhere}.flex{justify-content:space-between}#why{font-size:15px}svg{font:16px system-ui}tr.focus{font-weight:bold}.path{border-left:4px solid #097569;padding-left:12px;margin:12px 0}.stats strong{font-size:20px}#inputs label{margin-bottom:4px}button:hover{cursor:pointer}</style>
+<small>03–07　 /　 SZÁMÍTÓGÉPES RENDSZEREK</small>
+<h1>Alaplaplabor</h1>
+<nav id="tabs"></nav>
+<main><aside><div id="inputs"></div><div id="err" role="alert"></div><div id="hint"></div></aside>
+<article><h2 id="title"></h2><button id="reset">Alapértékek</button><div id="out" aria-live="polite"></div></article></main>
+<footer><a href="03-07-alaplap.pdf">A fejezet PDF-ben</a> · Oktatási modell. Az időértékek a megadott paraméterekből származnak. A program helyben fut.</footer>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),num=s=>Number($(s).value),fmt=v=>v.toLocaleString('hu-HU',{maximumFractionDigits:3}),pct=x=>fmt(x*100)+'%',hex=x=>'0x'+x.toString(16).toUpperCase().padStart(2,'0');
+const opt=(id,label,options,def=0)=>'<label>'+label+'<select id="'+id+'">'+options.map((x,i)=>'<option '+(def===i?'selected':'')+'>'+x+'</option>').join('')+'</select></label>';
+const slide=(id,label,min,max,value,step=1)=>'<label>'+label+'　<output id="'+id+'v">'+value+'</output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+value+'" step="'+step+'"></label>';
+const stats=a=>'<div class="stats">'+a.map(([name,n])=>'<div>'+name+'<strong>'+n+'</strong></div>').join('')+'</div>';
+const table=(heads,rows,focus=-1)=>'<div class="scroll"><table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(focus===i?'focus':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const bar=(s,x)=>'<div>'+s+'</div><div class="bar"><i style="width:'+100*x+'%"></i></div>';
+
+const index=id=>$(id).selectedIndex, gen=[1,2,3,4,5],widths=[1,2,4,8,16],speed=[5,10,20];
+const usb=x=>x*125*(x===5?.8:128/132);
+const pcie=(gen,width)=>[0,2.5,5,8,16,32][gen]*width*125*(gen<3?.8:128/130);
+const info=s=>'<div id="why">'+s+'</div>';
+function limit(rows){
+ let min=Math.min(...rows.map(x=>x[1])),max=Math.max(...rows.map(x=>x[1]));
+ return rows.map(([s,x])=>bar(s+' · '+fmt(x)+' MB/s'+(x===min?' ◀ korlát':''),x/max)).join('')
+}
+let tab=0;
+function dma(){
+ let i=stage,valid=Math.min(4,Math.max(0,i-2)),interrupt=!index('notify'),data=['2A','73','10','B4'],names=['Kérés','Leképezés','Indítás','DMA 1','DMA 2','DMA 3','DMA 4','Befejezés','Észlelés','Átadás'];
+ let desc=['Az alkalmazás 16 KiB olvasását kéri. A sorban még nincs új parancs.','Az illesztőprogram előkészíti a puffert és az eszköz számára használható DMA-címet.','A CPU közzéteszi a leírót, majd regiszterírással jelzi a vezérlőnek az új munkát.',...data.map((x,j)=>'A vezérlő a(z) '+(j+1)+'. darabot a RAM-ba írja. Az alkalmazás még nem használhatja a puffert.'),'Az eszköz befejezési bejegyzést ír. '+(interrupt?'Megszakítást kér.':'A CPU következő ellenőrzésére vár.'),interrupt?'A megszakításkezelő ellenőrzi a befejezési sort.':'A CPU lekérdezi az állapotot, és megtalálja a kész bejegyzést.','A meghajtóprogram elvégzi a szükséges szinkronizálást, majd átadja az adatot az alkalmazásnak.'];
+ $('out').innerHTML='<div class="buttons"><button id="prev" '+(!i?'disabled':'')+'>Vissza</button><button id="next" '+(i===9?'disabled':'')+'>Lépés →</button><b>'+i+' / 9 · '+names[i]+'</b></div>'+stats([['Átvitt adat',valid*4+' KiB'],['Olvasható?',i===9?'igen':'még nem']])+'<h3>RAM · négy 4 KiB-os rész első bájtja</h3><div class="cells">'+data.map((x,j)=>'<div class="'+(j<valid?'valid':'')+'">'+(j<valid?'0x'+x:'–')+'</div>').join('')+'</div>'+info(desc[i])+table(['Résztvevő','Állapot'],[['CPU',i<2?'Előkészítés':i===2?'Parancskiadás':i<8?interrupt?'Más munkát végezhet':'Állapotot figyel':i===8?'Befejezés vizsgálata':'Puffer átadva'],['Vezérlő',i<2?'Várakozik':i<7?'Művelet folyamatban':'Kész'],['Alkalmazás',i<9?'Adatra vár':'Adat elérhető']]);
+ $('prev').onclick=()=>{stage--;dma()};$('next').onclick=()=>{stage++;dma()}
+}
+let stage=0;
+function setup(i){
+ if(i===4){
+ tab=4;stage=0;[...$('tabs').children].forEach((b,j)=>{b.classList.toggle('active',j===4);b.setAttribute('aria-pressed',j===4)});
+ $('title').textContent='Egy 16 KiB-os olvasás útja';$('inputs').innerHTML=opt('notify','Értesítési mód',['Megszakítás','Lekérdezés']);$('hint').textContent='Egyszerűsített, soralapú DMA-modell. A 4 KiB-os részek a szemléltetést szolgálják. A protokoll adatcsomagjai ennél kisebbek is lehetnek.';dma();return
+ }
+ tab=i;[...$('tabs').children].forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j)});
+ $('title').textContent=['Ki osztozik a kapcsolaton?','A PCIe-kapcsolat két vége','Milyen USB-mód érhető el?','Külső SSD → RAM → célmeghajtó'][i];
+ $('inputs').innerHTML=[
+ opt('route','A második SSD bekötése',['Lapkakészlet','Közvetlenül a CPU-hoz'])+opt('dir','A második SSD művelete',['Olvasás','Írás'])+slide('cap','Közös kapcsolat irányonként (MB/s)',500,8000,4000,100)+slide('disk','Második SSD igénye (MB/s)',0,7000,3200,100)+slide('usb','USB-olvasás (MB/s)',0,2000,1000,100)+slide('net','Hálózati fogadás (MB/s)',0,1200,800,100),
+ opt('g1','Alaplapi port · generáció',gen,3)+opt('w1','Bekötött sávok',widths,2)+opt('g2','Kártya · generáció',gen,2)+opt('w2','Kártya sávjai',widths,4)+opt('data','Adat csomagonként (B)',[32,64,128,256,512,1024],3)+slide('extra','Modellezett többlet (B)',12,48,24,4),
+ opt('host','Gazdagép (Gbit/s)',speed,2)+opt('cable','Kábel (Gbit/s)',speed,1)+opt('case','Külső ház (Gbit/s)',speed,2)+opt('hub','Köztes hub',['Nincs','5','10','20'])+slide('eff','Protokoll utáni hatásfok (%)',50,100,90)+slide('drive','Meghajtó olvasása (MB/s)',100,3500,2000,50)+slide('other','Más forgalom a hubon (MB/s)',0,2200,300,50),
+ opt('source','USB üzemmód (Gbit/s)',speed,1)+slide('src','Forrás olvasása (MB/s)',100,3000,1800,50)+opt('dest','Cél kapcsolata',['SATA 3 Gbit/s','SATA 6 Gbit/s','PCIe 3.0 ×2','PCIe 4.0 ×4'],1)+slide('sink','Cél írása (MB/s)',100,6000,550,50)+slide('size','Másolt adat (GB)',1,100,10)+opt('chunk','Puffer mérete (kB)',[4,64,1000,4000],2)+slide('lat','Többlet szakaszonként (µs)',0,500,50,10)+opt('overlap','Pufferek',['Kettő · átfedéssel','Egy · egymás után'])
+ ][i];
+ $('hint').textContent=['A teljesített rátákat azonos irányban, az igények arányában osztjuk el. A közvetlen CPU-út a modellben elegendő kapacitást kap.','Az ×16 méretű foglalatnak lehet csak négy bekötött sávja. A becslés egyetlen irányra, folyamatos forgalomra érvényes.','USB 3.2 mintamodell. A résztvevők támogatják az alacsonyabb felsorolt módokat is. A hub meglévő adatfolyama elsőbbséget kap.','Decimális GB, MB és kB. A kódolás utáni linkkeret 90%-a használható. A memória és a CPU nem korlátoz. Az idő nem valós eszközmérés.'][i];
+ render()
+}
+function topology(){
+ let cpu=index('route'),write=index('dir'),d=num('disk'),a=num('usb'),n=num('net'),c=num('cap'),up=a+n+(!cpu&&!write?d:0),down=(!cpu&&write?d:0),ratio=up?Math.min(1,c/up):1,rate=cpu?d:write?Math.min(d,c):d*ratio;
+ let box=(x,y,w,s,v,color='#16344d')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="60" rx="9" fill="'+color+'"/><text x="'+(x+w/2)+'" y="'+(y+24)+'" text-anchor="middle" fill="white">'+s+'</text><text x="'+(x+w/2)+'" y="'+(y+46)+'" text-anchor="middle" fill="white">'+v+'</text>';
+ let diagram='<svg viewBox="0 0 640 314" role="img" aria-label="CPU, lapkakészlet és a csatlakozó eszközök"><g stroke="#65879b" stroke-width="4" fill="none"><path d="M320 66V152 M320 212V226 H99V248 M320 212V248"/><path d="'+(cpu?'M425 36H541V248':'M320 226H541V248')+'"/></g>'+box(215,6,210,'CPU és RAM','memóriavezérlő')+box(192,152,256,'Lapkakészlet',fmt(c)+' MB/s irányonként','#09695e')+box(4,248,190,'USB ↑',fmt(a*ratio)+' MB/s')+box(225,248,190,'Hálózat ↑',fmt(n*ratio)+' MB/s')+box(446,248,190,'SSD '+(write?'↓':'↑'),fmt(rate)+' MB/s',cpu?'#09695e':'#16344d')+'<text x="300" y="101" text-anchor="end" fill="#075f57">↑ '+fmt(up*ratio)+' MB/s</text><text x="340" y="128" fill="#963e19">↓ '+fmt(Math.min(c,down))+' MB/s</text></svg>';
+ $('out').innerHTML=diagram+stats([['Felfelé igény',fmt(up)],['Lefelé igény',fmt(down)],['Kiszolgálatlan MB/s',fmt(Math.max(up-c,0)+Math.max(down-c,0))]])+bar('Felfelé · '+pct(Math.min(1,up/c)),Math.min(1,up/c))+bar('Lefelé · '+pct(Math.min(1,down/c)),Math.min(1,down/c))+info('A lapkakészlet felől a CPU felé tartó igények '+pct(ratio)+'-a teljesül. '+(cpu?'A második SSD elkerüli a közös kapcsolatot.':write?'Az SSD írása ellenkező irányban halad.':'Az SSD ugyanazt az irányt használja, mint a két másik eszköz.'))
+}
+function lanes(){
+ let g=Math.min(num('g1'),num('g2')),w=Math.min(num('w1'),num('w2')),x=pcie(g,w),r=num('data')/(num('data')+num('extra'));
+ $('out').innerHTML=stats([['Közös mód',g+'.0 ×'+w],['Kódolás után',fmt(x/1000)+' GB/s'],['Hasznos',fmt(x*r/1000)+' GB/s']])+'<div class="cells">'+widths.concat(Array(11).fill(0)).map((_,i)=>'<div class="'+(i<w?'valid':'')+'">'+(i+1)+(i<w?' ⇄':' –')+'</div>').join('')+'</div>'+info('Zöld = aktív sáv. A csomag '+pct(r)+'-a hasznos adat. Kódolás: '+(g<3?'8b/10b':'128b/130b')+'.')+'<h3>Elméleti keret kódolás után · GB/s</h3>'+table(['Gen','×1','×2','×4','×8','×16'],gen.map(i=>[i,...widths.map(j=>fmt(pcie(i,j)/1000))]),g-1)
+}
+function usbLab(){
+ let hub=index('hub')!==0,port=Math.min(num('host'),hub?num('hub'):20),mode=Math.min(port,num('cable'),num('case')),eff=num('eff')/100,link=usb(mode)*eff,top=usb(port)*eff,other=hub?Math.min(top,num('other')):0,rest=top-other;
+ $('other').disabled=!hub;
+ let rows=[['USB-eszköz útja',link],['Meghajtó',num('drive')]];if(hub)rows.push(['Hub szabad kerete',rest]);
+ $('out').innerHTML=stats([['Közös mód',mode+' Gbit/s'],['Kódolás után',fmt(usb(mode))+' MB/s'],['Hasznos',fmt(Math.min(...rows.map(x=>x[1])))+' MB/s']])+limit(rows)+info(hub?'A hub közös kerete '+fmt(top)+' MB/s. Ebből más eszköz lefoglal '+fmt(other)+' MB/s-ot.':'Köztes hub nélkül a másik adatfolyam nem terheli az útvonalat.')+table(['USB 3.2 mód','Névleges','Kódolás után'],speed.map((x,i)=>[['Gen 1×1','Gen 2×1','Gen 2×2'][i],x+' Gbit/s',fmt(usb(x))+' MB/s']),speed.indexOf(mode))
+}
+function copyLab(){
+ let q=num('chunk')/1000,N=num('size')*1000/q,lag=num('lat')/1e6,u=usb(num('source'))*.9,v=[300,600,pcie(3,2),pcie(4,4)][index('dest')]*.9,rows=[['Forrás',num('src')],['USB',u],['Célkapcsolat',v],['Meghajtó írása',num('sink')]],a=lag+q/Math.min(num('src'),u),b=lag+q/Math.min(v,num('sink')),serial=N*(a+b),dual=a+b+(N-1)*Math.max(a,b),time=index('overlap')?serial:dual;
+ $('out').innerHTML=stats([['Puffernyi adag',fmt(N)],['Összes idő',fmt(time)+' s'],['Átlag',fmt(num('size')*1000/time)+' MB/s']])+limit(rows)+table(['Szakasz','Egy adag ideje'],[['Beolvasás',fmt(a*1000)+' ms'],['Kiírás',fmt(b*1000)+' ms']])+info('Egy pufferrel '+fmt(serial)+' s, kettővel '+fmt(dual)+' s. Az átfedés gyorsulása '+fmt(serial/dual)+'×. A sávok a kérésenkénti késleltetés előtti kereteket jelölik.')
+}
+function render(){if(tab===4)stage=0;[topology,lanes,usbLab,copyLab,dma][tab]()}
+$('inputs').oninput=e=>{let id=e.target.id;if($(id+'v'))$(id+'v').value=e.target.value;render()};
+$('reset').onclick=()=>setup(tab);
+['Alaplap','PCIe','USB','Másolás','DMA'].forEach((s,i)=>{let b=document.createElement('button');b.textContent='0'+(i+1)+'　'+s;b.onclick=()=>setup(i);$('tabs').append(b)});setup(0)
+</script></html>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="meres">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="szakasz" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="utMeter" type="xs:nonNegativeInteger"/>
+              <xs:element name="idoMasodperc" type="xs:positiveInteger"/>
+            </xs:sequence>
+            <xs:attribute name="jel" type="xs:ID" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

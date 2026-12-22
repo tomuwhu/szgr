@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>27 · API-műhely</title>
+<style>
+*{box-sizing:border-box}body{max-width:1080px;margin:5vh auto;padding:0 4%;background:#eef4f5;color:#142e43;font:17px/1.5 system-ui}
+small{font-weight:bold;letter-spacing:.13em;color:#006961}h1{margin:.25em 0;font-size:clamp(28px,5vw,46px)}
+form,article{background:white;border-radius:16px;padding:22px;margin-top:16px;min-width:0}
+input,select,button{padding:10px;border:1px solid #8096a6;border-radius:7px;font:inherit;width:100%;margin:5px 0 12px}
+button{color:white;background:#096860;cursor:pointer;font-weight:bold}button:disabled{opacity:.55}
+section{display:grid;grid-template-columns:1fr 1fr;gap:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;font:15px/1.6 monospace}
+#raw{background:#122c42;color:#cfedf0}#out{font-size:20px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:680px){section{display:block}}
+</style>
+<small>27 / INTERNETES RENDSZEREK</small><h1>API-műhely</h1>
+<form>
+<label>Szolgáltatás<select id="service"><option>Chuck Norris · humor</option><option>Open Library · könyvek</option><option>PokéAPI · adatlap</option><option>StockfishOnline · sakk</option><option>Bionic · helyi modell</option></select></label>
+<label>Adatforrás<select id="mode"><option>Rögzített tanminta · offline</option><option>Élő lekérés</option><option>Üres objektum · hibapróba</option></select></label>
+<label><span id="label"></span><input id="query" required></label>
+<button>Válasz feldolgozása</button>
+<small>KÉRÉS</small><pre id="url"></pre><div role="status" id="status"></div>
+</form>
+<section><article><small>FELDOLGOZOTT ADAT</small><p id="out"></p></article><article id="raw"><b>JSON</b><pre id="json"></pre></article></section>
+<script>
+const $=id=>document.getElementById(id)
+const examples=[
+ ['Kategória','dev',{value:'Chuck Norris egyszer nullával osztott. Az eredmény azóta is fut.'}],
+ ['Keresőkifejezés','A Pál utcai fiúk',{docs:[{title:'A Pál utcai fiúk',author_name:['Molnár Ferenc'],first_publish_year:1907},{title:'A Pál utcai fiúk – olvasónapló'}]}],
+ ['Név vagy sorszám','pikachu',{name:'pikachu',height:4,weight:60,types:[{type:{name:'electric'}}]}],
+ ['Állás FEN formátumban','rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',{success:true,bestmove:'bestmove e2e4 ponder e7e5',mate:null,evaluation:0.25}],
+ ['Üzenet','Mi az API egy mondatban?',{choices:[{message:{content:'Az API szabályokat ad arra, hogyan kérhet egy program szolgáltatást egy másiktól.'}}]}]]
+function request(i,q){
+ const params=p=>new URLSearchParams(p)
+ return ['GET https://api.chucknorris.io/jokes/random?'+params({category:q}),
+ 'GET https://openlibrary.org/search.json?'+params({q,limit:5,fields:'title,author_name,first_publish_year'}),
+ 'GET https://pokeapi.co/api/v2/pokemon/'+encodeURIComponent(q.toLowerCase())+'/',
+ 'GET https://stockfish.online/api/s/v2.php?'+params({fen:q,depth:10}),
+ 'POST /v1/chat/completions\n'+JSON.stringify({model:'<modell>',messages:[{role:'user',content:q}],stream:false},null,2)][i]
+}
+function format(i,d){
+ if(i===0 && typeof d?.value==='string')return d.value
+ if(i===1 && Array.isArray(d?.docs))return d.docs.map(b=>(b.author_name?.join(', ')??'Ismeretlen szerző')+' — '+b.title+' ('+(b.first_publish_year??'év nélkül')+')').join('\n\n')||'Nincs találat.'
+ if(i===2 && Number.isFinite(d?.height)&&Number.isFinite(d.weight)&&Array.isArray(d.types))return d.name+' · '+d.types.map(t=>t.type.name).join(', ')+'\n'+d.height/10+' m · '+d.weight/10+' kg'
+ if(i===3 && d?.success===false)throw Error(d.data||'A motor elutasította az állást.')
+ if(i===3 && d?.success===true)return (d.bestmove?.split(' ')[1]??'Nincs lépés')+'\n'+(d.mate!=null?'Mattmutató: '+d.mate:'Értékelés: '+(d.evaluation??'–'))
+ if(i===4 && typeof d?.choices?.[0]?.message?.content==='string')return d.choices[0].message.content
+ throw Error('Hiányzó mező vagy váratlan válaszformátum.')
+}
+const form=document.querySelector('form')
+function refresh(reset){
+ const i=$('service').selectedIndex,m=$('mode').selectedIndex
+ $('label').textContent=examples[i][0]
+ if(reset||m!==1)$('query').value=examples[i][1]
+ $('query').readOnly=m!==1
+ $('url').textContent=request(i,$('query').value.trim())
+ $('out').textContent=$('json').textContent=''
+ $('status').textContent=m===1&&i===4?'Az élő modellhez futtasd a bionic.cjs fájlt a jegyzet szerint.':m===1?'A kérés a külső szolgáltatóhoz kerül.':'Nincs hálózati forgalom.'
+ form.querySelector('button').disabled=m===1&&i===4
+}
+$('service').onchange=()=>refresh(true)
+$('mode').onchange=$('query').oninput=()=>refresh(false)
+form.onsubmit=async e=>{
+ e.preventDefault()
+ const i=$('service').selectedIndex,m=$('mode').selectedIndex
+ refresh(false)
+ if(!$('query').value.trim()||i===4&&m===1)return
+ for(const el of form.elements)el.disabled=true
+ try{
+ let d=m===0?examples[i][2]:{}
+ if(m===1){
+ $('status').textContent='Lekérés…'
+ const r=await fetch($('url').textContent.slice(4),{signal:AbortSignal.timeout(15000)})
+ $('status').textContent='HTTP '+r.status
+ if(!r.ok)throw Error('Sikertelen HTTP-kérés.')
+ d=await r.json()
+ }
+ $('json').textContent=JSON.stringify(d,null,2)
+ $('out').textContent=format(i,d)
+ }catch(err){$('out').textContent='Hiba • '+err.message+'\nEllenőrizd a válasz szerkezetét vagy a Network panelt.'}
+ finally{for(const el of form.elements)el.disabled=false}
+}
+refresh(true);form.requestSubmit()
+</script></html>

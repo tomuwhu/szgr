@@ -1,0 +1,19 @@
+*{box-sizing:border-box}
+body{margin:auto;max-width:1100px;background:#eff5f4;color:#16334b;font:1rem/1.5 system-ui;padding:clamp(12px,3vw,32px)}
+header{font-weight:bold;color:#006860;letter-spacing:.13em}
+h1{font-size:clamp(1.65rem,4vw,2.4rem);line-height:1.15}
+.rac{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+section{min-width:0;background:white;border-radius:12px;padding:1.2rem;border-top:4px solid #007366}
+h2{font-size:1.25rem;margin:0 0 14px}
+.sor,.tetel{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tetel{border-bottom:1px solid #d5e0e5;padding:12px 0}
+.tetel label,#cim{flex:1;min-width:100px;overflow-wrap:anywhere}
+button,input{font:inherit;border:1px solid #73929c;padding:7px;border-radius:6px;color:inherit;background:white}
+button{cursor:pointer}form button,button:hover{background:#006860;color:white}
+button:disabled{opacity:.6}
+input[type=checkbox]{accent-color:#006860;width:18px;height:18px;vertical-align:middle}
+summary{cursor:pointer;color:#006860;font:600 .97rem/1.8 monospace;overflow-wrap:anywhere}
+.hiba{color:#ae3c25}
+pre{background:#16334b;color:white;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px}
+#naplo{max-height:350px;overflow:auto}
+@media(max-width:780px){.rac{grid-template-columns:1fr}}

@@ -1,0 +1,124 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Háttértárlabor · 03–06</title>
+<style>
+*{box-sizing:border-box}body{max-width:1180px;margin:24px auto;padding:0 3%;background:#eef3f6;color:#16344d;font:16px/1.5 system-ui}h1{font-size:clamp(30px,5vw,47px);letter-spacing:-.04em;margin:4px 0 15px}h2,h3,p{margin:4px 0 12px}h2{font-size:23px}h3{font-size:17px}small,a,b,output{color:#056859;font-weight:650}nav,.flex,.buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}nav{margin:14px 0}main{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px}article,aside{padding:20px;border-radius:16px;background:white;min-width:0}button,input,textarea,select{font:inherit;border:1px solid #b5c7d0;border-radius:8px;background:white;color:inherit;padding:8px 11px}button{cursor:pointer}button.active,button:hover:enabled,#next{background:#086b60;color:white}button:disabled{opacity:.5;cursor:default}input,select,textarea{width:100%;margin:4px 0 9px;accent-color:#086b60}textarea{font:15px/1.45 Consolas,monospace;resize:vertical}label{font-size:14px;display:block;font-weight:600}.cols,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.stats{margin:14px 0}.stats div,#why{background:#edf6f5;padding:12px;border-radius:10px;font-size:14px}.stats strong{font-size:23px;display:block;color:#07695e}#why{font-size:16px;margin:12px 0;border-left:4px solid #08786d}table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}th,td{padding:6px;border-bottom:1px solid #dfe9eb}th{font-size:13px}tr.focus{background:#fff1cf}.bits{display:flex;gap:5px;margin:12px 0;flex-wrap:wrap}.bits span{padding:9px 13px;border-radius:7px;background:#16344d;color:white;flex:auto}.bits span:nth-child(2){background:#08695d}.bits span:nth-child(3){background:#914117}code{font:bold 19px monospace;letter-spacing:2px;display:block}.scroll{overflow:auto}#err{color:#a73515}#hint{font-size:14px;margin:15px 0 0}.bar{height:16px;background:#dfebec;border-radius:5px;margin:6px 0 15px;overflow:hidden}.bar i{display:block;height:100%;background:#128479}canvas{width:100%;max-width:420px;display:block;margin:auto}footer{margin:18px 0;font-size:14px}.bank{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 14px}.bank span{background:#e5edf3;text-align:center;padding:8px;border-radius:5px}.bank .open{background:#09695e;color:white}.bank .chosen{background:#994519;color:white} @media(max-width:820px){main{grid-template-columns:1fr}aside,article{padding:13px}body{margin-top:12px}.stats strong{font-size:19px}}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:6px 0 14px}.cells div{text-align:center;background:#e6edf2;padding:7px 1px;border-radius:6px;font-size:14px}.cells .valid{color:white;background:#09695e}.cells .stale{background:#ffdebe;color:#772d0a;text-decoration:line-through}.cells .recent{outline:3px solid #e6a22f}.cells small{display:block;color:inherit;font-size:11px}svg{display:block;width:100%;margin:auto;max-height:340px}#out{overflow-wrap:anywhere}.flex{justify-content:space-between}#why{font-size:15px}</style>
+<small>03–06　 /　 SZÁMÍTÓGÉPES RENDSZEREK</small>
+<h1>Háttértárlabor</h1>
+<nav id="tabs"></nav>
+<main><aside><div id="inputs"></div><div id="err" role="alert"></div><div id="hint"></div></aside>
+<article><h2 id="title"></h2><div class="buttons" id="actions"><button id="back">Vissza</button><button id="next">Lépés →</button><button id="end">Végig</button><button id="reset">Elejére</button><b id="pos"></b></div><div id="out" aria-live="polite"></div></article></main>
+<footer><a href="03-06-hattertarak.pdf">A fejezet PDF-ben</a> · Oktatási modell. Az időértékek a megadott paraméterekből származnak. A program helyben fut.</footer>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),num=s=>Number($(s).value),fmt=v=>v.toLocaleString('hu-HU',{maximumFractionDigits:3}),pct=x=>fmt(x*100)+'%',hex=x=>'0x'+x.toString(16).toUpperCase().padStart(2,'0');
+const opt=(id,label,options,def=0)=>'<label>'+label+'<select id="'+id+'">'+options.map((x,i)=>'<option '+(def===i?'selected':'')+'>'+x+'</option>').join('')+'</select></label>';
+const slide=(id,label,min,max,value,step=1)=>'<label>'+label+'　<output id="'+id+'v">'+value+'</output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+value+'" step="'+step+'"></label>';
+const stats=a=>'<div class="stats">'+a.map(([name,n])=>'<div>'+name+'<strong>'+n+'</strong></div>').join('')+'</div>';
+const table=(heads,rows,focus=-1)=>'<div class="scroll"><table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(focus===i?'focus':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const bar=(s,x)=>'<div>'+s+'</div><div class="bar"><i style="width:'+100*x+'%"></i></div>';
+const presets=[['0 1 2 3 4 5','0 6 12 13 0','0 24 48 72 1 25','0 1 2 3 4 5 6 7 8 9 10 11 12'],['84 13 62 25 47 5','0 6 12 13 0','0 24 48 72 1 25'],['W0 W1 W2 W3 W4 W5 W6 W7 W0 W4 W1 W5 W2','W0 W1 W2 W3 W4 W5 W6 W7 W0 W1 W2 W3 W4','W0 W1 W2 W3 W4 W5 W6 W7 W0 W4 W1 W5 T2 T3 W6','W0 R0 W0 R0 T0 R0']];
+let tab=0,step=0,total=0;
+function setup(i){
+ tab=i;step=0;[...$('tabs').children].forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j)});
+ $('title').textContent=['A fej és a forgó lemez','Melyik olvasás következzen?','Logikai cím és fizikai lap','Azonos adatmennyiség, különböző kérések'][i];$('actions').style.display=i===3?'none':'flex';
+ let disk=opt('rpm','Fordulat percenként',[5400,7200,10000],1)+slide('track','Kezdősáv',0,7,i===1?3:0)+slide('phase','Kezdő szektor',0,11,0);
+ $('inputs').innerHTML=i===3?opt('size','Kérésméret (KiB)',[4,16,64,256,1024],0)+opt('access','HDD hozzáférés',['Szórt','Folytonos adatfolyam'])+opt('rw','Művelet',['Olvasás','Írás'])+slide('seek','HDD átlagos keresés (ms)',1,15,5)+opt('rpm','HDD fordulat/perc',[5400,7200,10000],1)+slide('hRate','HDD adatsebesség (MiB/s)',50,300,150,10)+slide('lat','SSD műveleti többlet (µs)',10,500,80,10)+slide('sRate','SSD adatsebesség (MiB/s)',100,4000,500,100)+'<button id="defaults">Alapértékek</button>':
+ opt('example','Mintasorozat',[['Egymás mellett','Vegyes','Ugrások','Sávváltás'],['Szórt kérések','Vegyes','Ugrások'],['Szórt frissítés','Egy blokk frissítése','Törlési jelzés','Írás és olvasás']][i])+'<label>'+(i<2?'Logikai címek (0–95)':'Műveletek (0–7)')+'<textarea id="trace" rows="3">'+presets[i][0]+'</textarea></label>'+(i===2?opt('trim','TRIM továbbítása',['Igen','Nem']):(i===1?opt('policy','Ütemezés',['FCFS','SSTF','LOOK','SATF']):'')+disk);
+ $('hint').textContent=['8 sáv, sávonként 12 szektor. A 0. sáv a külső. A kék sugár a fej iránya, a narancs az olvasott szektor. A forgás a keresés alatt is folytatódik.','Minden kérés induláskor rendelkezésre áll. A LOOK a növekvő címek felé indul. Döntetlennél az előbb megadott kérés nyer.','W = felülírás, R = olvasás, T = felszabadítás. A zöld lap érvényes, az áthúzott elavult, a szürke szabad. Az arany keret az utolsó írást mutatja.','1 GiB adat, egyszerre egy függő kérés. A csúszkák a kiválasztott művelethez feltételezett értékek. Írásnál külön fizikai forgalombecslés jelenik meg.'][i];
+ if($('defaults'))$('defaults').onclick=()=>setup(3);
+ if(i===3)$('inputs').insertAdjacentHTML('beforeend','<div id="waBox">'+slide('wa','Íráserősítés',1,5,1.5,.1)+'</div>');
+ render()
+}
+function parse(){
+ let a=$('trace').value.trim().toUpperCase().split(/[\s,]+/);
+ if(a.length>128||a.some(x=>tab===2?!/^[WRT][0-7]$/.test(x):(!/^\d{1,2}$/.test(x)||+x>95)))throw Error(tab===2?'Legfeljebb 128 kérés. Például W0 R0 T0.':'Adj meg 1–128 címet 0 és 95 között.');
+ return tab===2?a:a.map(Number)
+}
+function schedule(input,policy,rpm,track,pos){
+ let rest=input.map((a,i)=>({a,i})),time=0,dist=0,dir=1,period=60000/rpm,slot=period/12,events=[];
+ while(rest.length){
+ let options=rest.map(({a,i},j)=>{
+ let tr=Math.floor(a/12),sector=a%12,delta=Math.abs(track-tr),seek=delta?1+.5*delta:0,angle=(pos+seek/slot)%12;
+ let gap=(sector-angle+12)%12;if(gap>12-1e-9)gap=0;
+ let wait=gap*slot,cost=seek+wait+slot;
+ return {a,i,j,tr,sector,delta,seek,wait,cost,slot,track,pos}
+ });
+ if(policy===2){if(!options.some(x=>(x.tr-track)*dir>=0))dir=-dir;options=options.filter(x=>(x.tr-track)*dir>=0)}
+ if(policy)options.sort((a,b)=>{let diff=policy===3?a.cost-b.cost:a.delta-b.delta;return Math.abs(diff)<1e-9?a.i-b.i:diff});
+ let x=options[0];rest.splice(x.j,1);track=x.tr;pos=(x.sector+1)%12;time+=x.cost;dist+=x.delta;events.push({...x,time,dist})
+ }
+ return events
+}
+function diskPicture(t,p,v){
+ let delta=Math.PI/6,s='<svg viewBox="0 0 430 330" role="img" aria-label="A modell lemeze, felül a fejjel">';
+ for(let k=0;k<8;k++)for(let j=0;j<12;j++){
+ let a=(j-p)*delta-Math.PI/2+.009,b=a+delta-.018,r=141-k*14,fill=v&&k===t&&j===v.sector?'#bc501b':k===t?'#068376':'#d6e5ec';
+ s+='<path d="M'+(215+r*Math.cos(a))+' '+(165+r*Math.sin(a))+' A'+r+' '+r+' 0 0 1 '+(215+r*Math.cos(b))+' '+(165+r*Math.sin(b))+'" fill="none" stroke="'+fill+'" stroke-width="12"/>';
+ if(!k)s+='<text x="'+(215+158*Math.cos((a+b)/2))+'" y="'+(170+158*Math.sin((a+b)/2))+'" text-anchor="middle" fill="#16344d">'+j+'</text>'
+ }
+ return s+'<circle cx="215" cy="165" r="31" fill="#16344d"/><text x="215" y="171" text-anchor="middle" fill="white">S'+t+'</text><path d="M215 1V'+(24+14*t)+'" stroke="#16344d" stroke-width="5"/><circle cx="215" cy="'+(24+14*t)+'" r="6" fill="#ffcc57" stroke="#16344d"/></svg>'
+}
+function hdd(){
+ let a=parse(),policy=tab?$('policy').selectedIndex:0,calc=k=>schedule(a,k,num('rpm'),num('track'),num('phase')),events=calc(policy),hist=events.slice(0,step),v=hist.at(-1),n=events[step];total=a.length;
+ let html=stats([['Sávmozgás',v?.dist||0],['Keresés',fmt(hist.reduce((s,x)=>s+x.seek,0))+' ms'],['Forgásra vár',fmt(hist.reduce((s,x)=>s+x.wait,0))+' ms'],['Teljes idő',fmt(v?.time||0)+' ms']]);
+ if(!tab)html+=diskPicture(v?v.tr:num('track'),v?(v.sector+1)%12:num('phase'),v);
+ else{let runs=[0,1,2,3].map(calc);html+='<h3>Teljes sorozat · sávmozgás és idő</h3>'+table(['Eljárás','Címsorrend','Sáv','ms'],runs.map((e,i)=>[['FCFS','SSTF','LOOK','SATF'][i],e.map(x=>x.a).join(' → '),e.at(-1).dist,fmt(e.at(-1).time)]),policy)}
+ html+='<div id="why">'+(v?'LBA '+v.a+' · sáv '+v.tr+' · szektor '+v.sector+'<br>Keresés + várakozás + átvitel = '+[v.seek,v.wait,v.slot].map(fmt).join(' + ')+' = '+fmt(v.cost)+' ms<br>':'')+(n?'Következő cím: '+n.a:'A sorozat véget ért.')+'</div>';
+ html+=table(['Lépés','LBA','Sáv','Szektor','Kérés (ms)','Összesen'],hist.slice(-6).map((x,i,r)=>[step-r.length+i+1,x.a,x.tr,x.sector,fmt(x.cost),fmt(x.time)]));
+ $('out').innerHTML=html
+}
+function flash(seq,trim){
+ let pages=Array(16).fill(null),map=Array(8).fill(-1),deleted=Array(8).fill(false),wear=[0,0,0,0],host=0,copies=0,log=[],last=-1;
+ const free=()=>pages.filter(x=>!x).length;
+ function alloc(l,avoid=-1){
+ let p=pages.findIndex((x,i)=>!x&&(i>>2)!==avoid);if(p<0)throw Error('Nincs szabad lap');
+ map[l]=p;pages[p]={l,valid:true};return p
+ }
+ function collect(){
+ let scores=wear.map((_,b)=>pages.slice(4*b,4*b+4).filter(x=>x&&!x.valid).length),b=scores.indexOf(Math.max(...scores)),moves=[];
+ for(let p=4*b;p<4*b+4;p++){let x=pages[p];if(x?.valid){let dst=alloc(x.l,b);copies++;moves.push('L'+x.l+' → P'+dst)}pages[p]=null}
+ wear[b]++;return 'GC · B'+b+' blokk: '+(moves.length?moves.join(', '):'nincs élő lap')+', majd törlés. '
+ }
+ for(let cmd of seq){
+ let l=+cmd[1],msg='';last=-1;
+ if(cmd[0]==='W'){
+ if(free()<=4)msg+=collect();
+ let p=map[l];if(p>=0)pages[p].valid=false;
+ last=alloc(l);deleted[l]=false;host++;msg+='L'+l+' → P'+last+(p>=0?' · P'+p+' elavult.':'.')
+ }else if(cmd[0]==='T'){
+ deleted[l]=true;
+ if(trim&&map[l]>=0){pages[map[l]].valid=false;map[l]=-1;msg='A cím érvénytelenítve. Fizikai blokktörlés még nem történt.'}
+ else msg=trim?'Nincs aktív leképezés.':'A fájlrendszer elengedte a címet. A vezérlő nem kapott jelzést.'
+ }else msg=deleted[l]||map[l]<0?'Nincs a programhoz tartozó adat.':'L'+l+' olvasása a P'+map[l]+' lapról.';
+ log.push([cmd,msg])
+ }
+ return {pages,map,wear,host,copies,log,last,available:free()}
+}
+function ssd(){
+ let a=parse();total=a.length;
+ let {pages,map,wear,host,copies,log,last,available}=flash(a.slice(0,step),!$('trim').selectedIndex);
+ let html=stats([['Gazdaírás',host],['Másolt lap',copies],['Szabad lap',available],['WAF',host?fmt((host+copies)/host):'–']]);
+ html+='<h3>Vezérlő · logikai cím → fizikai lap</h3>'+table(map.map((_,i)=>'L'+i),[map.map(p=>p<0?'–':'P'+p)]);
+ html+='<div id="why">'+(log.length?log.at(-1).join(' · '):'Mind a 16 lap szabad.')+'<br>'+(a[step]?'Következik: '+a[step]:'A sorozat véget ért.')+'</div>';
+ for(let b=0;b<4;b++)html+='<div class="flex"><b>B'+b+' blokk</b><small>Törlések: '+wear[b]+'</small></div><div class="cells">'+pages.slice(4*b,4*b+4).map((x,i)=>'<div class="'+(x?x.valid?'valid':'stale':'')+(last===i+b*4?' recent':'')+'"><small>P'+(b*4+i)+'</small>'+(x?'L'+x.l:'szabad')+'</div>').join('')+'</div>';
+ $('out').innerHTML=html+'<h3>Utolsó műveletek</h3>'+table(['Kérés','Esemény'],log.slice(-4))
+}
+function compare(){
+ let size=num('size'),count=1048576/size,write=$('rw').selectedIndex,rand=!$('access').selectedIndex,hSetup=num('seek')+30000/num('rpm'),tH=1024/num('hRate')+hSetup*(rand?count:1)/1000,tS=1024/num('sRate')+count*num('lat')/1e6;
+ $('waBox').hidden=!write;
+ $('out').innerHTML=stats([['Kérések',fmt(count)],['Adatmennyiség','1 GiB']])+table(['Eszköz','Idő (s)','IOPS','MiB/s'],[tH,tS].map((t,i)=>[i?'SSD':'HDD',fmt(t),fmt(count/t),fmt(1024/t)]))+'<h3>Időarányok az adott meghajtón</h3>'+bar('HDD · mechanikai többlet '+pct(1-1024/num('hRate')/tH),1-1024/num('hRate')/tH)+bar('SSD · kérésenkénti többlet '+pct(1-1024/num('sRate')/tS),1-1024/num('sRate')/tS)+'<div id="why">'+(rand?'HDD: minden kéréshez keresés és átlagosan fél fordulat.':'HDD: egy induló keresés és fél fordulat. A további mechanikai költséget az adatfolyam sebessége tartalmazza.')+' Az SSD minden kérésre megkapja a beállított időtöbbletet.'+(write?'<br>SSD · becsült NAND-írás: '+fmt(num('wa'))+' GiB. A WAF csak a fizikai adatmennyiség becslését módosítja.':'')+'</div><p>A megadott adatsebességek effektív átviteli értékek. A modell kihagyja az operációs rendszer gyorsítótárát, a kérések összevonását és az egyidejű kiszolgálást.</p>'
+}
+function render(){
+ $('err').textContent='';
+ try{[hdd,hdd,ssd,compare][tab]();$('pos').textContent=step+' / '+total;$('back').disabled=$('reset').disabled=!step;$('next').disabled=$('end').disabled=step>=total}
+ catch(e){$('err').textContent=e.message;$('out').textContent='';$('pos').textContent='';for(let b of $('actions').querySelectorAll('button'))b.disabled=true}
+}
+$('inputs').oninput=e=>{
+ let id=e.target.id;if($(id+'v'))$(id+'v').value=e.target.value;
+ if(id==='example')$('trace').value=presets[tab][e.target.selectedIndex];
+ step=0;render()
+};
+$('next').onclick=()=>{step++;render()};$('back').onclick=()=>{step--;render()};$('end').onclick=()=>{step=total;render()};$('reset').onclick=()=>{step=0;render()};
+['HDD és forgás','Ütemezés','SSD és TRIM','HDD vagy SSD?'].forEach((s,i)=>{let b=document.createElement('button');b.textContent='0'+(i+1)+'　'+s;b.onclick=()=>setup(i);$('tabs').append(b)});setup(0)
+</script></html>

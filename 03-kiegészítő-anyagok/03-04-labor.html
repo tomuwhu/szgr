@@ -1,0 +1,241 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU-műhely · 03–04</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:26px 4%;max-width:1220px;background:#eff4f5;color:#142e44;font:16px/1.5 system-ui}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2,p{margin:6px 0 15px}h1{font-size:clamp(28px,4vw,46px);letter-spacing:-.04em}small,b,output{color:#08685f;font-weight:650}nav{justify-content:start;margin:15px 0}
+button,select{font:inherit;padding:9px 14px;border:1px solid #b5c7cd;border-radius:8px;color:inherit;background:white;cursor:pointer}button.active,button:hover,#run{background:#09695e;color:white}button:disabled,select:disabled{opacity:.55}
+main{display:grid;grid-template-columns: minmax(0,2fr) minmax(280px,1fr);gap:18px}aside,article,details{background:white;border-radius:16px;padding:20px;min-width:0}canvas{width:100%;display:block;border-radius:10px;background:#10253b;margin-bottom:12px;touch-action:none}input[type=range]{width:100%;accent-color:#09695e}label{display:block;margin:10px 0}#note{padding:14px;background:#e6f4f1;border-radius:8px;margin-top:18px}summary{cursor:pointer}details{margin:18px 0}pre{overflow:auto;font:14px/1.5 Consolas,monospace}#result{white-space:pre-line;font-variant-numeric:tabular-nums}a{color:#08685f} @media(max-width:820px){main{grid-template-columns:1fr}body{padding:16px}article,aside{padding:12px}}
+</style>
+<header><div><small>03–04　 /　 SZÁMÍTÓGÉPES GRAFIKA</small><h1>GPU-műhely</h1></div><div><b id="adapter">WebGPU keresése…</b><label>Végrehajtás <select id="backend"><option>Automatikus</option><option>Csak CPU</option></select></label></div></header>
+<nav id="tabs"></nav>
+<main><article><canvas id="view" width="640" height="400"></canvas><div class="line"><b id="engine"></b><button id="reset">Alaphelyzet</button></div><div id="result" aria-live="polite"></div></article>
+<aside><small id="number"></small><h2 id="title"></h2><p id="desc"></p><div id="controls"></div><div id="note"></div></aside></main>
+<details><summary>Az aktuális kísérlet forrása</summary><pre id="source"></pre></details>
+<a href="03-04-gpu.pdf">A fejezet PDF-ben</a> · A számítás helyben fut. A program nem küld adatot a hálózatra.
+<script>
+'use strict';
+const $=id=>document.getElementById(id), W=640,H=400,view=$('view'),ctx=view.getContext('2d'),bg='#10253b',ink='#e1f3f5',gold='#ffd07e';
+let device,mode=0,epoch=0,frame,clock=0,angle=0,center=[-.55,0],pt=[14,9],busy=false,queued=false,renderCube;
+const gpu=()=>device&&!$('backend').selectedIndex;
+const show=(s,t)=>{$('engine').textContent=s;$('result').textContent=t};
+function clear(){ctx.fillStyle=bg;ctx.fillRect(0,0,W,H)}
+function poly(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();ctx.fill()}
+function txt(x,y,s,c=ink){ctx.fillStyle=c;ctx.font='16px system-ui';ctx.fillText(s,x,y)}
+const pages=[
+['Kocka','Forgatás és vetítés','A tizenkét háromszög egy kockát alkot. Változtasd a kamera távolságát.','Állítsd meg a forgást. Közelről a hozzád közelebbi élek hosszabbnak látszanak.'],
+['Háromszög','Melyik pixel kerül bele?','Kattints egy cellára. A három súly a csúcsok színének arányát adja.','Keresd meg az első külső cellát az AB él túloldalán. Melyik súly vált negatívvá?'],
+['Szűrés','Kilenc szomszédos minta','Ugyanazt a tesztképet többféle 3 × 3-as szűrővel vizsgálhatod.','A Sobel-szűrésnél figyeld meg a homogén felületet és a ferde éleket.'],
+['Fraktál','Mandelbrot-halmaz','Kattints a kinagyítandó pontra, majd növeld a nagyítást.','A színezés a kilépés idejét jelzi. A sötét pontok a lépéskorláton belül nem léptek ki.'],
+['Mátrix','CPU és WebGPU','Két négyzetes mátrix szorzása. A színtérkép az eredmény bal felső részét mutatja.','Mindkét út egy bemelegítést és öt mért futást kap. A medián tartalmazza a WebGPU adatmozgatását és visszaolvasását is.']];
+const range=(id,label,min,max,v,step=1)=>'<label>'+label+'　<output id="'+id+'out">'+v+'</output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"></label>';
+const num=id=>Number($(id).value);
+function select(i){
+ if(busy)return;
+ mode=i;epoch++;cancelAnimationFrame(frame);angle=clock=0;center=[-.55,0];pt=[14,9];
+ [...$('tabs').children].forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j)});
+ $('number').textContent='0'+(i+1)+' / 05';['title','desc','note'].forEach((k,j)=>$(k).textContent=pages[i][j+1]);
+ $('controls').innerHTML=[range('dist','Távolság',3.3,9,5,.1)+range('speed','Forgás (°/s)',0,90,25)+'<button id="pause">Megállítás</button>',
+ range('apex','C csúcs vízszintes helye',4,28,12),
+ '<label>Szűrő <select id="filter"><option>Eredeti</option><option>Átlagolás</option><option>Élesítés</option><option>Sobel</option></select></label>'+range('str','Hatás',0,1,1,.05),
+ range('zoom','Nagyítás',1,1000,1)+range('limit','Iterációs korlát',16,400,96,8),
+ '<label>Oldalhossz <select id="size"><option>64</option><option selected>128</option><option>256</option><option>384</option></select></label><button id="run">Mérés indítása</button>'][i];
+ $('controls').oninput=e=>{if($(e.target.id+'out'))$(e.target.id+'out').value=e.target.value;if(i===4)matrixIntro();else if(i)draw()};
+ if(!i)$('pause').onclick=()=>{$('pause').textContent=$('pause').textContent==='Megállítás'?'Folytatás':'Megállítás'};
+ if(i===4)$('run').onclick=measure;
+ $('source').textContent=[cubeShader+'\n'+cube.toString(),raster.toString(),filterShader,fracShader,matShader+'\n'+cpuMat.toString()][i];
+ clear();draw()
+}
+const vertices=Array.from({length:8},(_,i)=>[1,2,4].map(b=>i&b?1:-1)), faces=[[0,1,3,2],[4,5,7,6],[0,2,6,4],[1,3,7,5],[0,1,5,4],[2,3,7,6]],colors=[[32,160,163],[55,204,182],[246,146,73],[252,188,95],[90,147,235],[139,187,255]];
+const cubeShader=`
+struct Out { @builtin(position) pos:vec4f, @location(0) color:vec3f }
+@group(0) @binding(0) var<uniform> u:vec4f;
+@vertex fn vs(@location(0) p:vec3f,@location(1) col:vec3f)->Out{
+ let x=u.x*p.x+u.y*p.z;
+ let z=u.x*p.z-u.y*p.x;
+ let y=0.8*p.y-0.6*z;
+ let d=u.z+0.6*p.y+0.8*z;
+ return Out(vec4f(1.0*x,1.6*y,d-1.0,d),col);
+}
+@fragment fn fs(i:Out)->@location(0) vec4f{return vec4f(i.color,1.0);}
+`;
+function makeRenderer(d){
+ let canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+ let gc=canvas.getContext('webgpu'),format=navigator.gpu.getPreferredCanvasFormat();gc.configure({device:d,format});
+ let verts=new Float32Array(faces.flatMap((f,i)=>[0,1,2,0,2,3].flatMap(k=>[...vertices[f[k]],...colors[i].map(c=>c/255)])));
+ let vb=d.createBuffer({size:verts.byteLength,usage:GPUBufferUsage.VERTEX|GPUBufferUsage.COPY_DST}),ub=d.createBuffer({size:16,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});d.queue.writeBuffer(vb,0,verts);
+ let module=d.createShaderModule({code:cubeShader}),pipe=d.createRenderPipeline({layout:'auto',vertex:{module,entryPoint:'vs',buffers:[{arrayStride:24,attributes:[{shaderLocation:0,offset:0,format:'float32x3'},{shaderLocation:1,offset:12,format:'float32x3'}]}]},fragment:{module,entryPoint:'fs',targets:[{format}]},depthStencil:{format:'depth24plus',depthWriteEnabled:true,depthCompare:'less'}});
+ let depth=d.createTexture({size:[W,H],format:'depth24plus',usage:GPUTextureUsage.RENDER_ATTACHMENT}).createView(),group=d.createBindGroup({layout:pipe.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:ub}}]});
+ return (c,s,dist)=>{d.queue.writeBuffer(ub,0,new Float32Array([c,s,dist,0]));let e=d.createCommandEncoder(),pass=e.beginRenderPass({colorAttachments:[{view:gc.getCurrentTexture().createView(),clearValue:[.063,.145,.231,1],loadOp:'clear',storeOp:'store'}],depthStencilAttachment:{view:depth,depthLoadOp:'clear',depthClearValue:1,depthStoreOp:'discard'}});pass.setPipeline(pipe);pass.setVertexBuffer(0,vb);pass.setBindGroup(0,group);pass.draw(36);pass.end();d.queue.submit([e.finish()]);ctx.drawImage(canvas,0,0)}
+}
+function cube(now){
+ if(mode!==0)return;
+ if(clock&&$('pause').textContent==='Megállítás')angle+=Math.min(now-clock,100)*num('speed')*Math.PI/180000;
+ clock=now;let c=Math.cos(angle),s=Math.sin(angle),dist=num('dist');
+ if(gpu())renderCube(c,s,dist);else{
+ clear();let points=vertices.map(([x,y,z])=>{let q=c*z-s*x,d=dist+.6*y+.8*q;return [320+320*(c*x+s*z)/d,200-320*(.8*y-.6*q)/d,d]});
+ faces.map((f,i)=>({i,p:f.map(k=>points[k]),d:f.reduce((a,k)=>a+points[k][2],0)})).sort((a,b)=>b.d-a.d).forEach(o=>poly(o.p,'rgb('+colors[o.i]+')'))
+ }
+ show(gpu()?'WebGPU · vertex és fragment shader':'CPU · JavaScript-vetítés és Canvas 2D','8 csúcs · 6 lap · 12 háromszög');frame=requestAnimationFrame(cube)
+}
+function raster(){
+ clear();let a=[3,17],b=[29,15],c=[num('apex'),2],det=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]),area=det(a,b,c),weights=(x,y)=>[[b,c],[c,a],[a,b]].map(([u,v])=>det(u,v,[x+.5,y+.5])/area);let count=0;
+ for(let y=0;y<20;y++)for(let x=0;x<32;x++){let w=weights(x,y),inside=Math.min(...w)>=-1e-10;if(inside)count++;ctx.fillStyle=inside?'rgb('+w.map(v=>Math.round(255*v))+')':'#1c364d';ctx.fillRect(x*20,y*20,19,19)}
+ ctx.strokeStyle=ink;ctx.beginPath();[a,b,c,a].forEach(([x,y])=>ctx.lineTo(x*20,y*20));ctx.stroke();[a,b,c].forEach(([x,y],i)=>txt(x*20-6,y*20-6,'ABC'[i]));ctx.strokeStyle=gold;ctx.lineWidth=2;ctx.strokeRect(pt[0]*20+1,pt[1]*20+1,18,18);ctx.lineWidth=1;
+ let w=weights(...pt);show('CPU · pixelközéppontok vizsgálata',count+' fedett cella · ('+pt.map(x=>x+.5).join(', ')+') · '+(Math.min(...w)>=-1e-10?'belül':'kívül')+'\nA, B, C súlya: '+w.map(v=>v.toFixed(3)).join('  /  '))
+}
+const common=`
+@group(0) @binding(0) var<storage,read> src:array<u32>;
+@group(0) @binding(1) var<storage,read_write> dst:array<u32>;
+@group(0) @binding(2) var<uniform> u:vec4f;
+`, start=`
+@compute @workgroup_size(8,8)
+fn main(@builtin(global_invocation_id) id:vec3u){
+ let i=id.y*640u+id.x;
+`;
+const filterShader=common+`
+fn sampleAt(x:i32,y:i32)->vec3f{
+ return unpack4x8unorm(src[clamp(y,0,399)*640+clamp(x,0,639)]).rgb;
+}`+start+`
+ let x=i32(id.x); let y=i32(id.y);
+ let p=sampleAt(x,y);
+ var sum=vec3f(0); var gx=0.0; var gy=0.0;
+ for(var j=-1;j<=1;j++){
+  for(var k=-1;k<=1;k++){
+   let q=sampleAt(x+k,y+j);
+   sum+=q;
+   let l=dot(q,vec3f(0.299,0.587,0.114));
+   gx+=l*f32(k*(2-abs(j)));
+   gy+=l*f32(j*(2-abs(k)));
+  }
+ }
+ var q=p;
+ if(u.x==1){q=sum/9.0;}
+ if(u.x==2){q=2*p-sum/9.0;}
+ if(u.x==3){q=vec3f(length(vec2f(gx,gy)));}
+ dst[i]=pack4x8unorm(vec4f(mix(p,q,u.y),1));
+}`;
+const fracShader=common+start+`
+ let c=u.xy+(vec2f(id.xy)-vec2f(320,200))*(3.2/640.0/u.z);
+ var z=vec2f(0);var n=0u;
+ while(n<u32(u.w) && dot(z,z)<=4){
+  z=vec2f(z.x*z.x-z.y*z.y,2*z.x*z.y)+c;
+  n++;
+ }
+ var col=vec3f(0.035,0.08,0.16);
+ if(n<u32(u.w)){
+  col=0.5+0.46*cos(vec3f(3.2,4.1,5.0)+vec3f(0.19*f32(n)));
+ }
+ dst[i]=pack4x8unorm(vec4f(col,1));
+}`;
+const matShader=`
+@group(0) @binding(0) var<storage,read> ab:array<f32>;
+@group(0) @binding(1) var<storage,read_write> outData:array<f32>;
+@group(0) @binding(2) var<uniform> u:vec4f;
+var<workgroup> ta:array<f32,256>;
+var<workgroup> tb:array<f32,256>;
+@compute @workgroup_size(16,16)
+fn main(@builtin(global_invocation_id) g:vec3u,
+        @builtin(local_invocation_id) l:vec3u){
+ let n=u32(u.x);
+ let k=l.y*16u+l.x;
+ var sum=0.0;
+ for(var t=0u;t<n;t+=16u){
+  ta[k]=ab[g.y*n+t+l.x];
+  tb[k]=ab[n*n+(t+l.y)*n+g.x];
+  workgroupBarrier();
+  for(var j=0u;j<16u;j++){
+   sum+=ta[l.y*16u+j]*tb[j*16u+l.x];
+  }
+  workgroupBarrier();
+ }
+ outData[g.y*n+g.x]=sum;
+}`;
+let pipes=new Map();
+async function compute(code,data,args,w,h,side){
+ let d=device,U=GPUBufferUsage,size=w*h*4,bufs=[];
+ function buf(size,usage){let b=d.createBuffer({size,usage});bufs.push(b);return b}
+ try{
+ if(!pipes.has(code))pipes.set(code,await d.createComputePipelineAsync({layout:'auto',compute:{module:d.createShaderModule({code}),entryPoint:'main'}}));
+ let pipe=pipes.get(code),a=buf(data.byteLength,U.STORAGE|U.COPY_DST),b=buf(size,U.STORAGE|U.COPY_SRC),u=buf(16,U.UNIFORM|U.COPY_DST),r=buf(size,U.COPY_DST|U.MAP_READ);
+ d.queue.writeBuffer(a,0,data);d.queue.writeBuffer(u,0,new Float32Array(args));
+ let entries=[{binding:1,resource:{buffer:b}},{binding:2,resource:{buffer:u}}];if(code!==fracShader)entries.push({binding:0,resource:{buffer:a}});
+ let group=d.createBindGroup({layout:pipe.getBindGroupLayout(0),entries}),e=d.createCommandEncoder(),pass=e.beginComputePass();pass.setPipeline(pipe);pass.setBindGroup(0,group);pass.dispatchWorkgroups(w/side,h/side);pass.end();e.copyBufferToBuffer(b,0,r,0,size);d.queue.submit([e.finish()]);await r.mapAsync(GPUMapMode.READ);let copy=r.getMappedRange().slice(0);r.unmap();return copy
+ }finally{bufs.forEach(b=>b.destroy())}
+}
+function scene(){
+ clear();let sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#136c89');sky.addColorStop(.64,'#ffd082');sky.addColorStop(1,'#fd8256');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#ffefb5';ctx.beginPath();ctx.arc(435,145,82,0,Math.PI*2);ctx.fill();
+ poly([[0,260],[140,75],[305,266],[500,175],[640,273],[640,400],[0,400]],'#275777');
+ poly([[0,302],[194,188],[325,296],[590,92],[640,143],[640,400],[0,400]],'#13304a');
+ ctx.fillStyle='#12706e';ctx.fillRect(0,310,640,90);
+ for(let i=0;i<34;i++){ctx.fillStyle=i%2?'#70bfaf':'#ffc775';ctx.fillRect((i*97)%605,315+i*2,8+i,1)}
+ for(let i=0;i<42;i++){ctx.fillStyle=i%2?'#fff':'#10253b';ctx.fillRect(25+3*i,22,3,28)}
+ return ctx.getImageData(0,0,W,H).data
+}
+const original=scene();
+function cpuPixels(kind,v){
+ let out=new Uint8ClampedArray(W*H*4);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+ let i=(y*W+x)*4;out[i+3]=255;
+ if(kind===3){
+ let a=v[0]+(x-320)*.005/v[2],b=v[1]+(y-200)*.005/v[2],r=0,s=0,n=0;
+ while(n<v[3]&&r*r+s*s<=4){let t=r*r-s*s+a;s=2*r*s+b;r=t;n++}
+ for(let k=0;k<3;k++)out[i+k]=255*(n===v[3]?[.035,.08,.16][k]:.5+.46*Math.cos(3.2+.9*k+.19*n))
+ }else{
+ let sum=[0,0,0],gx=0,gy=0;
+ for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){
+ let t=4*(W*Math.min(H-1,Math.max(0,y+j))+Math.min(W-1,Math.max(0,x+k))),l=0;
+ for(let h=0;h<3;h++){sum[h]+=original[t+h];l+=original[t+h]*[.299,.587,.114][h]}
+ gx+=l*k*(2-Math.abs(j));gy+=l*j*(2-Math.abs(k))}
+ for(let k=0;k<3;k++){let p=original[i+k],q=[p,sum[k]/9,2*p-sum[k]/9,Math.hypot(gx,gy)][v[0]];out[i+k]=p+(q-p)*v[1]}
+ }}
+ return out
+}
+async function pixels(){
+ if(queued)return;queued=true;await new Promise(r=>requestAnimationFrame(r));queued=false;
+ if(mode!==2&&mode!==3)return;
+ let token=++epoch,kind=mode,use=!!gpu(),v=kind===2?[$('filter').selectedIndex,num('str'),0,0]:[...center,num('zoom'),num('limit')],startTime=performance.now();
+ try{
+ let out=use?new Uint8ClampedArray(await compute(kind===2?filterShader:fracShader,kind===2?original:new Uint32Array(1),v,W,H,8)):cpuPixels(kind,v);
+ if(epoch!==token)return;
+ ctx.putImageData(new ImageData(out,W,H),0,0);show(use?'WebGPU · 80 × 50 munkacsoport':'CPU · JavaScript','640 × 400 px · '+(performance.now()-startTime).toFixed(1)+' ms a kép átadásáig'+(kind===3?' · közép ('+center.map(t=>t.toFixed(5)).join(', ')+')':''))
+ }catch(err){if(token===epoch)fallback(err)}
+}
+function cpuMat(a,n){
+ let b=new Float32Array(n*n);
+ for(let i=0;i<n;i++)for(let k=0;k<n;k++){
+ let x=a[i*n+k];for(let j=0;j<n;j++)b[i*n+j]+=x*a[n*n+k*n+j]
+ }return b
+}
+function matrixIntro(){clear();txt(24,52,'C = A × B',gold);let n=num('size');txt(24,90,n+' × '+n+' elem mátrixonként');txt(24,124,(2*n**3-n*n).toLocaleString('hu')+' skaláris művelet');for(let i=0;i<3;i++){for(let j=0;j<64;j++){ctx.fillStyle=(i===0?j>>3===3:i===1?j%8===4:j===28)?gold:'#267a80';ctx.fillRect(24+208*i+20*(j%8),185+20*(j>>3),18,18)}txt(24+i*208,370,['A sora','B oszlopa','C egy eleme'][i])}show('Azonos bemenet mindkét úton','Egész értékek −3 és 3 között, Float32 tárolással.')}
+async function measure(){
+ busy=true;let n=num('size'),use=!!gpu(),a=Float32Array.from({length:2*n*n},(_,i)=>((i*19+Math.floor(i/11)*5+Math.floor(i/53))%7)-3),ct=[],gt=[],cpu,res;
+ const buttons=document.querySelectorAll('button,select');buttons.forEach(b=>b.disabled=true);
+ try{
+ for(let i=0;i<6;i++){
+ show('Mérés folyamatban',i?i+' / 5':'Bemelegítés');await new Promise(r=>requestAnimationFrame(r));
+ let t=performance.now();cpu=cpuMat(a,n);if(i)ct.push(performance.now()-t);
+ if(use){t=performance.now();res=new Float32Array(await compute(matShader,a,[n,0,0,0],n,n,16));if(i)gt.push(performance.now()-t)}
+ }
+ clear();let max=0,err=0;for(let i=0;i<cpu.length;i++){max=Math.max(max,Math.abs(cpu[i]));if(use)err=Math.max(err,Math.abs(cpu[i]-res[i]))}
+ for(let y=0;y<32;y++)for(let x=0;x<32;x++){let v=cpu[y*n+x];ctx.fillStyle=v<0?'#ffaf61':'#53d8c0';ctx.globalAlpha=.12+.88*Math.abs(v)/max;ctx.fillRect(24+x*11,24+y*11,10,10)}ctx.globalAlpha=1;
+ txt(400,65,'C · 32 × 32 részlet');txt(400,107,'Pozitív','#53d8c0');txt(400,138,'Negatív','#ffaf61');txt(400,205,'C[0,0] = '+cpu[0]);txt(400,240,'max |C| = '+max);
+ let med=x=>x.sort((a,b)=>a-b)[2],a1=med(ct),b1=med(gt);
+ show('CPU '+a1.toFixed(2)+' ms'+(use?' · WebGPU '+b1.toFixed(2)+' ms':' · csak CPU'),use?'Legnagyobb abszolút eltérés: '+err+' · '+(a1&&b1?'CPU-idő / WebGPU-idő = '+(a1/b1).toFixed(2):'A mérés túl rövid, növeld a méretet.'):'A WebGPU összehasonlításhoz elérhető adapter és automatikus mód szükséges.')
+ }catch(err){fallback(err);show('A mérés megszakadt',String(err))}finally{buttons.forEach(b=>b.disabled=false);busy=false}
+}
+function draw(){if(!mode)frame=requestAnimationFrame(cube);else if(mode===1)raster();else if(mode===4)matrixIntro();else pixels()}
+view.onclick=e=>{let b=view.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;if(mode===1){pt=[Math.floor(x*32),Math.floor(y*20)];raster()}if(mode===3){center=[center[0]+(x-.5)*3.2/num('zoom'),center[1]+(y-.5)*2/num('zoom')];pixels()}};
+function fallback(err){device=null;$('adapter').textContent='CPU mód · '+err;if(!busy)select(mode)}
+pages.forEach(([s],i)=>{let b=document.createElement('button');b.textContent=(i+1)+'　'+s;b.onclick=()=>select(i);$('tabs').append(b)});
+$('reset').onclick=$('backend').onchange=()=>select(mode);
+async function init(){
+ try{
+ let a=await navigator.gpu?.requestAdapter();if(!a)throw Error('WebGPU nem érhető el');
+ device=await a.requestDevice();device.lost.then(()=>fallback('Az adapterkapcsolat megszakadt'));
+ device.onuncapturederror=e=>fallback(e.error.message);renderCube=makeRenderer(device);
+ $('adapter').textContent='WebGPU · '+(a.info?.isFallbackAdapter?'tartalék adapter':a.info?.architecture||'adapter elérhető');select(mode)
+ }catch(e){fallback(e)}
+}
+select(0);init()
+</script></html>

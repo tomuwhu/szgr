@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+<title>Világítótorony – felbontás- és színpróba</title>
+<defs>
+<linearGradient id="eg" x2="0" y2="1"><stop stop-color="#214975"/><stop offset=".6" stop-color="#ef8270"/><stop offset="1" stop-color="#ffce85"/></linearGradient>
+<linearGradient id="viz" x2="0" y2="1"><stop stop-color="#158e9d"/><stop offset="1" stop-color="#0b284a"/></linearGradient>
+<pattern id="csik" width="4" height="10" patternUnits="userSpaceOnUse"><rect width="2" height="10" fill="#152744"/></pattern>
+</defs>
+<rect width="960" height="320" fill="url(#eg)"/>
+<circle cx="615" cy="239" r="115" fill="#ffe5a7"/>
+<path fill="#68587c" d="M0 217L90 190 210 267 278 231 466 320H0M960 203L882 246 796 238 680 320H960"/>
+<path fill="#364568" d="M0 260L180 236 390 320H0M960 252L848 279 793 268 710 320H960"/>
+<rect y="313" width="960" height="167" fill="url(#viz)"/>
+<path fill="#ffcc86" d="M501 318H729L635 324H679L565 332H695L601 339H516L625 330H560L638 322ZM530 349H674L572 355ZM596 365H664L568 371ZM572 382H640L611 387Z"/>
+<path fill="#fff5c9" opacity=".34" d="M284 112L960 22V183L284 127Z"/>
+<path fill="#11253c" d="M0 346L89 332 152 304 294 285 391 322 433 371 513 402H0Z"/>
+<path fill="#fff3d4" d="M244 145H308L331 318H221Z"/>
+<path fill="#df493a" d="M238 190H314L320 235H232ZM226 276H325L331 318H221Z"/>
+<path fill="#132d46" d="M232 141H320V153H232ZM245 99H307V140H245ZM232 98L276 68 320 98ZM270 61H282V78H270ZM268 162H284V181H268ZM268 246H284V264H268ZM263 288H289V318H263Z"/>
+<rect x="252" y="106" width="48" height="24" fill="#ffda74"/>
+<path stroke="#11253c" stroke-width="3" fill="none" d="M228 141V124H324V141M238 124V141M314 124V141M265 105V131M287 105V131"/>
+<path stroke="#142a41" stroke-width="4" fill="none" d="M421 148Q437 142 449 160Q460 141 476 145M488 118Q501 114 510 127Q519 114 532 118"/>
+<rect y="402" width="960" height="78" fill="#fff5df"/>
+<rect x="24" y="419" width="55" height="44" fill="#ff0000"/>
+<rect x="79" y="419" width="55" height="44" fill="#00ff00"/>
+<rect x="134" y="419" width="55" height="44" fill="#0000ff"/>
+<rect x="189" y="419" width="55" height="44" fill="#00ffff"/>
+<rect x="244" y="419" width="55" height="44" fill="#ff00ff"/>
+<rect x="299" y="419" width="55" height="44" fill="#ffff00"/>
+<rect x="354" y="419" width="55" height="44" fill="#000000"/>
+<rect x="409" y="419" width="55" height="44" fill="#ffffff"/>
+<rect x="490" y="419" width="182" height="44" fill="url(#csik)"/>
+<path fill="#122d46" d="M694 463L810 419 926 463Z"/>
+</svg>

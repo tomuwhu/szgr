@@ -1,0 +1,122 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitnézegető · 02</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#152e43;font:16px/1.5 system-ui}main{max-width:1000px;margin:auto;padding:32px 18px}
+h1{font-size:clamp(30px,5vw,46px);margin:0;letter-spacing:-.04em}h2{font-size:19px;margin:0 0 12px}p{margin:5px 0 18px}
+section{padding:22px;border:1px solid #d5dfe6;background:white;border-radius:16px;margin:16px 0}
+label{display:grid;font-size:14px;font-weight:600;gap:4px}form,.bar,.examples{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+input,select,button{padding:10px 12px;border:1px solid #b5c6cf;border-radius:8px;color:inherit;background:white;font:inherit;min-width:0}
+input{width:100%;font-family:monospace;font-size:16px}.wide{flex:1;min-width:150px}button{cursor:pointer;font-weight:600}button:hover{box-shadow:0 0 0 2px #90b8c5}button:focus-visible{outline:3px solid #ef9819}
+.primary{background:#006b64;color:white;border-color:#006b64}.examples{margin-top:16px;gap:6px;align-items:center;font-size:14px}.examples button{font-size:13px;padding:5px 10px}
+#bits{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;margin:15px 0}
+#bits button{padding:4px 0;font:700 22px monospace;background:#e6eef7;border:1px solid transparent;color:#1b436b}
+#bits button small{display:block;font:11px system-ui;opacity:.8}
+#bits .sign,.sign{background:#ffe5d9;color:#9e3710}#bits .exp,.exp{background:#d8f1e9;color:#035c50}
+#bits button:nth-child(8n+1){border-left:2px solid #829ca9}
+#bits button[aria-pressed=true]{background:#244e77;color:white}#bits button.sign[aria-pressed=true]{background:#b8491b}#bits button.exp[aria-pressed=true]{background:#00756a}
+#legend span{display:inline-block;padding:3px 9px;border-radius:6px;margin:2px;font-size:14px}
+#val{color:#00665d;font:700 24px monospace;overflow-wrap:anywhere}#err{color:#a0390f}
+dl{display:grid;grid-template-columns:1fr 2fr}dt,dd{margin:0;padding:7px;border-top:1px solid #dee7eb}dd{font-family:monospace;overflow-wrap:anywhere}
+code{overflow-wrap:anywhere}a{color:#006b64}footer{font-size:14px}
+@media(max-width:670px){#bits{grid-template-columns:repeat(8,minmax(0,1fr))}section{padding:13px}main{padding:16px 10px}.wide{flex-basis:100%}}
+</style>
+<main><strong>02 &nbsp; / &nbsp; SZÁMÁBRÁZOLÁS</strong><h1>Bitnézegető</h1>
+<p>Írj be egy értéket, majd kattints egy bitre. A kis szám a bit helye, a nagy szám az értéke.</p>
+<section><form id="form">
+<label>Formátum<select id="fmt"></select></label>
+<label class="wide">Érték<input id="num" value="-13.25" autocomplete="off"></label>
+<label id="fl" hidden style="display:none">Törtbitek<input id="frac" type="number" min="0" max="15" step="1" value="8" style="width:90px"></label>
+<button class="primary">Tárolás</button></form>
+<div class="examples" id="ex">Példák</div><div role="alert" id="err"></div></section>
+<section><h2 id="heading"></h2><div id="val" aria-live="polite"></div><div id="bits"></div><div id="legend"></div>
+<div class="bar" style="margin-top:18px"><label>Bájtsorrend<select id="end"><option>Big-endian</option><option>Little-endian</option></select></label>
+<label class="wide">Bájtok a memóriában · hexadecimális<input id="hex" autocomplete="off"></label>
+<button id="read">Bájtok olvasása</button></div>
+<p style="font-size:14px">A bitek mindig a legnagyobb helyi értéktől haladnak a legkisebb felé. A bájtsorrend váltásakor az érték megmarad, a memóriakép változik.</p>
+<h2>Ugyanaz a bitminta</h2><dl id="detail"></dl><div id="note"></div></section>
+<footer>A Number itt DataView-val kiírt IEEE 754 érték. A nagy egészhez választott bájtábrázolás független a JavaScript-motor belső tárolásától. A belépő értékeket a megadott formátumra alakítjuk. <a href="02-adatformátumok.pdf">Jegyzet (PDF)</a></footer>
+</main><script>
+const el=id=>document.getElementById(id)
+const fmt=el('fmt'),num=el('num'),frac=el('frac'),hex=el('hex'),end=el('end')
+const samples={Uint8:'173',Int8:'-3',Uint16:'50000',Int16:'-37',Uint32:'4000000000',Int32:'-37',Fix16:'-13.25',Float32:'-13.25',Float64:'-13.25',BigInt64:'-3',BigUint64:'9007199254740993',Nagy:'1267650600228229401496703205379'}
+for(const f in samples)fmt.add(new Option(f==='Nagy'?'BigInt (előjel nélkül)':f,f))
+let raw=0n,n=64,f='Float64',q=8
+const str=x=>Object.is(x,-0)?'-0':String(x)
+function bytes(){const a=raw.toString(16).padStart(n/4,'0').match(/../g);return (end.selectedIndex?a.reverse():a).join(' ').toUpperCase()}
+function storeNumber(){
+ try{
+ const t=fmt.value,s=num.value.trim().replace(',','.'),k=+frac.value
+ if(!s)throw Error('Adj meg egy számot.')
+ let width=t==='Nagy'?0:Number(t.match(/\d+/)[0]),r,info=''
+ if(t.startsWith('Float')){
+  const x=Number(s);if(Number.isNaN(x)&&s!=='NaN')throw Error('Szám, Infinity, -Infinity vagy NaN adható meg.')
+  const v=new DataView(new ArrayBuffer(width/8));v['set'+t](0,x)
+  r=width===32?BigInt(v.getUint32(0)):v.getBigUint64(0)
+  if(!Object.is(x,v['get'+t](0)))info='A Float32-re kerekítés módosította a Number értékét.'
+ }else if(t==='Fix16'){
+  if(!frac.value||!Number.isInteger(k)||k<0||k>15)throw Error('0–15 törtbit választható.')
+  const z=Math.round(Number(s)*2**k)
+  if(!Number.isFinite(z)||z< -32768||z>32767)throw Error('A szám ezen a skálán nem fér el.')
+  r=BigInt.asUintN(16,BigInt(z));if(z/2**k!==Number(s))info='A fixpontos kerekítés módosította az értéket.'
+ }else{
+  if(!/^[+-]?\d+$/.test(s)||s.length>1234)throw Error('Tízes számrendszerbeli egész számot adj meg, legfeljebb 1234 karakterrel.')
+  const x=BigInt(s)
+  if(!width){if(x<0n)throw Error('Ehhez a formátumhoz nemnegatív egész kell.');width=Math.ceil(x.toString(2).length/8)*8}
+  r=BigInt.asUintN(width,x)
+  if((t.includes('Uint')||t==='Nagy'?r:BigInt.asIntN(width,r))!==x)info='Túlcsordulás. Csak az alsó '+width+' bit maradt meg.'
+ }
+ f=t;n=width;raw=r;q=k;draw(info)
+ }catch(e){el('err').textContent=e.message+' A kijelzett bitminta az előző tárolásé.'}
+}
+function draw(info=''){
+ el('err').textContent=info
+ const a=raw.toString(2).padStart(n,'0'),sign=BigInt.asIntN(n,raw)
+ const fl=f.startsWith('Float'),m=n===32?23:52,eb=n===32?8:11,bias=n===32?127:1023
+ const signed=f==='Fix16'||f.startsWith('Int')||f==='BigInt64'
+ let val=signed?sign:raw,rows=[['Előjel nélküli egész',raw],['Kettes komplemens',sign]]
+ if(n===8)rows.push(['Négy törtbittel',Number(sign)/16])
+ if(f==='Fix16'){val=Number(sign)/2**q;rows.push(['Lépésköz',2**(-q)])}
+ if(n===32||n===64){
+ const v=new DataView(new ArrayBuffer(n/8))
+ if(n===32)v.setUint32(0,Number(raw));else v.setBigUint64(0,raw)
+ const x=v['getFloat'+n](0)
+ rows.push(['Float'+n,str(x)])
+ if(fl){
+ val=x
+ const E=parseInt(a.slice(1,1+eb),2),F=BigInt('0b'+a.slice(1+eb)),special=E===2**eb-1
+ const kind=special?(F?'NaN':'végtelen'):E?'normál':F?'szubnormális':'nulla'
+ rows.push(['Osztály',kind],['Előjelbit',a[0]],['Kitevőmező E',E],['Törtmező F',F])
+ if(!special&&x!==0)rows.push(['Valódi kitevő',(E||1)-bias],['Szignifikáns',(E?1:0)+Number(F)/2**m],['20 értékes jegy',x.toPrecision(20)])
+ }
+ }
+ el('heading').textContent=f+' · '+n+' bit'
+ el('val').textContent=str(val);hex.value=bytes()
+ el('detail').replaceChildren()
+ for(const [name,v] of rows){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=str(v);el('detail').append(dt,dd)}
+ el('legend').innerHTML=((fl||signed)?'<span class="sign">Előjel</span>':'')+(fl?'<span class="exp">Kitevő</span>':'')+'<span style="background:#e6eef7">'+(fl?'Törtmező':'Értékbitek')+'</span>'+(f==='Fix16'?'<span class="exp">Törtbitek</span>':'')
+ el('bits').replaceChildren()
+ for(let i=n-1;i>=0;i--){
+  const b=document.createElement('button'),v=a[n-1-i]
+  b.innerHTML='<small>'+i+'</small>'+v;b.setAttribute('aria-label',i+'. bit');b.setAttribute('aria-pressed',String(v==='1'))
+  b.className=i===n-1&&(fl||signed)?'sign':(fl&&i>=m||f==='Fix16'&&i<q)?'exp':''
+  b.onclick=()=>{raw^=1n<<BigInt(i);draw();el('bits').children[n-1-i].focus()}
+  el('bits').append(b)
+ }
+ el('note').textContent=f==='Nagy'?'A bájthossz bitváltáskor megmarad. Új érték tárolásakor a minimális bájtszámot használjuk.':'A beviteli mezőben az eredeti szám marad, így a Tárolás gombbal visszaállíthatod.'
+}
+el('form').onsubmit=e=>{e.preventDefault();storeNumber()}
+end.onchange=()=>{hex.value=bytes()}
+el('read').onclick=()=>{
+ const s=hex.value.replace(/\s/g,'')
+ if(!/^[0-9a-f]+$/i.test(s)||s.length!==n/4){el('err').textContent='Pontosan '+n/8+' hexadecimális bájt kell.';return}
+ const a=s.match(/../g);raw=BigInt('0x'+(end.selectedIndex?a.reverse():a).join(''));draw()
+}
+function choose(t,v){
+ fmt.value=t;num.value=v;frac.value=8;el('fl').hidden=t!=='Fix16';el('fl').style.display=t==='Fix16'?'grid':'none';storeNumber()
+}
+fmt.onchange=()=>choose(fmt.value,samples[fmt.value])
+for(const [t,v] of [['Int8','-3'],['Uint8','256'],['Fix16','-13.25'],['Float32','0.1'],['Float64','0.1'],['Float64','-0'],['Float64','5e-324'],['BigUint64','9007199254740993']]){
+ const b=document.createElement('button');b.textContent=t+' · '+v;b.onclick=()=>choose(t,v);el('ex').append(b)
+}
+choose('Float64','-13.25')
+</script></html>

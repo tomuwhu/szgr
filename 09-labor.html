@@ -1,0 +1,89 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09 · Fájlrendszer-labor</title>
+<style>
+*{box-sizing:border-box}body{max-width:920px;margin:auto;padding:16px;background:#edf3f5;color:#18384b;font:17px/1.5 system-ui}a,h2{color:#00675e}h1{font-size:clamp(25px,5vw,39px);line-height:1.15}section{border-radius:16px;background:white;padding:18px;margin:18px 0}h2{font-size:22px;margin:0}button,input,select{font:inherit;padding:8px;border:1px solid #829ba8;border-radius:8px;margin:4px 0;background:white;color:inherit;max-width:100%}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:hover,button.main{background:#08695f;color:white}output,pre{display:block;background:#e6f4f1;padding:12px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere;white-space:pre-wrap}pre{background:#18384b;color:white;font:16px/1.5 Consolas,monospace}p{margin:10px 0}label{display:inline-block;margin-right:8px}input[type=range]{accent-color:#08695f;vertical-align:middle}nav a{display:inline-block;padding:6px}.bar{display:flex;overflow:hidden;border-radius:9px;margin:12px 0;background:#e4ebee}.bar b{display:block;min-height:44px;line-height:44px;text-align:center;overflow:hidden}.blue{background:#205775;color:white}.green{background:#00766b;color:white}.gold{background:#ffcf77}#blocks{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}#blocks span{border-radius:6px;text-align:center;padding:5px 0;background:#e4ebee}#blocks .used{background:#205775;color:white}#blocks .part{background:#ffcf77}#links{display:grid;grid-template-columns:1fr 1fr;gap:6px}#links div{padding:10px;background:#e7f2f4;border-radius:6px;overflow-wrap:anywhere}#links .bad{background:#ffe5c4}small{display:block}@media(max-width:600px){body{padding:8px}section{padding:12px}#links{grid-template-columns:1fr}}
+</style>
+<a href="09-fajlrendszerek.pdf">← 09. fejezet</a><h1>Hová kerül a fájl?</h1>
+<p>A négy modell kizárólag ezen a lapon működik. Nem olvas vagy módosít valódi meghajtót.</p>
+<nav><a href="#disk">1. Partíciók</a><a href="#space">2. Helyfoglalás</a><a href="#paths">3. Útvonalak</a><a href="#names">4. Hivatkozások</a></nav>
+<section id="disk"><h2>1. A lemez felosztása</h2>
+<p>A lemezen 256 GiB felosztható terület áll rendelkezésre. A rendszer 70 GiB-ot, a dokumentumok 100 GiB-ot igényelnek. A csúszkák egy tervezett felosztást mutatnak.</p>
+<label>Rendszer <input type="range" min="0" max="256" step="8" value="96" id="sys"><b id="sv"></b></label>
+<label>Adatok <input type="range" min="0" max="256" step="8" value="128" id="docs"><b id="dv"></b></label>
+<div id="layout"><div id="map" class="bar"></div><output id="capacity"></output></div>
+<button id="good">Kiindulás</button> <button id="short">Elég összesen?</button>
+<small>Ha a két méret túllépné a keretet, a másik csúszka értéke csökken. A modell nem számol a partíciós tábla és a fájlrendszerek saját tárigényével.</small></section>
+<section id="space"><h2>2. Hány blokk kell?</h2>
+<label>Fájlméret bájtban <input type="number" min="0" max="1000000" id="bytes" value="9000"></label>
+<label>Blokkméret <select id="unit"><option>512</option><option>1024</option><option selected>4096</option><option>8192</option></select> B</label>
+<div id="alloc"><div id="blocks"></div><output id="info"></output><div class="bar" id="tail"></div></div>
+<small>A számok a fájl blokkjainak sorszámai, legfeljebb az utolsó 16 látszik. A sárga blokk részben telt. A sáv az utolsó blokk használt (kék) és kihasználatlan (sárga) részét mutatja.</small></section>
+<section id="paths"><h2>3. Útvonal lépésenként</h2>
+<pre>/
+├─ home/
+│  └─ anna/
+│     ├─ Ora/
+│     │  └─ jegyzet.md
+│     └─ Kepek/
+│        └─ abra.png
+└─ mnt/
+   └─ usb/
+      └─ mentés.txt (csatolás nélkül)
+         foto.jpg (csatolva)</pre>
+<label><input type="checkbox" id="mount"> USB csatolása az /mnt/usb helyre</label>
+<p>Munkakönyvtár: /home/anna/Ora</p>
+<label>Útvonal <input id="path" size="32" value="../Kepek/abra.png"></label>
+<div><button id="rel">Testvérmappa</button> <button id="usb">USB-fotó</button> <button id="local">Eredeti fájl</button></div>
+<button class="main" id="step">Következő elem</button> <button id="end">Végére</button> <button id="restart">Elölről</button>
+<output id="walk" aria-live="polite"></output><small>A modell kis- és nagybetűérzékeny. Minden mappa bejárható, szimbolikus link nincs a mintafában. A csatolás újraindítja a bejárást.</small></section>
+<section id="names"><h2>4. Név, másolat vagy ugyanaz a fájl?</h2>
+<p>A kiinduló állapotban a jegyzet és a második név ugyanahhoz az inode-hoz tartozik. A szerkesztés helyben írja az adatot. A megnyitás után a program az eredeti fájlt nyitva tartja.</p>
+<button id="edit">Írás a második néven</button> <button id="remove">Első név törlése</button> <button id="last">Második név törlése</button> <button id="close">Leíró lezárása</button> <button id="reset">Visszaállítás</button>
+<div id="objects"><div id="links"></div><output id="ref" aria-live="polite"></output></div>
+<small>A modell Unix-szerű viselkedést szemléltet. A név törlése itt közvetlen unlink művelet, nincs lomtár.</small></section>
+<script>
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v
+function disk(changed){
+let a=+$('sys').value,b=+$('docs').value
+if(a+b>256){if(changed==='sys')$('docs').value=b=256-a;else $('sys').value=a=256-b}
+let u=256-a-b;put('sv',a+' GiB');put('dv',b+' GiB')
+$('map').innerHTML=[a,b,u].map((x,i)=>'<b class="'+['blue','green',''][i]+'" style="width:'+100*x/256+'%">'+(x>=32?x:'')+'</b>').join('')
+function diff(n){return n<0?'hiány '+(-n):'szabad '+n}
+put('capacity','Kék · Rendszer: '+a+' GiB, '+diff(a-70)+' GiB\nZöld · Adatok: '+b+' GiB, '+diff(b-100)+' GiB\nSzürke · Felosztatlan: '+u+' GiB\n'+(a>=70&&b>=100?'Mindkét adathalmaz elfér.':'A felosztás nem megfelelő.'))}
+for(let id of ['sys','docs'])$(id).oninput=()=>disk(id)
+$('good').onclick=()=>{$('sys').value=96;$('docs').value=128;disk()};$('short').onclick=()=>{$('sys').value=192;$('docs').value=64;disk()};disk()
+function alloc(){
+let s=$('bytes').valueAsNumber,b=+$('unit').value
+$('blocks').replaceChildren();$('tail').replaceChildren()
+if(!Number.isInteger(s)||s<0||s>1000000)return put('info','Adj meg 0 és 1 000 000 közötti egész számot.')
+let n=Math.ceil(s/b),gap=n*b-s
+for(let i=Math.max(0,n-16);i<n;i++){let x=document.createElement('span');x.className=gap&&i===n-1?'part':'used';x.textContent=i+1;$('blocks').append(x)}
+put('info',n+' blokk · Lefoglalt adat: '+n*b+' B · Kihasználatlan: '+gap+' B'+(n?'\nUtolsó blokk: '+(b-gap)+' B adat, '+gap+' B maradék.':''))
+if(n)$('tail').innerHTML='<b class="blue" style="width:'+100*(b-gap)/b+'%"></b><b class="gold" style="width:'+100*gap/b+'%"></b>'}
+$('bytes').oninput=$('unit').onchange=alloc;alloc()
+let frames,pos
+function show(){
+put('walk',frames.slice(0,pos+1).join('\n'));$('step').disabled=$('end').disabled=pos===frames.length-1}
+function start(){
+let path=$('path').value,cur=path.startsWith('/')?[]:['home','anna','Ora'],fmt=()=>'/'+cur.join('/')
+let dirs=['/','/home','/home/anna','/home/anna/Ora','/home/anna/Kepek','/mnt','/mnt/usb']
+let files=['/home/anna/Ora/jegyzet.md','/home/anna/Kepek/abra.png','/mnt/usb/'+($('mount').checked?'foto.jpg':'mentés.txt')]
+pos=0;frames=['Kezdet: '+fmt()]
+if(!path){frames=['Adj meg útvonalat.'];return show()}
+for(let part of path.split('/').filter(Boolean)){
+if(!dirs.includes(fmt())){frames.push('Nem könyvtár: '+fmt());return show()}
+if(part==='..')cur.pop();else if(part!=='.')cur.push(part)
+if(!dirs.includes(fmt())&&!files.includes(fmt())){frames.push('Nem található: '+fmt());return show()}
+frames.push(part+' → '+fmt())}
+frames.push(dirs.includes(fmt())?'Könyvtár elérve.':path.endsWith('/')?'Könyvtárat vártunk, de ez fájl.':'Fájl elérve.');show()}
+$('path').oninput=$('mount').onchange=$('restart').onclick=start
+for(let [id,v] of [['rel','../Kepek/abra.png'],['usb','/mnt/usb/foto.jpg'],['local','/mnt/usb/mentés.txt']])$(id).onclick=()=>{$('path').value=v;start()}
+$('step').onclick=()=>{pos++;show()};$('end').onclick=()=>{pos=frames.length-1;show()};start()
+let a,b,opened,version
+function refs(){
+let count=Number(a)+Number(b),text='inode 42 · v'+version
+$('links').innerHTML=[['jegyzet.txt',a?text:'törölt név'],['masodik.txt',b?text:'törölt név'],['link → jegyzet.txt',a?text:'törött szimbolikus link'],['masolat.txt','inode 81 · v1']].map(([n,t],i)=>'<div class="'+(i===2&&!a?'bad':'')+'"><b>'+n+'</b><br>'+t+'</div>').join('')
+put('ref','inode 42 · Nevek száma: '+count+' · Nyitott leírók: '+Number(opened)+'\n'+(count?'Az eredeti fájl névvel elérhető.':opened?'Nincs név, de a leíróval még olvasható: v'+version:'Az eredeti tárterülete felszabadítható.'))
+$('edit').disabled=$('last').disabled=!b;$('remove').disabled=!a;$('close').disabled=!opened}
+$('edit').onclick=()=>{version++;refs()};$('remove').onclick=()=>{a=false;refs()};$('last').onclick=()=>{b=false;refs()};$('close').onclick=()=>{opened=false;refs()};$('reset').onclick=()=>{a=b=opened=true;version=1;refs()};$('reset').click()
+</script></html>

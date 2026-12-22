@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Számítógépes rendszerek</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div>
+<a href="#/" class="brand"><svg viewBox="0 0 36 36" width="34" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M18 10Q11 5 3 7v21q8-2 15 2 7-4 15-2V7q-8-2-15 3v20M8 13l5 2m-5 4 5 2m10-6 5-2m-5 8 5-2"/></svg>Számítógépes rendszerek</a>
+<a href="#/" class="home">Tartalomjegyzék</a>
+<button id="menu" aria-expanded="false" aria-controls="side">Menü</button>
+</div></header>
+<div class="layout">
+<aside id="side">
+<label><svg width="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Keresés a címekben" aria-label="Keresés a címekben"></label>
+<nav aria-label="Fejezetek"></nav>
+</aside>
+<main tabindex="-1"><noscript>Az olvasó használatához engedélyezd a JavaScriptet.</noscript> Jegyzet betöltése…</main>
+</div>
+<template id="cover">
+<div class="cover">
+<small>EGYETEMI JEGYZET</small>
+<h1>Számítógépes<br>rendszerek</h1>
+<div id="stats"></div>
+<svg viewBox="0 0 300 240" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<defs><pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="currentColor" stroke="none"/></pattern>
+<g id="traces"><path d="M-32-53v-20l-24-24v-29M-11-53v-42M11-53v-24l39-39v-10M32-53v-11l37-37h66"/><circle cx="-11" cy="-99" r="4"/><circle cx="69" cy="-101" r="4"/></g></defs>
+<path fill="url(#grid)" opacity=".34" stroke="none" d="M0 0h300v240H0z"/>
+<g transform="translate(163 120) rotate(-12)">
+<use href="#traces"/><use href="#traces" transform="rotate(90)"/><use href="#traces" transform="rotate(180)"/><use href="#traces" transform="rotate(270)"/>
+<rect x="-53" y="-53" width="106" height="106" rx="14" fill="#134153"/>
+<rect x="-39" y="-39" width="78" height="78" rx="7" fill="#72ead0"/>
+<path d="m-14-12-13 12 13 12m28-24 13 12-13 12M6-20-6 20" stroke="#103447" stroke-width="5"/>
+</g></svg>
+</div>
+</template>
+</body></html>

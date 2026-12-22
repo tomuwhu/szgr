@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24. Hálózati labor</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;background:#edf3f5;color:#163650;font:1rem/1.5 system-ui;padding:clamp(12px,3vw,32px)}
+header{font-weight:750;color:#006860;letter-spacing:.14em}h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.2}
+nav,.row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:end}a{color:#006860;font-weight:bold}
+nav a,button,select{font:inherit;border:1px solid #6c8492;background:white;color:#163650;text-decoration:none;padding:8px 12px;border-radius:7px;cursor:pointer}
+button,nav a:hover{background:#006860;color:white}section{margin:1.5rem 0;background:white;padding:clamp(12px,3vw,26px);border-radius:16px}
+h2{margin:0}label{font-weight:600}select,input{display:block;max-width:100%;accent-color:#007669}
+svg{display:block;margin:20px auto}output{display:block;padding:14px;background:#163650;color:white;border-radius:8px;font-weight:600}
+#lista button{background:white;color:#163650;padding:4px 10px}#lista button[aria-pressed=true]{background:#b5372e;color:white;text-decoration:line-through}
+#lista{margin:12px 0;gap:6px}small{color:#35516b}input{width:170px}g[data-part]:hover circle{stroke:#d58518;stroke-width:6}g[data-part]:hover line:last-child{stroke:#d58518}
+</style>
+<header>24 &nbsp; / &nbsp; HÁLÓZATI LABOR</header><h1>Mitől függ, hogy célba ér-e az adat?</h1>
+<nav><a href="#ut">01 · Hálózati hibák</a><a href="#csomag">02 · Átviteli idő</a><a href="#puffer">03 · Sorban állás</a></nav>
+<section id="ut"><h2>01 · Melyik út marad járható?</h2>
+<p>Kattints egy pontra vagy vonalra a kikapcsoláshoz. Újabb kattintással visszaállíthatod. A zöld út a legkevesebb élből álló működő útvonalak egyike.</p>
+<div class="row"><label>Topológia<select id="tipus"></select></label><label>Forrás<select id="start"></select></label><label>Cél<select id="end"></select></label><button id="vissza">Hibák törlése</button></div>
+<div id="graf"></div><output id="eredmeny"></output>
+<p id="helyzet"></p><small>Pontok és élek kapcsolói. A piros elem kiesett, a halvány vonal egy szomszédos pont hibája miatt nem használható.</small>
+<div id="lista" class="row"></div>
+<p><b>Próba.</b> A gyűrűn kapcsold ki a BC, majd az EF élt. Ezután válts csillagra, és kapcsold ki G-t. A topológiaváltás törli a hibákat.</p>
+<small>Minden él kétirányú, azonos költségű, minden pont továbbíthat. A 21 eredeti pár számában a kiesett állomások is szerepelnek. Az útkeresés azonnali, protokollkésleltetés nélkül.</small></section>
+<section id="csomag"><h2>02 · Négy csomag három kapcsolaton</h2><p>Minden sor egy kapcsolat. A színes sávok a négy csomag adási idejét mutatják. A következő eszköz a teljes csomag megérkezése után kezdhet továbbítani.</p>
+<div class="row" id="idovezerlo"></div>
+<div id="idograf"></div><output id="idoki"></output>
+<p><b>Próba.</b> Növeld a középső kapcsolat sebességét 6-ról 12 Mbit/s-ra. Miért nem feleződik meg a négy csomag érkezési ideje?</p>
+<small>Azonos méretű csomagok, egymástól független kapcsolatok, korlátlan várakozási hely. A terjedési idő minden szakaszra külön értendő. A vízszintes időskála automatikusan változik.</small></section>
+<section id="puffer"><h2>03 · Mikor telik meg a puffer?</h2>
+<p>Lépésenként először beérkeznek a csomagok, majd a szerver a kapacitásáig kiszolgálja a sort. A maradékból csak a pufferben elférő csomagokat őrizzük meg.</p>
+<div id="sorvezerlo" class="row"></div>
+<div id="sorgraf"></div><output id="sorki"></output>
+<p><b>Próba.</b> Állítsd az időlépést 4-re, majd 5-re. Ezután növeld a puffert. A csúszkák minden változtatáskor üres sorból újraszámítják a teljes időszakot.</p>
+<small>A modell egész csomagokkal dolgozik. Az oszlopok magassága a kiválasztott kapacitáshoz viszonyított telítettséget jelöli.</small></section>
+<script>
+const ids=[..."ABCDEFG"], teal="#007669", ink="#163650", red="#b5372e", gray="#9bafbf";
+const oval=n=>Array.from({length:n},(_,i)=>[Math.round(400+275*Math.sin(i*2*Math.PI/n)),Math.round(164-120*Math.cos(i*2*Math.PI/n))]);
+const cycle="AB BC CD DE EF FG GA";
+const models={
+ csillag:["Csillag",[...oval(6),[400,164]],"AG BG CG DG EG FG"],
+ gyuru:["Gyűrű",oval(7),cycle],
+ fa:["Fa",[[80,275],[260,275],[540,275],[720,275],[170,155],[630,155],[400,45]],"AE BE CF DF EG FG"],
+ halo:["Részleges háló",oval(7),cycle+" AE CE CG"],
+ teljes:["Teljes háló",oval(7),ids.flatMap((a,i)=>ids.slice(i+1).map(b=>a+b)).join(" ")],
+ lanc:["Lánc",ids.map((_,i)=>[70+110*i,160]),"AB BC CD DE EF FG"],
+ hibrid:["Hibrid",[[80,75],[80,252],[720,75],[720,252],[253,160],[547,160],[400,50]],"AE BE CF DF EG FG EF"]
+};
+function svg(s,h=330){return '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="'+h+'" viewBox="0 0 800 '+h+'" style="max-width:100%;height:auto;font-family:Arial,sans-serif"><rect width="800" height="'+h+'" rx="20" fill="#f1f6f8"/>'+s+'</svg>'}
+function txt(x,y,t,col=ink,size=20){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+col+'" font-size="'+size+'" font-weight="600">'+t+'</text>'}
+function box(x,y,w,h,c){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5" fill="'+c+'"/>'}
+function line(a,b,c=gray,w=5,dash=''){return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'}
+function route(type,start,end,off=[]){
+ const [,xy,raw]=models[type], edges=raw.split(" "), alive=ids.filter(i=>!off.includes(i));
+ const valid=edges.filter(e=>!off.includes(e)&&[...e].every(k=>alive.includes(k)));
+ function bfs(s){
+  const paths=new Map(),q=[];
+  if(alive.includes(s)){paths.set(s,s);q.push(s)}
+  while(q.length){const a=q.shift();for(const e of valid)if(e.includes(a)){
+    const b=e.replace(a,"");if(!paths.has(b)){paths.set(b,paths.get(a)+b);q.push(b)}
+  }}
+  return paths;
+ }
+ const reach=bfs(start),path=reach.get(end)||"";
+ let pairs=0;for(const n of alive)pairs+=bfs(n).size-1;
+ const pos=i=>xy[ids.indexOf(i)],used=e=>path.includes(e)||path.includes(e[1]+e[0]);
+ const group=(id,body)=>'<g data-part="'+id+'" style="cursor:pointer"><title>'+id+'</title>'+body+'</g>';
+ let drawing='';
+ for(const e of [...edges].sort((a,b)=>Number(used(a))-Number(used(b)))){
+  const a=pos(e[0]),b=pos(e[1]),down=off.includes(e);
+  drawing+=group(e,line(a,b,"transparent",19)+line(a,b,down?red:used(e)?teal:valid.includes(e)?gray:"#d8e0e6",used(e)?8:4,down?"11 8":""));
+ }
+ for(const i of ids){
+ const [x,y]=pos(i), bad=off.includes(i);
+ drawing+=group(i,'<circle cx="'+x+'" cy="'+y+'" r="26" fill="'+(bad?red:i===start||i===end?ink:path.includes(i)?teal:"white")+'" stroke="'+(bad?red:ink)+'" stroke-width="2"/>'+txt(x,y+8,i,bad||path.includes(i)||i===start||i===end?"white":ink,23));
+ }
+ return {drawing:svg(drawing),edges,path,pairs:pairs/2,valid,reach:reach.size};
+}
+function timeline(bytes,rates,delay){
+ let ends=[0,0,0],bars=[];
+ for(let i=0;i<4;i++){let arrival=0;rates.forEach((r,j)=>{
+  let start=Math.max(arrival,ends[j]);ends[j]=start+bytes*8/(r*1000);
+  bars.push([j,start,ends[j],i]);arrival=ends[j]+delay;
+ })}
+ const total=ends[2]+delay;let body="";
+ rates.forEach((r,j)=>{const y=55+66*j;body+=txt(80,y+8,r+" Mbit/s",ink,18)+line([155,y],[755,y],"#c6d3db",2)});
+ for(const [j,l,r,i] of bars){
+ const x=155+600*l/total,w=600*(r-l)/total;
+ body+=box(x,36+j*66,Math.max(1,w),38,[teal,"#425c94","#a64c27","#714782"][i]);
+ if(w>22)body+=txt(x+w/2,62+j*66,i+1,"white",18)
+ }
+ for(let i=0;i<=4;i++)body+=txt(155+i*150,250,(total*i/4).toLocaleString('hu-HU',{maximumFractionDigits:3}),ink,17);
+ return {drawing:svg(body+txt(450,287,"Idő (ms)"),305),total,first:bars[2][2]+delay};
+}
+function queue(rate,service,cap,steps){
+ let q=0,lost=0,out=0,body='';
+ for(let i=0;i<steps;i++){
+ const sent=Math.min(q+rate,service),extra=Math.max(0,q+rate-sent-cap);
+ q+=rate-sent-extra;out+=sent;lost+=extra;
+ const x=68+i*60,h=150*q/cap;
+ if(h)body+=box(x,211-h,37,h,teal);
+ body+=txt(x+18,238,i+1,ink,16)+txt(x+18,201-h,q,ink,17)+txt(x+18,32,extra?("−"+extra):"·",red,18)
+ }
+ return {drawing:svg(body+line([50,211],[780,211],ink,2)+txt(400,275,"Időlépés • zöld: várakozik, piros: eldobva",ink,18),295),q,lost,out}
+}
+const $=id=>document.getElementById(id);
+function options(values){return values.map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')}
+$('tipus').innerHTML=options(Object.entries(models).map(([k,v])=>[k,v[0]]));
+$('tipus').value='gyuru';
+$('start').innerHTML=$('end').innerHTML=options(ids.map(i=>[i,i]));
+$('end').value='D';
+let off=[];
+function show(){
+ const a=$('start').value,b=$('end').value,t=$('tipus').value,r=route(t,a,b,off);
+ $('graf').innerHTML=r.drawing;
+ $('eredmeny').textContent=(r.path?[...r.path].join(' → ')+' · '+(r.path.length-1)+' ugrás':off.includes(a)||off.includes(b)?'Kiesett végpont':'Nincs út')+'  |  Elérhető párok: '+r.pairs+' / 21';
+ $('helyzet').textContent='Használható élek: '+r.valid.length+' / '+r.edges.length+'. Kikapcsolva: '+(off.join(', ')||'semmi')+'.';
+ $('lista').innerHTML=[...ids,...r.edges].map(id=>'<button data-part="'+id+'" aria-pressed="'+off.includes(id)+'">'+id+'</button>').join('');
+}
+$('ut').onclick=e=>{
+ const item=e.target.closest('[data-part]');if(!item)return;
+ const id=item.dataset.part;off=off.includes(id)?off.filter(i=>i!==id):[...off,id];show();
+ if(item.tagName==='BUTTON')$('lista').querySelector('[data-part="'+id+'"]').focus({preventScroll:true})
+};
+$('start').onchange=$('end').onchange=show;
+$('vissza').onclick=$('tipus').onchange=()=>{off=[];show()};show();
+function controls(name,spec,draw){
+ const root=$(name);
+ root.innerHTML=spec.map(([id,title,v,min,max,step=1])=>'<label>'+title+' · <span id="'+id+'v"></span><input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"></label>').join('')+'<button>Alaphelyzet</button>';
+ function refresh(){draw(...spec.map(([id])=>{let v=Number($(id).value);$(id+'v').textContent=v.toLocaleString('hu-HU');return v}))}
+ root.oninput=refresh;root.querySelector('button').onclick=()=>{for(const [id,,v] of spec)$(id).value=v;refresh()};refresh();
+}
+const fmt=x=>x.toLocaleString('hu-HU',{maximumFractionDigits:3});
+controls('idovezerlo',[['meret','Bájt',1500,300,3000,100],['r1','1. Mbit/s',12,1,24],['r2','2. Mbit/s',6,1,24],['r3','3. Mbit/s',12,1,24],['d','Terjedés (ms)',0,0,5,.5]],(b,x,y,z,d)=>{
+ const t=timeline(b,[x,y,z],d);$('idograf').innerHTML=t.drawing;
+ $('idoki').textContent='Első csomag: '+fmt(t.first)+' ms · Negyedik: '+fmt(t.total)+' ms · Szűk keresztmetszet: '+Math.min(x,y,z)+' Mbit/s';
+});
+controls('sorvezerlo',[['inrate','Érkezik',7,0,15],['out','Kapacitás',5,1,15],['cap','Puffer',8,1,24],['steps','Időlépés',12,1,12]],(a,b,c,n)=>{
+ const q=queue(a,b,c,n);$('sorgraf').innerHTML=q.drawing;
+ $('sorki').textContent='Érkezett: '+a*n+' · Továbbítva: '+q.out+' · Vár: '+q.q+' · Eldobva: '+q.lost;
+});
+</script></html>

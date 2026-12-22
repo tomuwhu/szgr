@@ -1,0 +1,53 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04-02 · Bonyolultságelméleti labor</title>
+<style>
+*{box-sizing:border-box}body{max-width:920px;margin:auto;padding:18px;background:#edf3f5;color:#163349;font:17px/1.5 system-ui}a,h2{color:#00695d}h1{font-size:clamp(23px,5vw,36px)}h2{font-size:21px;margin:0}section{padding:18px;background:white;border-radius:14px;margin:15px 0}button{background:white;color:inherit;padding:9px 14px;border:1px solid #8099a6;border-radius:8px;cursor:pointer;font:inherit;margin:3px}button[aria-pressed=true],button:hover{background:#15546a;color:white}input{width:100%;accent-color:#00756a}output{font-weight:bold}i{display:block;background:#008576;height:10px;border-radius:6px;margin:5px 0 15px}p{margin:10px 0}#report,#status{background:#edf5f4;padding:12px;border-radius:9px}svg{width:100%;max-height:320px}#bars{overflow-wrap:anywhere}table{width:100%;text-align:left}td,th{padding:5px;border-bottom:1px solid #ccc}
+</style>
+<a href="04-02-bonyolultsag.pdf">← Jegyzet · 04-02</a>
+<h1>Mennyibe kerül a megoldás?</h1>
+<section><h2>1 · A növekedés ára</h2>
+<label for="n">Bemenetméret n = <output id="size"></output></label><input id="n" type="range" min="2" max="60" value="30">
+<div id="bars"></div>A sáv hossza a műveletszám kettes alapú logaritmusával arányos. A teljes szélesség 2⁶⁰ művelet. A becslés másodpercenként egymillió művelettel számol.</section>
+<section><h2>2 · Ugyanaz a feladat képletként és gráfként</h2>
+<p>(x ∨ y ∨ z) ∧ (¬x ∨ y ∨ ¬z) ∧ (x ∨ ¬y ∨ ¬z)</p>
+<div id="bits"></div><button id="next">Következő értékelés</button><button id="auto">Tanú kiválasztása</button>
+<p id="status" aria-live="polite"></p>
+<p>Válassz soronként egy előfordulást. A ✓ igaz literált jelöl. A gráfban a kiemelt vonalak a kijelölt csúcsok közötti élek.</p><div id="rows"></div>
+<svg viewBox="0 0 400 255" id="graph" role="img" aria-label="A három klóz kompatibilitási gráfja"></svg>
+<div id="report" aria-live="polite"></div></section>
+<section><h2>3 · Időből tárhely</h2>
+<label for="power">t = 2<sup id="exp"></sup> időlépés</label><input type="range" min="8" max="60" value="40" id="power">
+<table><tr><th>Függvény</th><th>Érték</th></tr><tr><td>t / log₂ t</td><td id="old"></td></tr><tr><td>√(t log₂ t)</td><td id="recent"></td></tr></table><p id="ratio"></p>
+A két felső korlát vezető függvényét hasonlítjuk össze. A rejtett konstansok és a szimuláció ideje ismeretlenek ebben a modellben. Az értékekből nem olvasható ki egy program tényleges memóriaigénye.</section>
+<script>
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('hu-HU',{maximumSignificantDigits:5})
+function growth(){let n=+$('n').value;$('size').value=n;$('bars').innerHTML=[['n',n],['n log₂ n',n*Math.log2(n)],['n²',n*n],['2ⁿ',2**n]].map(([label,v])=>{
+let s=v/1e6;return label+' · '+fmt(v)+' művelet ≈ '+(s>=31536000?fmt(s/31536000)+' év':s>=86400?fmt(s/86400)+' nap':fmt(s)+' s')+'<i style="width:'+100*Math.log2(v)/60+'%"></i>'}).join('')}
+function space(){let p=+$('power').value,t=2**p,a=t/p,b=Math.sqrt(t*p);$('exp').textContent=p;$('old').textContent=fmt(a);$('recent').textContent=fmt(b);$('ratio').textContent='A két érték hányadosa ≈ '+fmt(a/b)}
+$('n').oninput=growth;$('power').oninput=space;growth();space()
+const lits=[1,2,3,-1,2,-3,1,-2,-3],name=v=>(v<0?'¬':'')+'xyz'[Math.abs(v)-1],truth=v=>Boolean(mask&(1<<(3-Math.abs(v))))===(v>0),X=i=>50+i%3*140+Math.floor(i/3)**2*10,Y=i=>26+Math.floor(i/3)*100+(i%3===1?10:0)
+let mask=0,sel=[0,3,6]
+function button(parent,label,active,fn){let b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',active);b.onclick=fn;parent.append(b)}
+function draw(){
+$('bits').replaceChildren();$('rows').replaceChildren()
+let witness=[]
+for(let r=0;r<3;r++){
+let bit=4>>r
+button($('bits'),'xyz'[r]+' = '+Number(!!(mask&bit)),!!(mask&bit),()=>{mask^=bit;draw()})
+let div=document.createElement('div');div.append('C'+(r+1)+' ');$('rows').append(div)
+let ids=[3*r,3*r+1,3*r+2];witness.push(ids.find(i=>truth(lits[i])))
+for(let i of ids)button(div,name(lits[i])+(truth(lits[i])?' ✓':' ×'),sel[r]===i,()=>{sel[r]=i;draw()})}
+let ok=!witness.includes(undefined)
+$('auto').disabled=!ok;$('auto').onclick=()=>{sel=witness.slice();draw()}
+$('status').textContent=(mask+1)+'/8 · '+(ok?'A formula igaz.':'Hamis klózok: '+witness.map((v,i)=>v===undefined?'C'+(i+1):'').filter(Boolean).join(', '))
+let lines='',active='',nodes='',edges=0
+for(let i=0;i<9;i++){
+let on=sel.includes(i)
+for(let j=i+1;j<9;j++)if(Math.floor(i/3)!==Math.floor(j/3)&&lits[i]!==-lits[j]){
+let strong=on&&sel.includes(j),line='<line x1="'+X(i)+'" y1="'+Y(i)+'" x2="'+X(j)+'" y2="'+Y(j)+'" stroke="'+(strong?'#00695d':'#cedbe1')+'" stroke-width="'+(strong?4:1.2)+'"/>'
+if(strong){edges++;active+=line}else lines+=line}
+nodes+='<g transform="translate('+X(i)+' '+Y(i)+')"><circle r="18" fill="'+(on?'#15546a':'#edf3f5')+'"/><text text-anchor="middle" y="6" fill="'+(on?'white':'#163349')+'">'+name(lits[i])+'</text></g>'}
+$('graph').innerHTML=lines+active+nodes
+$('report').textContent=edges+'/3 él · '+(edges===3?(sel.every(i=>truth(lits[i]))?'Klikk, a jelenlegi értékelés igazolja.':'Klikk, de más értékelés kell a kijelölt literálokhoz.'):'Ellentétes literálokat választottál.')}
+$('next').onclick=()=>{mask=(mask+1)%8;draw()};draw()
+</script></html>

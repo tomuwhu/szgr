@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Képméret-kalkulátor</title>
+  <link rel="stylesheet" href="./stilus.css">
+  <script defer src="./meret.js"></script>
+</head>
+<body>
+<main>
+  <header>INFORMATIKA &nbsp; / &nbsp; DIGITÁLIS KÉP</header>
+  <h1>Képméret-kalkulátor</h1>
+  <p>Állítsd be a képpontok számát és a színmélységet.</p>
+  <form>
+    <label>Szélesség (px)<input id="w" type="number" value="960" min="1" max="100000" required></label>
+    <label>Magasság (px)<input id="h" type="number" value="480" min="1" max="100000" required></label>
+    <label>Színmélység<select id="b">
+      <option value="8">8 bit · szürke</option>
+      <option value="24" selected>24 bit · RGB</option>
+      <option value="32">32 bit · RGBA</option>
+    </select></label>
+  </form>
+  <section>
+    <h2>Nyers képadat</h2>
+    <output for="w h b" aria-live="polite"></output>
+    <div id="levezetes"></div>
+  </section>
+  <p>A számítás a tömörítés, a fejléc és a sorvégi kitöltés nélküli méretet adja meg.</p>
+</main>
+</body>
+</html>

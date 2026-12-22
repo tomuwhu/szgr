@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="hu">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feladatlista – HTTP-labor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="stilus.css">
+<script defer src="nezet.js"></script>
+<main>
+<header>26 &nbsp; / &nbsp; FULLSTACK LABOR</header>
+<h1>Feladatlista és HTTP-forgalom</h1>
+<p>Felület · 8126 &nbsp; → &nbsp; API · 8127 &nbsp; / &nbsp; A szerver újraindítása visszaállítja a mintát.</p>
+<div class="rac">
+<section><h2>Projektfeladatok</h2>
+<form><label for="cim">Új feladat</label>
+<div class="sor"><input id="cim" required maxlength="80" placeholder="Feladat címe"><button>Hozzáadás</button></div></form>
+<div id="lista"></div>
+<p id="db"></p>
+<button id="frissit">Lista lekérése</button>
+</section>
+<section><h2>Üzenetváltások</h2>
+<p>A legutóbbi 12 művelet. A részleteket a sorra kattintva nyithatod meg.</p>
+<div id="naplo"></div>
+</section></div>
+<section><h2>Hibavizsgálat</h2>
+<div class="sor"><button id="rossz">400 · Hibás JSON</button><button id="nincs">404 · Hiányzó elem</button><button id="ures">422 · Üres cím</button><button id="cors">CORS-próba</button></div>
+<p id="uzenet" role="status"></p></section>
+</main></html>

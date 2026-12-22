@@ -1,0 +1,41 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Képműhely • 03</title>
+<style>
+*{box-sizing:border-box}body{max-width:980px;margin:3vh auto;padding:16px;background:#edf3f5;color:#16354e;font:17px/1.5 system-ui}section{border-radius:16px;background:white;padding:22px;margin:18px 0}h1,h2,p{margin:0 0 12px}h2{font-size:21px}b,output,small{color:#08665d;font-weight:650}input,select,button{display:block;width:100%;margin:5px 0 12px;padding:8px;font:inherit;border:1px solid #8da7af;border-radius:6px;accent-color:#08766b;background:white;color:inherit}button{background:#08665d;color:white;cursor:pointer;width:auto;padding:8px 18px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px}canvas{width:100%;height:62px;border-radius:5px}#stats{font-size:21px;background:#edf5f4;padding:16px}a{color:#08665d}
+</style>
+<small>03　 /　 INFORMATIKAI ESZKÖZÖK</small><h1>Képműhely</h1>
+<form id="lab">
+<section><h2>1. Mi fér el egy bájton?</h2>
+<div class="row"><label>Korrekció　<output id="delta"></output><input type="range" min="-255" max="255" value="30" id="d"></label>
+<label>Tárolás<select id="mode"><option>Telítés</option><option>Alsó nyolc bit</option></select></label></div>
+Eredeti · 0-tól 255-ig<canvas id="src" width="256" height="1"></canvas>
+Tárolt eredmény<canvas id="dst" width="256" height="1"></canvas>
+<output id="pixel"></output></section>
+<section><h2>2. Kép a memóriában</h2><div class="row">
+<label>Szélesség (px)<input type="number" id="w" value="4000" min="1" max="100000"></label>
+<label>Magasság (px)<input type="number" id="h" value="3000" min="1" max="100000"></label>
+<label>Formátum<select id="channels"><option value="3">RGB · 24 bit</option><option value="4">RGBA · 32 bit</option></select></label>
+<label>Pufferek száma<input type="number" id="buffers" min="1" max="100" value="1"></label></div>
+<h2>3. Fájl a hálózaton</h2><p>A mentett fájl méretét külön adjuk meg. A tömörítés eredménye a kép tartalmától is függ.</p>
+<div class="row"><label>Fájlméret (MB)<input id="size" type="number" min="0.001" max="1000000" step="any" value="6"></label>
+<label>Hasznos feltöltési sebesség (Mbit/s)<input id="speed" type="number" min="0.001" max="1000000" step="any" value="12"></label></div>
+<div id="stats" aria-live="polite"></div><button type="reset">Alaphelyzet</button></section></form>
+<script>
+const el=id=>document.getElementById(id),num=id=>Number(el(id).value);
+const fmt=x=>x.toLocaleString('hu-HU',{maximumSignificantDigits:6});
+function draw(){
+ const d=num('d'),f=v=>el('mode').selectedIndex?v&255:Math.max(0,Math.min(255,v));
+ el('delta').value=d;
+ for(const id of ['src','dst']){
+ const ctx=el(id).getContext('2d');
+ for(let i=0;i<256;i++){
+ let g=id==='src'?i:f(i+d);
+ ctx.fillStyle='rgb('+[g,g,g].join(',')+')';ctx.fillRect(i,0,1,1);
+ }}
+ const x=d<0?15:240;
+ el('pixel').value=x+' + ('+d+') = '+(x+d)+'　→　Tárolt érték: '+f(x+d);
+ const bytes=num('w')*num('h')*num('channels'),total=bytes*num('buffers');
+ el('stats').innerHTML=Array.from(document.querySelectorAll('input[type=number]')).every(e=>e.value&&e.validity.valid)?
+ 'Egy kép　<b>'+fmt(bytes/1e6)+' MB</b><br>Összes puffer　<b>'+fmt(total/1e6)+' MB · '+fmt(total/2**20)+' MiB</b><br>Feltöltés　<b>'+fmt(8*num('size')/num('speed'))+' s</b>':'Adj meg érvényes pozitív értékeket.';
+}
+el('lab').oninput=draw;el('lab').onreset=()=>setTimeout(draw,0);el('lab').onsubmit=e=>e.preventDefault();draw();
+</script></html>
