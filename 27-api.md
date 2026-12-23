@@ -163,6 +163,8 @@ A `bestmove e2e4 ponder e7e5` mintában az első lépés a javaslat, a második 
 
 Az értékelés becslés. A 0,25 gyalogegység nem 25 százalékos győzelmi esély. Kényszerített matt esetén a szolgáltatás külön `mate` mezőt használ. Pozitív értéknél világos, negatívnál sötét ad mattot. A nulla már mattállást jelölhet, ezért az `if (d.mate)` vizsgálat hibás lenne. A `null` azt jelzi, hogy a válasz nem közöl kényszerített mattot.
 
+A [27-01. Sakkprogram a böngészőben](27-01-sakk.md) című kiegészítésben a helyben futó Stockfish rangsorolja a szabályos lépéseket. A [Sakkműhelyben](27-01-sakk/index.html) a kiválasztott bábu legjobb lépését is megmutatjuk.
+
 ### 27.9. Bionic – helyi nyelvi modell megszólítása
 
 Az [LM Studio Bionic](https://lmstudio.ai/docs/bionic) példájában helyi modellt választunk. A mellékelt kliens olyan helyi kiszolgálót feltételez, amely biztosítja az [OpenAI-kompatibilis LM Studio végpontokat](https://lmstudio.ai/docs/developer/openai-compat). Ellenőrizzük a kiszolgáló címét, portját és a kiválasztott modell futtatási helyét. Egy helyi cím mögött is működhet felhőbe továbbító szolgáltatás.

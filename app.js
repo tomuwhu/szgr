@@ -86,6 +86,12 @@ function sidebar() {
     if (!box.querySelector('a')) box.remove();
     if (q || (!current && g === groups[0])) box.open = true;
   }
+  const title = $('#supplements').content.querySelector('h2').textContent;
+  if (fold(title).includes(q)) {
+    const jump = link(nav,title,'#/#kiegeszitok');
+    jump.className = 'supplement-link';
+    if (location.hash === jump.hash) jump.setAttribute('aria-current','location');
+  }
   if (!nav.children.length) nav.textContent = 'Nincs ilyen cím.';
   const active = nav.querySelector('[aria-current]');
   nav.scrollTop = active ? active.getBoundingClientRect().top-nav.getBoundingClientRect().top+nav.scrollTop-70 : 0;
@@ -105,11 +111,26 @@ function home() {
       extras(unit,item);
     }
   }
+  main.append($('#supplements').content.cloneNode(true));
+  const index = $('#kiegeszitok');
+  for (const group of groups) {
+    const parents = group.items.filter(item=>item.children.length);
+    if (!parents.length) continue;
+    element('h3',index,group.name);
+    for (const item of parents) {
+      const block = element('div',index,'','supplement-group');
+      link(element('h4',block),item.num+'. '+item.title,route(item.path));
+      extraRows(block,item);
+    }
+  }
 }
 function extras(node,item) {
   if (!item?.children.length) return;
   const details = element('details',node);
   element('summary',details,'Kiegészítő anyagok ('+item.children.length+')');
+  extraRows(details,item);
+}
+function extraRows(details,item) {
   for (const child of item.children) {
     const div = element('div',details,'','extra');
     link(div,child.title,route(child.path));
@@ -135,7 +156,10 @@ function math(display) {
 function article(md,file) {
   const bar = element('div',main,'','links');
   link(bar,'← Tartalomjegyzék','#/');
-  if (current?.parent) link(bar,current.parent.num+'. fejezet',route(current.parent.path));
+  if (current?.parent) {
+    link(bar,current.parent.num+'. fejezet',route(current.parent.path));
+    link(bar,'Összes kiegészítő anyag','#/#kiegeszitok');
+  }
   link(bar,'Markdown',file).download = '';
   resources(main,current);
   const body = element('article',main);
@@ -199,7 +223,10 @@ async function init() {
   $('#menu').onclick = () => menu(!$('#side').classList.contains('open'));
   document.addEventListener('keydown',e=>{if(e.key==='Escape') menu(false)});
   document.addEventListener('click',e=>{
-    if (e.target.closest('a')?.href===location.href) menu(false);
+    if (e.target.closest('a')?.href===location.href) {
+      menu(false);
+      if (location.hash==='#/#kiegeszitok') $('#kiegeszitok')?.scrollIntoView();
+    }
   });
   window.addEventListener('hashchange',show);
   await show();

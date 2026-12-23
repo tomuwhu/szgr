@@ -73,3 +73,4 @@
 - [25. Számítógép-hálózati protokollok – TCP/IP, DNS, HTTP, SSH, FTP és levelezés](25-protokollok.md) · [PDF](25-protokollok.pdf)
 - [26. Internetes rendszerek működése – MVC, fullstack, REST API, AJAX, CORS és JSON](26-internetes-rendszerek.md) · [PDF](26-internetes-rendszerek.pdf) · [Mintaprojekt ZIP](26-labor.zip) · [Forráskód](26-labor/)
 - [27. API-k használata – Chuck Norris, Open Library, PokéAPI, Stockfish, FEN és Bionic](27-api.md) · [PDF](27-api.pdf) · [Interaktív műhely](27-labor/index.html) · [Mintaprojekt ZIP](27-labor.zip)
+  - [27-01. Sakkprogram a böngészőben – JavaScript és Stockfish](27-01-sakk.md) · [PDF](27-01-sakk.pdf) · [Sakkműhely](27-01-sakk/index.html) · [Mintaprojekt ZIP](27-01-sakk.zip)

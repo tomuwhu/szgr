@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="hu">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sakkműhely · 27-01</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="sakk.css">
+<main>
+<header><a href="../27-01-sakk.pdf">← 27-01 · Magyarázat</a><span>STOCKFISH 19 LITE</span></header>
+<h1>Sakkműhely</h1>
+<div class="layout">
+<div id="board" aria-label="Sakktábla"></div>
+<aside>
+<small>VILÁGOS · TE &nbsp; / &nbsp; SÖTÉT · GÉP</small>
+<h2 role="status">A motor indul…</h2>
+<p>Mutass egy világos bábura, majd húzd a célmezőre, vagy kattints a két mezőre.</p>
+<div class="key"><i></i>Szabályos lépés</div>
+<div class="key"><i class="gold"></i>A bábu legjobb lépése</div>
+<div class="analysis"><small>A KIVÁLASZTOTT BÁBU</small><strong id="piece">—</strong>
+<small>A MOTOR JAVASLATA</small><strong id="best">—</strong></div>
+<small>LÉPÉSEK</small>
+<ol></ol>
+<footer><button id="back" disabled>Visszavonás</button><button id="reset">Új parti</button></footer>
+</aside>
+</div>
+<details><summary>Állás és motorüzenetek</summary><pre></pre></details>
+<p class="credits"><a href="https://github.com/nmrugg/stockfish.js">Stockfish.js 19</a> · <a href="vendor/Copying.txt">GPLv3</a> · <a href="vendor/LICENSE">chess.js 1.4.0 · BSD</a></p>
+</main>
+<dialog><h2>Gyalogátváltozás</h2><form method="dialog"><button value="q">Vezér</button><button value="r">Bástya</button><button value="b">Futó</button><button value="n">Huszár</button></form></dialog>
+<script type="module" src="sakk.js"></script>
+</html>
+
