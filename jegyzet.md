@@ -3,7 +3,7 @@
 ## I. Bevezetés az informatikába, alapfogalmak
 
 - [Informatikai alapfogalmak (jel, adat, információ)](01-bevezetes.md) · [PDF](01-bevezetes.pdf)
-  - [01-00. Fogalmak](01-kiegészítő-anyagok/01-fogalmak.md#f40)
+  - [01-00. Fogalmak](01-kiegészítő-anyagok/01-fogalmak.md#f40) · [PDF](01-kiegészítő-anyagok/01-fogalmak.pdf)
   - [01-01. Az információ fizikája](01-kiegészítő-anyagok/01-01-informacio-es-fizika.md) · [PDF](01-kiegészítő-anyagok/01-01-informacio-es-fizika.pdf)
   - [01-02. Információ a sejtben](01-kiegészítő-anyagok/01-02-informacio-a-sejtben.md) · [PDF](01-kiegészítő-anyagok/01-02-informacio-a-sejtben.pdf)
   - [01-03. Információ az emberi agyban](01-kiegészítő-anyagok/01-03-informacio-az-agyban.md) · [PDF](01-kiegészítő-anyagok/01-03-informacio-az-agyban.pdf)

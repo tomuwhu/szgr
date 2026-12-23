@@ -22,7 +22,11 @@ summary{cursor:pointer;color:var(--teal);font-weight:650;padding:9px 0}
 nav summary{color:var(--ink);font-size:15px}
 nav details{border-bottom:1px solid var(--line);padding:5px 0}
 nav .supplement-link{font-size:15px;font-weight:650;color:var(--teal);margin-top:8px}
-#kiegeszitok h3,#laborok h3{margin:28px 0 12px;color:var(--muted);font-size:17px}
+#kiegeszitok h3,#laborok h3,#pdfek h3{margin:28px 0 12px;color:var(--muted);font-size:17px}
+#pdf-summary{color:var(--muted)}
+#pdfek :is(h4,.extra){display:flex;align-items:center;justify-content:space-between;gap:12px}
+#pdfek a[download]{flex:none;border:1px solid var(--teal);color:var(--teal);padding:5px 10px;border-radius:7px;text-decoration:none;font-size:14px}
+#pdfek a[download]:is(:hover,:focus-visible){background:var(--teal);color:white}
 #laborok .links{margin:5px 0}
 #laborok .launch{background:var(--teal);color:white;padding:6px 12px;border-radius:6px}
 #laborok .launch::before{content:"▶ ";font-size:11px}
@@ -48,10 +52,10 @@ section h2{margin:0;padding-bottom:16px;font-size:23px;border-bottom:2px solid v
 .unit{border-bottom:1px solid var(--line);padding:15px 0}
 .row a{font-weight:680;flex:1;color:var(--ink);font-size:18px}
 .row a:after{content:"→";float:right;color:var(--teal)}
-.row b{color:var(--teal);background:var(--mint);padding:7px 10px;border-radius:9px;font:600 16px monospace}
+.row b{color:var(--teal);background:var(--mint);padding:7px 5px;border-radius:9px;font:600 16px monospace;min-width:62px;text-align:center;white-space:nowrap}
 .links,.unit details,.extra{font-size:14px}
 .links{flex-wrap:wrap;gap:6px 16px}
-.unit>.links,.unit details{margin-left:52px}
+.unit>.links,.unit details{margin-left:74px}
 .links a{color:var(--teal);font-weight:550}
 .links a:hover,.pager a:hover,.row a:hover,nav a:hover,.extra a:hover{text-decoration:underline}
 .extra{padding:9px 12px;border-left:2px solid #bce6da}

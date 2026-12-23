@@ -49,7 +49,7 @@ function catalog(md) {
     const item = {title,path,file:path.split('#')[0],refs,children:[],group};
     pages.push(item);
     if (line.startsWith('-')) {
-      item.num = path.slice(0,2);
+      item.num = group.name.split('.')[0]+'.'+(group.items.length+1);
       item.title = title.replace(/^\d+\. /,'');
       parent = item;
       chapters.push(item);
@@ -115,6 +115,25 @@ function home() {
   main.append($('#supplements').content.cloneNode(true));
   groupedIndex($('#kiegeszitok'), item=>item.children.length, extraRows);
   groupedIndex($('#laborok'), item=>[item,...item.children].some(p=>projects(p).length), projectRows);
+  const pdfs = $('#pdfek');
+  groupedIndex(pdfs, item=>[item,...item.children].some(p=>pdfRefs(p).length), pdfRows);
+  const count = pdfs.querySelectorAll('[download]').length;
+  const extra = pdfs.querySelectorAll('.extra [download]').length;
+  $('#pdf-summary').textContent = count+' PDF · '+(count-extra)+' alfejezet és '+extra+' kiegészítő anyag';
+}
+function pdfRefs(page) {
+  return page.refs.filter(([, ,path])=>/\.pdf(?:[?#]|$)/i.test(path));
+}
+function pdfRows(block,item) {
+  for (const page of [item,...item.children]) {
+    for (const [,label,path] of pdfRefs(page)) {
+      const row = page===item ? block.querySelector('h4') : element('div',block,'','extra');
+      if (page!==item) link(row,page.title,route(page.path));
+      const a = link(row,'↓ '+label,target(path,'jegyzet.md'));
+      a.download = '';
+      a.setAttribute('aria-label',page.title+' – PDF letöltése');
+    }
+  }
 }
 function groupedIndex(index, include, render) {
   for (const group of groups) {
@@ -193,6 +212,15 @@ function article(md,file) {
   const body = element('article',main);
   // Csak a projekt saját Markdown-fájljai kerülnek ide.
   body.innerHTML = marked.parse(md);
+  if (current?.num) {
+    // A webes címsorok számozása független a fájlok eredeti sorszámától.
+    const old = Number(file.slice(0,2));
+    const prefix = new RegExp('^0?'+old+'(?=[.])');
+    for (const heading of body.querySelectorAll('h1,h2,h3,h4,h5,h6')) {
+      const first = heading.firstChild;
+      if (first?.nodeType===Node.TEXT_NODE) first.data = first.data.replace(prefix,current.num);
+    }
+  }
   for (const a of body.querySelectorAll('a[href]')) a.href = target(a.getAttribute('href'),file);
   for (const img of body.querySelectorAll('[src]')) img.src = new URL(img.getAttribute('src'),new URL(file,root));
   extras(main,current);
