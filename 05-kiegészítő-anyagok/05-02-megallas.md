@@ -1,4 +1,4 @@
-# 05-02. A megállási probléma és az eldönthetőség
+# I.5-02. A megállási probléma és az eldönthetőség
 
 ### 1. Mikor állíthatjuk le a programot?
 
@@ -22,7 +22,7 @@ Az A program két további cikluslépés után kilép. A B programra a $k$-adik 
 
 **A nagyobb kérdés.** Írható-e olyan elemzőprogram, amelynek átadhatunk tetszőleges programot és hozzá egy bemenetet, és az elemző minden esetben véges idő alatt helyesen eldönti, befejeződik-e a futás?
 
-Az [05-01. részben](05-01-kiszamithatosag.md) a programokat saját sorszámukon vizsgáltuk. Most a program és a bemenet egymástól függetlenül választható. A megállás mellett az elfogadást, a kiírást és két program viselkedésének azonosságát is megvizsgáljuk.
+Az [I.5-01. részben](05-01-kiszamithatosag.md) a programokat saját sorszámukon vizsgáltuk. Most a program és a bemenet egymástól függetlenül választható. A megállás mellett az elfogadást, a kiírást és két program viselkedésének azonosságát is megvizsgáljuk.
 
 **1. kísérlet.** A [megállási laborban](05-02-labor.html) válaszd a csökkentést, és kérj tíz lépést. A megfigyelés eredményét hasonlítsd össze a lenyitható matematikai indoklással.
 
@@ -47,7 +47,7 @@ Egy rosszul megírt program tehát örökké futhat akkor is, ha a feladata eld�
 
 ### 3. A HALT nyelv pontos definíciója
 
-Rögzítsünk egy általános, determinisztikus számítási modellt, például a [04-01. rész Turing-gépeit](../04-kiegészítő-anyagok/04-01-elmelet.md). A program és a bemenet véges leírása egyértelműen szétválasztható párrá kódolható. A $\langle P,x\rangle$ jelölés ezt a kódot jelenti.
+Rögzítsünk egy általános, determinisztikus számítási modellt, például az [I.4-01. rész Turing-gépeit](../04-kiegészítő-anyagok/04-01-elmelet.md). A program és a bemenet véges leírása egyértelműen szétválasztható párrá kódolható. A $\langle P,x\rangle$ jelölés ezt a kódot jelenti.
 
 $$\mathrm{HALT}=\{\langle P,x\rangle\mid P\text{ megáll az }x\text{ bemeneten}\}.$$
 
@@ -226,4 +226,4 @@ A futás $37\to18\to9\to4\to2\to1\to0$, tehát hat lépés. Pozitív egész eset
 
 **Összegzés.** Az eldönthetőség a minden esetre érvényes algoritmusról szól. Egy konkrét program megállása bizonyítható például csökkenő mennyiséggel, végtelen futása pedig ismétlődéssel vagy megmaradó feltétellel. Ezek a módszerek külön-külön sok esetet megoldanak.
 
-[Interaktív labor](05-02-labor.html) · [05. fejezet](../05-fuggvenyek.md) · [Tartalomjegyzék](../jegyzet.md)
+[Interaktív labor](05-02-labor.html) · [I.5. fejezet](../05-fuggvenyek.md) · [Tartalomjegyzék](../jegyzet.md)

@@ -1,4 +1,4 @@
-# 01-06. Fekete lyukak és információ
+# I.1-06. Fekete lyukak és információ
 
 ### 1. Mi marad meg az összeomló csillagból?
 
@@ -112,7 +112,7 @@ Ekkor az eredeti horizontentrópia 59,75%-a maradt meg. A fordulópont helye az 
 
 Képzeljük el, hogy a Page-idő után már összegyűjtöttük a korai sugárzást. Jelölje ezt $R$, egy újabb kifelé haladó hullámcsomagot $B$, annak horizonton belüli partnerét pedig $A$. Az érveléshez olyan kibocsátási lépést választunk, amelyben a sugárzás finomfelbontású entrópiája csökken. Szükség esetén $B$ több módust is tartalmazhat.
 
-A csökkenés a 01-01. jegyzetben tárgyalt összefonódás nyelvén azt jelenti, hogy az új sugárzás **feltételes kvantumentrópiája negatív**.
+A csökkenés az I.1-01. jegyzetben tárgyalt összefonódás nyelvén azt jelenti, hogy az új sugárzás **feltételes kvantumentrópiája negatív**.
 
 $$
 s(B\mid R)=s(BR)-s(R)<0.
@@ -185,7 +185,7 @@ A [replikaféregjáratokat vizsgáló számításokban](https://arxiv.org/abs/19
 
 ### 8. Megtalálható-e az eredeti kvantumbit a sugárzásban?
 
-Az első oldalon két ortogonális állapot megkülönböztetését kértük. Az általános kvantuminformáció megőrzésére ennél erősebb próbát ad a 01-05. jegyzetben használt referencia. Készítsünk elő egy Bell-párt. A $Q$ referencia kívül marad, az $M$ kvantumbit beleesik a fekete lyukba. Jelölje $R$ az összegyűjtött sugárzást, $F$ pedig az összes többi szabadsági fokot. A teljes $QRF$ állapotot tisztának vesszük.
+Az első oldalon két ortogonális állapot megkülönböztetését kértük. Az általános kvantuminformáció megőrzésére ennél erősebb próbát ad az I.1-05. jegyzetben használt referencia. Készítsünk elő egy Bell-párt. A $Q$ referencia kívül marad, az $M$ kvantumbit beleesik a fekete lyukba. Jelölje $R$ az összegyűjtött sugárzást, $F$ pedig az összes többi szabadsági fokot. A teljes $QRF$ állapotot tisztának vesszük.
 
 Bitben mérve a kölcsönös információ $I_2(Q;R)=S_2(Q)+S_2(R)-S_2(QR)$. Tisztaság esetén $S_2(QR)=S_2(F)$ és $S_2(QF)=S_2(R)$. A két kölcsönös információt összeadva
 

@@ -1,6 +1,6 @@
-# 16. Formázott szöveg
+# III.2. Formázott szöveg
 
-### 16.1. Mitől lesz a szövegből dokumentum?
+### III.2.1. Mitől lesz a szövegből dokumentum?
 
 Egy kerékpáros az első 100 métert 20 másodperc, a következő 120 métert 30 másodperc alatt tette meg. A mérésből jegyzőkönyvet írunk. Az olvasó szeretné látni a szakaszokat, a számítás menetét és az eredményt. Egy másik programnak elegendő volna a négy mért érték, ha azt is tudná, melyik távolság és melyik idő.
 
@@ -17,7 +17,7 @@ A **jelölőnyelv** a szövegben elhelyezett jelekkel teszi felismerhetővé az 
 
 A fejezetben ugyanannak a mérésnek két változata készül. A [Markdown-jegyzőkönyv](16-mintak/meres.md) az olvasót vezeti végig a számításon. Az [XML-adatfájl](16-mintak/meres.xml) a bemeneti értékeket őrzi meg újrafeldolgozásra.
 
-### 16.2. Markdown – címek, bekezdések és kiemelések
+### III.2.2. Markdown – címek, bekezdések és kiemelések
 
 A Markdown célja, hogy a forrás egyszerű szövegszerkesztővel is olvasható és szerkeszthető maradjon. A feldolgozó a sorok elején és a szövegen belül álló jelölésekből ismeri fel a dokumentum részeit.
 
@@ -49,7 +49,7 @@ A bekezdéseket üres sor választja el. Egy bekezdés forrását több sorba is
 
 Az alapjelölések pontos értelmezését a [CommonMark specifikáció](https://spec.commonmark.org/0.31.2/) írja le.
 
-### 16.3. Listák, idézetek és forráskód
+### III.2.3. Listák, idézetek és forráskód
 
 A feldolgozás lépéseinél számít a sorrend. A felhasznált eszközök felsorolásánál többnyire közömbös, hogy a stopper vagy a mérőszalag szerepel előbb. Ezt a különbséget a Markdown két listatípussal fejezi ki.
 
@@ -79,7 +79,7 @@ A nyitó sorban szereplő `javascript` felirat alapján a megjelenítő különb
 
 A fenti három fordított aposztrófot tartalmazó példát a jegyzet saját Markdown-forrásában négy ilyen jel határolja. A rövidebb belső kerítés ezért nem zárja le a külső blokkot.
 
-### 16.4. Hivatkozások, képek és táblázatok
+### III.2.4. Hivatkozások, képek és táblázatok
 
 A hivatkozás két adatot kapcsol össze. A szögletes zárójelben az olvasónak szóló szöveg, a kerek zárójelben a cél címe szerepel.
 
@@ -112,7 +112,7 @@ Az elválasztó sorban a jobb oldali kettőspont jobbra igazítást kér. A `:--
 
 A táblázat a [GitHub Flavored Markdown](https://github.github.com/gfm/#tables-extension) egyik kiterjesztése. Egy kizárólag CommonMarkot támogató olvasó a függőleges vonalakat közönséges szövegként is megjelenítheti.
 
-### 16.5. A Markdown és a HTML kapcsolata
+### III.2.5. A Markdown és a HTML kapcsolata
 
 A jegyzőkönyvet Markdownban szerkesztettük. Hogyan lesz belőle böngészőben olvasható oldal? A Markdown-feldolgozó felismeri a forrás szerkezetét, majd annak megfelelő HTML-dokumentumot vagy dokumentumrészletet állít elő. A böngésző ebből építi fel az oldalt.
 
@@ -139,7 +139,7 @@ Egyes Markdown-feldolgozók közvetlenül beillesztett HTML-részleteket is elfo
 
 A visszaalakítás sem mindig egyértelmű. Két különböző Markdown-jelölésből azonos címsor készülhet, ezért az eredeti forrást érdemes a közzétett változat mellett megőrizni.
 
-### 16.6. TeX-jelölés és MathJax
+### III.2.6. TeX-jelölés és MathJax
 
 Az átlagsebességet szövegesen így is leírhatjuk, `(100+120)/(20+30)`. A zárójelek jelzik, hogy a két összeget kell elosztani egymással. A nyomtatott képletben ugyanezt a csoportosítást a törtvonal és az egymás fölött elhelyezett kifejezések mutatják.
 
@@ -165,7 +165,7 @@ A `\frac` két csoportot vár. Az első a számláló, a második a nevező. Az 
 
 Miért tér el az eredmény az 5 és 4 számtani közepétől? A lassabb szakasz 30 másodpercig, a gyorsabb csak 20 másodpercig tartott. Az idővel súlyozott átlag 4,4 m/s. A képletmegjelenítő a hibásan leírt 4,5-öt is szépen kiszedné. A számítás helyességét a szerzőnek kell ellenőriznie.
 
-### 16.7. Képlethatárok és gyakori matematikai jelölések
+### III.2.7. Képlethatárok és gyakori matematikai jelölések
 
 Egy rövid kifejezés a mondat részeként is olvasható. A hosszabb levezetést célszerű külön sorba helyezni. A MathJax TeX-bemenete alapbeállításban a `\(...\)` jelek között soron belüli, a `\[...\]` vagy `$$...$$` jelek között kiemelt képletet keres.
 
@@ -193,7 +193,7 @@ A matematikai bővítménynek a Markdown által is használt jeleket, például 
 
 A [MathJax képlethatárokról szóló leírása](https://docs.mathjax.org/en/latest/input/tex/delimiters.html) ismerteti a beállításokat. A jegyzet PDF-je KaTeX segítségével készült, a mellékelt offline weboldal előre előállított MathML-t használ.
 
-### 16.8. XML – amikor az adatok szerepe is fontos
+### III.2.8. XML – amikor az adatok szerepe is fontos
 
 A jegyzőkönyvben az olvasó a fejléc alapján tudja, hogy a 100 métert, a 20 másodpercet jelent. Ha egy feldolgozóprogram kizárólag az oszlopok sorszámára hagyatkozik, az oszlopok felcserélése után téves eredményt számíthat.
 
@@ -221,7 +221,7 @@ A faalakú szerkezetet egy útvonallal is bejárhatjuk. Az XPath `/meres/szakasz
 
 Az [XML-mintafájl](16-mintak/meres.xml) csak a mért adatokat tartalmazza. Az átlagsebesség újraszámolható belőlük, így egy javított menetidő mellett nem marad benne elavult eredmény.
 
-### 16.9. Mikor helyes egy XML-dokumentum?
+### III.2.9. Mikor helyes egy XML-dokumentum?
 
 Az első ellenőrzés a **jól formáltság**. Egy XML-dokumentumnak pontosan egy gyökéreleme van. A kezdő és záró elemnevek kis- és nagybetűi számítanak, az elemek szabályosan egymásba ágyazódnak, az attribútumértékeket idézőjelek határolják.
 
@@ -251,7 +251,7 @@ A 21 másodperc lehet hibásan begépelt mérési adat is. A séma az előírt k
 
 A szerkezeti szabályokat a [W3C XML-ajánlása](https://www.w3.org/TR/xml/) részletezi.
 
-### 16.10. Melyik változatot érdemes megőrizni?
+### III.2.10. Melyik változatot érdemes megőrizni?
 
 Tegyük fel, hogy a második szakasz idejét helyesbíteni kell. A stopper naplója szerint az érték 30 helyett 35 másodperc. Az új átlagsebesség 220 / 55 = 4 m/s. Melyik fájlban kell módosítani az adatot?
 
@@ -270,4 +270,4 @@ A válasz azon múlik, melyik fájlt tekintjük elsődleges forrásnak. Ha a mé
 
 A mellékletek az eredeti, 30 másodperces mérést őrzik. Ellenőrzéskor a két forrásban ugyanazokat az adatokat kell megtalálnunk, a közzétett változatban pedig az ezekből számított 4,4 m/s eredményt.
 
-[15. Szövegfájlok és karakterkódolás](15-szovegfajlok.md) · [Tartalomjegyzék](jegyzet.md) · [17. A hang digitalizálása](17-hang.md)
+[III.1. Szövegfájlok és karakterkódolás](15-szovegfajlok.md) · [Tartalomjegyzék](jegyzet.md) · [III.3. A hang digitalizálása](17-hang.md)

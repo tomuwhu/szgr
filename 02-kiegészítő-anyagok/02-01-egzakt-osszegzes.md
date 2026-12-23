@@ -1,4 +1,4 @@
-# 02-01. Egzakt összegzés és reprodukálható lebegőpontos számítások
+# I.2-01. Egzakt összegzés és reprodukálható lebegőpontos számítások
 
 ### 1. Hol veszett el az egyes?
 

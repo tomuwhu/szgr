@@ -1,4 +1,4 @@
-# 01-05. Információ a kvantumszámítógépben
+# I.1-05. Információ a kvantumszámítógépben
 
 ### 1. Két üzenet, azonos mérési statisztika
 

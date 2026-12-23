@@ -1,6 +1,6 @@
-# 21. A Chrome fejlesztői eszközei
+# IV.2. A Chrome fejlesztői eszközei
 
-### 21.1. Melyik panelen keressük a választ?
+### IV.2.1. Melyik panelen keressük a választ?
 
 A [képtár](21-labor/index.html) fejlécében „2 kép” olvasható, pedig az adatfájl négy bejegyzést tartalmaz. A szerver küldött kevesebb adatot? A program hagyott ki két sort? Esetleg a böngésző emlékszik egy korábbi szűrésre? A Chrome fejlesztői eszközeivel ugyanazt az oldalt több különböző nézőpontból vizsgálhatjuk meg.
 
@@ -19,9 +19,9 @@ A [képtár](21-labor/index.html) fejlécében „2 kép” olvasható, pedig az
 
 Az angol panelneveket használjuk. Ha egy panel nem fér el a felső sorban, keressük a `»` menüben. A DevToolsban a Ctrl+Shift+P, illetve Command+Shift+P megnyitja a parancsmenüt. A `Show Network` kereséssel például közvetlenül elérhető a hálózati nézet.
 
-### 21.2. A vizsgálat előkészítése
+### IV.2.2. A vizsgálat előkészítése
 
-A [letölthető mintaprojekt](21-labor.zip) a [19. fejezet](19-kepek.md) világítótornyos képének négy fájlméretét használja. A böngésző a méretadatokat külön HTTP-kérésben kapja meg. A példák ezért helyi webkiszolgálóról működnek.
+A [letölthető mintaprojekt](21-labor.zip) a [III.5. fejezet](19-kepek.md) világítótornyos képének négy fájlméretét használja. A böngésző a méretadatokat külön HTTP-kérésben kapja meg. A példák ezért helyi webkiszolgálóról működnek.
 
 1. Csomagoljuk ki a ZIP-et, és nyissunk terminált abban a `21-labor` mappában, amelyben a `szerver.cjs` található.
 2. A `node --version` paranccsal ellenőrizzük, hogy a [Node.js](https://nodejs.org/) elérhető-e. A projekt csak beépített modulokat használ.
@@ -39,7 +39,7 @@ A **Szűrő törlése** gombbal visszaállítható az ábrán látható alaphely
 
 A `127.0.0.1` a saját gépre mutat. A szerver csak ezen a címen figyel. A fájlkezelőből megnyitott `index.html` az indítási útmutatót mutatja, mert a `file:` és a HTTP alatti működés eltér.
 
-### 21.3. Elements – az élő dokumentumfa
+### IV.2.3. Elements – az élő dokumentumfa
 
 A Chrome a letöltött HTML alapján felépíti a DOM-ot, amelyet az oldal JavaScript-programja később módosíthat. A képtárban a forrásként kapott lista üres. A négy sort csak a [keptar.js](21-labor/keptar.js) program hozza létre, miután megérkeztek az adatok.
 
@@ -60,7 +60,7 @@ Az eltérés a működés része. A böngésző a `kepek.json` válasza alapján
 
 A módosítás a megnyitott oldal példányán történt. A lemezen lévő `index.html` érintetlen maradt. Ha a program rendszeresen újraír egy feliratot, a tartós változtatás helyét a szöveget előállító programban kell keresni.
 
-### 21.4. Styles és Computed – melyik szabály érvényesül?
+### IV.2.4. Styles és Computed – melyik szabály érvényesül?
 
 A képtár összesítő sávjának sötét háttere a [stilus.css](21-labor/stilus.css) fájlból érkezik. A Ctrl+Shift+C vagy macOS-en a Command+Shift+C bekapcsolja az elemválasztót. Kattintsunk az összesítő sáv szövegére.
 
@@ -86,7 +86,7 @@ Az áthúzott deklaráció lehet érvényes CSS, amely alulmaradt a szabályok k
 
 [Chrome – CSS vizsgálata és módosítása](https://developer.chrome.com/docs/devtools/css)
 
-### 21.5. Console – kérdések az élő oldalhoz
+### IV.2.5. Console – kérdések az élő oldalhoz
 
 A **Console** egyrészt megjeleníti a program és a böngésző üzeneteit, másrészt JavaScript-kifejezéseket értékel ki a kiválasztott végrehajtási környezetben. Az Esc billentyűvel más panelek alatt is megnyitható az alsó fiók. Így egyszerre látható a dokumentumfa és a konzol.
 
@@ -113,7 +113,7 @@ A program minden rajzoláskor `console.table` segítségével írja ki a láthat
 
 [Chrome – a Console áttekintése](https://developer.chrome.com/docs/devtools/console)
 
-### 21.6. Sources – töréspont és lépésenkénti végrehajtás
+### IV.2.6. Sources – töréspont és lépésenkénti végrehajtás
 
 A szűrt listában két fájlt látunk. A **Sources** panellel megállíthatjuk a futást abban a pillanatban, amikor a két elem már megvan, de a felirat még a korábbi összeget mutatja.
 
@@ -137,7 +137,7 @@ A sorszámra ismét kattintva vegyük le a töréspontot, majd a **Resume script
 
 [Chrome – JavaScript vizsgálata](https://developer.chrome.com/docs/devtools/javascript)
 
-### 21.7. Network – a dokumentum és az adatkérés
+### IV.2.7. Network – a dokumentum és az adatkérés
 
 A **Network** panel megnyitása után töltsük újra az egész oldalt. A bal felső rögzítőgomb legyen aktív. Az **All** nézetben a dokumentum, a stíluslap, a JavaScript és a JSON-fájl külön sorokban látszanak. A lista tartalmazhat további, a böngésző vagy egy bővítmény által indított kéréseket is.
 
@@ -157,7 +157,7 @@ Töröljük a hálózati listát a Clear gombbal. A mérethatár módosításako
 
 [Chrome – a hálózati forgalom vizsgálata](https://developer.chrome.com/docs/devtools/network)
 
-### 21.8. Network és Console – a 404-es próba
+### IV.2.8. Network és Console – a 404-es próba
 
 A képtár **404-es próba** gombja szándékosan egy hiányzó fájlt kér. A kísérlet közben a korábban betöltött adatok megmaradnak. A Network szűrőmezőben a `status-code:404` feltétellel elkülöníthetjük a hibás kérést.
 
@@ -182,7 +182,7 @@ A 404-es HTTP-válasz esetén a `fetch` ígérete teljesülhet, hiszen érkezett
 
 A **Preserve log** oldalváltáskor megőrzi a listát. A **Disable cache** nyitott DevTools mellett segít a gyorsítótár hatásának kizárásában. A mintaszerver eleve `Cache-Control: no-store` fejlécet küld, ezért a kapcsoló hatására itt nem várunk látványos változást.
 
-### 21.9. Performance – egy művelet idejének elemzése
+### IV.2.9. Performance – egy művelet idejének elemzése
 
 Az oldal **Rendezés mérése** gombja 60 000 egész számból álló külön tömböt készít és rendez. A képek sorrendje változatlan marad. A nagyobb tömb célja, hogy a művelet egy rövid teljesítményfelvételen is megtalálható legyen.
 
@@ -205,7 +205,7 @@ A Main sáv egymásba ágyazott téglalapjai a hívásokat szemléltetik. A szé
 
 [Chrome – futás közbeni teljesítmény elemzése](https://developer.chrome.com/docs/devtools/performance)
 
-### 21.10. Application – miért marad meg a szűrő?
+### IV.2.10. Application – miért marad meg a szűrő?
 
 Válasszuk ki a 30 000 bájt alatti fájlokat, majd töltsük újra az egész oldalt. A kiszolgáló mind a négy rekordot ismét elküldi, a képtár mégis csak a WebP- és a PNG-sort jeleníti meg.
 
@@ -226,7 +226,7 @@ A **Session storage** egy lap munkamenetéhez kötött tárolót, az **IndexedDB
 
 [Chrome – Application panel](https://developer.chrome.com/docs/devtools/application)
 
-### 21.11. Memory – mi marad meg a művelet után?
+### IV.2.11. Memory – mi marad meg a művelet után?
 
 A képtár minden szűréskor eltávolítja a korábbi listaelemeket és újakat hoz létre. A rendezési kísérlet közben pedig egy nagy tömb foglal helyet. Az egyik kérdés, hogy ezek mennyi memóriát igényelnek futás közben. Másik kérdés, hogy a művelet befejezése után mihez marad élő hivatkozás.
 
@@ -245,7 +245,7 @@ A `meres` függvény a számtömböt helyi változóban tartja. Visszatérés ut
 
 [Chrome – memóriapillanatképek](https://developer.chrome.com/docs/devtools/memory-problems/heap-snapshots)
 
-### 21.12. Device Toolbar – keskeny képernyő vizsgálata
+### IV.2.12. Device Toolbar – keskeny képernyő vizsgálata
 
 A DevTools bal felső részén található telefon és táblagép ikon kapcsolja a **Device Toolbar** nézetet. Megnyitott fejlesztői eszközök mellett Windows és Linux alatt a Ctrl+Shift+M, macOS-en a Command+Shift+M kombináció is használható.
 
@@ -274,7 +274,7 @@ A megadott szélesség a weboldal által érzékelt nézetre vonatkozik. A szimu
 
 [Chrome – mobileszközök szimulációja](https://developer.chrome.com/docs/devtools/device-mode)
 
-### 21.13. További eszközök és összefoglaló vizsgálat
+### IV.2.13. További eszközök és összefoglaló vizsgálat
 
 A DevTools parancsmenüjében a `Show` szó után az eszköz angol nevére kereshetünk. Az alábbi nézetek célzott kérdésekre adnak választ.
 
@@ -295,4 +295,4 @@ A DevTools parancsmenüjében a `Show` szó után az eszköz angol nevére keres
 
 Ebben az esetben a szűrő törlése helyreállítja a teljes listát. A következő fejezetben azokat az eseteket vizsgáljuk, amikor a HTML, a CSS vagy a JavaScript ténylegesen javításra szorul.
 
-[Chrome DevTools áttekintés](https://developer.chrome.com/docs/devtools/overview) · [Mintaprojekt](21-labor.zip) · [20. A böngésző](20-bongeszo.md) · [Tartalomjegyzék](jegyzet.md) · [22. Hibakeresés](22-debug.md)
+[Chrome DevTools áttekintés](https://developer.chrome.com/docs/devtools/overview) · [Mintaprojekt](21-labor.zip) · [IV.1. A böngésző](20-bongeszo.md) · [Tartalomjegyzék](jegyzet.md) · [IV.3. Hibakeresés](22-debug.md)

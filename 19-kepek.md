@@ -1,6 +1,6 @@
-# 19. Képek digitalizálása és képformátumok
+# III.5. Képek digitalizálása és képformátumok
 
-### 19.1. Mit őrzünk meg egy képből?
+### III.5.1. Mit őrzünk meg egy képből?
 
 A világítótorony tetején vékony korlát fut, mögötte az ég színe fokozatosan változik. A kép alján nyolc színmező, sűrű vonalrács és egy lapos háromszög látható. Mindegyik részlet más kérdésre ad választ, amikor a kép méretét vagy tárolási módját megváltoztatjuk.
 
@@ -10,9 +10,9 @@ A [vektoros eredetiben](19-mintak/torony.svg) a Nap egy kör, amelyet a középp
 
 A **digitalizálás** során a folytonos képi információból véges adatsort állítunk elő. A részletességet két külön döntés befolyásolja. A térbeli mintavétel meghatározza, hol veszünk mintát. A kvantálás megszabja, milyen finom különbséget tudunk rögzíteni a minták értékei között.
 
-A [18. fejezetben](18-video.md) a képek időbeli sorozatát vizsgáltuk. Most egyetlen állókép segítségével követjük végig, mi történik a felvétel, az átméretezés, a színkezelés és a fájlba mentés során.
+A [III.4. fejezetben](18-video.md) a képek időbeli sorozatát vizsgáltuk. Most egyetlen állókép segítségével követjük végig, mi történik a felvétel, az átméretezés, a színkezelés és a fájlba mentés során.
 
-### 19.2. A fényképezőgéptől a képpontmátrixig
+### III.5.2. A fényképezőgéptől a képpontmátrixig
 
 A fényképezőgép objektívje az érzékelőre vetíti a jelenet képét. Egy érzékelőelem az expozíció alatt a felületére érkező fény hatását összegzi. Az eredmény függ a megvilágítástól, az expozíciós időtől és az érzékelő érzékenységétől. A kiolvasott elektromos jelet analóg–digitális átalakító számszerűsíti.
 
@@ -31,7 +31,7 @@ A **szkenner** saját fényforrással világítja meg a dokumentumot, majd rends
 
 A kész raszter egy kétdimenziós tömb. A világítótornyos kép 480 sorának mindegyikében 960 képpont található. Bal felső origó és nullától induló számozás esetén a jobb alsó képpont koordinátája (959, 479). Egy programban az adott hely színét gyakran a `kep[y][x]` kifejezés éri el, mert először a sort választjuk ki.
 
-### 19.3. Felbontás, megapixel, PPI és DPI
+### III.5.3. Felbontás, megapixel, PPI és DPI
 
 A képpontok száma a szélesség és a magasság szorzata. A 4000 × 3000-es fénykép 12 millió képpontot, azaz 12 megapixelt tartalmaz. Ebből még nem derül ki, mekkora papírképet készítünk belőle.
 
@@ -54,7 +54,7 @@ A **DPI** (*dots per inch*) a nyomtató által elhelyezhető pontok sűrűségé
 
 **Fordított számítás.** Egy 15 × 10 cm-es képhez 300 PPI mellett körülbelül 1772 × 1181 képpont szükséges. A papír 3∶2 képarányú. A fenti 4∶3 arányú fényképből teljes kitöltés esetén vágni kell, ha az alakok arányait meg akarjuk őrizni.
 
-### 19.4. Átméretezés és a részletek határa
+### III.5.4. Átméretezés és a részletek határa
 
 A tesztábra alján két képpont széles sötét és két képpont széles világos csíkok váltakoznak. Egy teljes periódus négy képpont. Ha a képet negyedére kicsinyítjük mindkét irányban, egy teljes periódusra mindössze egy új képpont jut.
 
@@ -77,7 +77,7 @@ A kicsinyítés előtti szűrés csökkenti a kisebb rácson már nem ábrázolh
 
 Képpontgrafikánál cél lehet a négyzetes építőelemek megőrzése. Fényképnél általában a folytonosabb átmenetet keressük. Egyik módszer sem tudja egyértelműen visszafejteni, milyen eredeti csíkozásból származott az egyetlen szürke érték.
 
-### 19.5. Színmélység, paletta és tárigény
+### III.5.5. Színmélység, paletta és tárigény
 
 Egy b bites kód 2ᵇ különböző értéket vehet fel. A színmélység értelmezéséhez mindig tisztázni kell, hogy a megadott bitszám egy csatornára vagy az egész képpontra vonatkozik.
 
@@ -102,7 +102,7 @@ A 960 × 480-as tesztábra 24 bites RGB-változata 1 382 400 bájtot igényel. N
 
 A kiinduló képben 2151 különböző RGB-hármas szerepel. Ezért egyetlen 256 színű palettára áttérve biztosan elvesznek színkülönbségek, még mielőtt bármilyen fájltömörítést alkalmaznánk.
 
-### 19.6. RGB, fénykeverés és átlátszóság
+### III.5.6. RGB, fénykeverés és átlátszóság
 
 Az RGB additív színmodell. A kijelző vörös, zöld és kék fényének együttes hatását érzékeljük. A tesztábra alsó sorának nyolc mezője balról jobbra az alábbi kódokat használja.
 
@@ -127,7 +127,7 @@ $$
 
 Félig fedő fehér réteg fekete alapon a teljes fehér fényintenzitásának felét adja. A lineáris 0,5 érték sRGB-be kódolva körülbelül 188 a 0–255 skálán. A kódértékek közvetlen számtani átlaga 128 lenne. A különbség oka az sRGB nemlineáris átviteli görbéje.
 
-### 19.7. CMYK és színkezelés a nyomtatásban
+### III.5.7. CMYK és színkezelés a nyomtatásban
 
 A kijelző saját fényt bocsát ki, a nyomaton a papírról visszaverődő fényt látjuk. A festék bizonyos hullámhosszakon elnyeli a ráeső fény egy részét. Ez a **szubtraktív színkeverés** alapja. Ideális esetben a cián főként a vörös, a bíbor a zöld, a sárga a kék összetevőt gyengíti.
 
@@ -148,7 +148,7 @@ Az eredmény körülbelül 66,7% cián, 33,3% bíbor, 0% sárga és 40% fekete. 
 
 A képlet oktatási modell. A nyomdai átalakításhoz ismerni kell a forrás színterét, a festékeket és a papírt. Az [ICC-profil](https://www.color.org/iccprofile/) segít a számértékeket meghatározott színekhez rendelni. Ugyanaz az RGB-hármas sRGB és Display P3 színtérben eltérő színt jelölhet. A kijelző élénk zöldje kívül eshet a nyomtató reprodukálható színtartományán.
 
-### 19.8. BMP és PNG – hogyan kerül a raszter a fájlba?
+### III.5.8. BMP és PNG – hogyan kerül a raszter a fájlba?
 
 A [BMP-mintában](19-mintak/torony.bmp) a képpontok tömörítés nélkül, 24 bites formában követik egymást. A fájl első két bájtja `42 4D`, vagyis ASCII szerint „BM”. A fejlécből kiolvasható, hol kezdődnek a képadatok, mekkora a kép és milyen módon tárolták a színeket.
 
@@ -170,7 +170,7 @@ Bal szomszédhoz mért eltérés 170   1   1   1   1
 
 Az ismétlődő különbségek jól tömöríthetők, az eredeti értékek pedig összeadással pontosan helyreállnak. A [PNG szabványa](https://www.w3.org/TR/png-3/) szürkeárnyalatos, palettás és közvetlen színű képeket, valamint átlátszóságot is támogat.
 
-### 19.9. GIF és JPEG – kétféle információvesztés
+### III.5.9. GIF és JPEG – kétféle információvesztés
 
 A [GIF-minta](19-mintak/torony.gif) egyetlen képkockájához legfeljebb 256 bejegyzésből álló színtábla tartozik. Az eredeti 2151 színből ezért reprezentatív színeket választunk, majd minden képponthoz egy palettaindexet rendelünk. A GIF az indexeket LZW-eljárással veszteségmentesen tömöríti. Az eredeti színeltérések egy része a paletta kialakításakor már elveszett.
 
@@ -182,9 +182,9 @@ A [JPEG-mintában](19-mintak/torony.jpg) a sárga ablak sötét kerete mellett f
 
 Ha egy együttható 37, a kvantálási lépés pedig 10, a kerekített érték 4 lesz. Visszaállításkor 40-et kapunk. Egy 3 értékű együttható ugyanilyen lépéssel nullává válik. Sok nulla tömören leírható, de az éles határvonalak finom összetevői is eltűnhetnek.
 
-A [01-08. Képtömörítés és információ – JPEG](01-kiegészítő-anyagok/01-08-jpeg-es-informacio.md) kiegészítő 2–4. része a DCT mátrixát, az inverz transzformációt és a kvantálás hibáját vezeti le. Az 5–6. rész azt mutatja meg, hogyan lesz az együtthatókból tömör bitfolyam.
+Az [I.1-08. Képtömörítés és információ – JPEG](01-kiegészítő-anyagok/01-08-jpeg-es-informacio.md) kiegészítő 2–4. része a DCT mátrixát, az inverz transzformációt és a kvantálás hibáját vezeti le. Az 5–6. rész azt mutatja meg, hogyan lesz az együtthatókból tömör bitfolyam.
 
-### 19.10. Vektorgrafika és SVG
+### III.5.10. Vektorgrafika és SVG
 
 Egy 115 egység sugarú kör leírásához elegendő a középpont, a sugár és a megjelenés megadása. A [világítótornyos SVG](19-mintak/torony.svg) Napját a következő sor rajzolja ki.
 
@@ -192,7 +192,7 @@ Egy 115 egység sugarú kör leírásához elegendő a középpont, a sugár és
 <circle cx="615" cy="239" r="115" fill="#ffe5a7"/>
 ```
 
-A `cx` és `cy` a középpont koordinátái, az `r` a sugár, a `fill` a kitöltés színe. Az [SVG](https://www.w3.org/TR/SVG2/) XML-alapú formátum, ezért a [16. fejezetben](16-formazott-szoveg.md) megismert elemek és attribútumok itt grafikai objektumokat írnak le.
+A `cx` és `cy` a középpont koordinátái, az `r` a sugár, a `fill` a kitöltés színe. Az [SVG](https://www.w3.org/TR/SVG2/) XML-alapú formátum, ezért a [III.2. fejezetben](16-formazott-szoveg.md) megismert elemek és attribútumok itt grafikai objektumokat írnak le.
 
 A `viewBox="0 0 960 480"` a belső koordinátatartományt rögzíti. Ha a teljes rajzot 1920 × 960 képponton jelenítjük meg, egy rajzi egység két képpontnak felel meg. A Nap középpontja ekkor (1230, 478), sugara 230 képpont. A körvonalat a megjelenítő az új rácson számítja ki.
 
@@ -208,7 +208,7 @@ A vektoros leírásból képpontrácsot előállító művelet a **raszterizál�
 
 A fordított irányú vektorizálás becslés. A látható napkorongból a programnak ki kellene találnia, hol folytatódik a kör a hegy mögött. A PNG egyszerű beágyazása egy SVG-be nem állítja helyre ezt a geometriát.
 
-### 19.11. További képformátumok és felhasználásuk
+### III.5.11. További képformátumok és felhasználásuk
 
 A fájlkiterjesztésből sokszor csak a lehetőségek egy része derül ki. Két azonos kiterjesztésű kép között a tömörítés, a csatornaszám, a színmélység és a beágyazott színprofil is eltérhet.
 
@@ -225,7 +225,7 @@ A RAW többféle formátum gyűjtőneve. A nyers állományban tárolt szenzorm�
 
 **Egy jegyzet illusztrációjának munkamenete.** A szerkeszthető mesterpéldány SVG maradhat. A jegyzetben közvetlenül használhatjuk, ha az olvasó támogatja. Egy rasztert váró rendszerhez a kívánt képméretben PNG-t vagy veszteségmentes WebP-t exportálhatunk. A PDF-ben a vektorgrafika megőrizhető, ha az exportálóprogram sem alakítja át idő előtt képpontokká.
 
-### 19.12. Ugyanaz az ábra hét képformátumban
+### III.5.12. Ugyanaz az ábra hét képformátumban
 
 Az SVG-ből 960 × 480 képpontos RGB-kép készült. Ezt tekintettük referenciának. A raszteres fájlokat visszaolvastuk, és mind a 460 800 helyen összehasonlítottuk a három színcsatornát. Egy képpontot akkor számoltunk eltérőnek, ha legalább egy csatorna értéke megváltozott.
 
@@ -243,6 +243,6 @@ Az SVG-ből 960 × 480 képpontos RGB-kép készült. Ezt tekintettük referenci
 
 **Miért kisebb itt a PNG?** A nagy egyszínű felületek és az ismétlődő mintázatok jól tömöríthetők. A JPEG-et 65-ös minőségi beállítással és 4:2:0 színmintavételezéssel mentettük. Egy részletgazdag fénykép vagy más kódolási beállítás megváltoztathatja a sorrendet. A számok erre a képre és ezekre a fájlokra vonatkoznak.
 
-**Kapcsolódó levezetés és mérés** – [01-08. Képtömörítés és információ – JPEG](01-kiegészítő-anyagok/01-08-jpeg-es-informacio.md) · [PDF](01-kiegészítő-anyagok/01-08-jpeg-es-informacio.pdf) · [JavaScript-példa](01-kiegészítő-anyagok/01-08-jpeg-demo.cjs)
+**Kapcsolódó levezetés és mérés** – [I.1-08. Képtömörítés és információ – JPEG](01-kiegészítő-anyagok/01-08-jpeg-es-informacio.md) · [PDF](01-kiegészítő-anyagok/01-08-jpeg-es-informacio.pdf) · [JavaScript-példa](01-kiegészítő-anyagok/01-08-jpeg-demo.cjs)
 
-[18. A videó digitalizálása](18-video.md) · [Tartalomjegyzék](jegyzet.md) · [20. A böngésző és funkciói](20-bongeszo.md)
+[III.4. A videó digitalizálása](18-video.md) · [Tartalomjegyzék](jegyzet.md) · [IV.1. A böngésző és funkciói](20-bongeszo.md)

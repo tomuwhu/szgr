@@ -1,6 +1,6 @@
-# 11. Memóriakezelés és virtuális memória
+# II.6. Memóriakezelés és virtuális memória
 
-### 11.1. Két folyamat, ugyanaz a cím
+### II.6.1. Két folyamat, ugyanaz a cím
 
 Egy szövegszerkesztő két külön folyamatban fut. Az egyikben egy levél, a másikban egy regény van megnyitva. A szöveg első karakterére mutató változó mindkét folyamatban ugyanazt a számot tartalmazhatja. Hogyan olvashat az egyik folyamat mégis egy L, a másik egy R betűt?
 
@@ -16,7 +16,7 @@ A kernel alakítja ki a leképezéseket, a hardver pedig minden érintett hozzá
 
 Az előző fejezetben az ütemező a processzor idejét osztotta el. A memóriakezelőnek más feladata is van. Amíg egy szál várakozik, a változóinak meg kell őrizniük az értéküket. Az operációs rendszer közben áthelyezheti az adatokat, ha a folytatáskor ugyanazon a virtuális címen ismét elérhetővé teszi őket.
 
-### 11.2. A folyamat címterének felépítése
+### II.6.2. A folyamat címterének felépítése
 
 A címtérben lehetnek egymástól távoli, eltérő célú tartományok és közöttük használaton kívüli részek. A tartományok pontos sorrendje rendszerenként és akár indításonként is változhat.
 
@@ -34,7 +34,7 @@ Egy folyamat szálai rendszerint közös címteret használnak. Mindegyiknek saj
 
 A megosztás következménye, hogy két szál egyszerre módosíthatja ugyanazt a listát. A lapok írási engedélye mindkét hozzáférést megengedheti. A módosítások sorrendjét külön szinkronizációval kell szabályozni.
 
-### 11.3. Foglalás és töredezettség
+### II.6.3. Foglalás és töredezettség
 
 Ha a szerkesztő új bekezdést szúr be, a programnak néhány száz bájtra lehet szüksége. A futtatókörnyezet memóriakiosztója ezt gyakran egy korábban megszerzett nagyobb területből adja ki. Így sok apró foglalást ki tud szolgálni anélkül, hogy minden alkalommal a kernelhez fordulna.
 
@@ -52,7 +52,7 @@ A felszabadítás is több szinten történhet. Egy törölt bekezdés helyét a
 
 A lapozás lehetővé teszi, hogy a virtuálisan szomszédos lapok egymástól távoli fizikai helyekre kerüljenek. A folytonosságot így a címfordítás biztosítja.
 
-### 11.4. Lapok, lapkeretek és címfordítás
+### II.6.4. Lapok, lapkeretek és címfordítás
 
 A **lap** a virtuális címtér rögzített méretű egysége. A **lapkeret** ugyanekkora hely a fizikai memóriában. A laptábla nyilvántartja, hogy az adott virtuális laphoz éppen melyik keret tartozik, ha a lap jelen van.
 
@@ -79,7 +79,7 @@ A címfordító egység (MMU) a lapszámot cseréli ki. Az eltolás változatlan
 
 Mivel $4096=2^{12}$, az eltolást pontosan a cím alsó 12 bitje tartalmazza. A hardver ezért a cím részeit bitcsoportok kiválasztásával is el tudja különíteni. Az eltolás utolsó lehetséges értéke 4095. A következő bájthoz már egy másik lap leképezése szükséges.
 
-### 11.5. A laptábla és a TLB
+### II.6.5. A laptábla és a TLB
 
 A laptáblának is hely kell. Egy 32 bites, bájtcímzésű virtuális címtérben 4 KiB-os lapok mellett $2^{32-12}=2^{20}$ lap lehetséges. Ha minden bejegyzés 4 bájt, egy teljes, egyszintű tábla 4 MiB helyet igényelne akkor is, ha a folyamat csak néhány lapot használ.
 
@@ -97,7 +97,7 @@ A TLB-hiány tehát önmagában nem jelent háttértár-elérést. Az adat még 
 
 Amikor a kernel megváltoztat egy leképezést, gondoskodnia kell az elavult fordítások érvénytelenítéséről minden érintett magon. Ellenkező esetben az egyik mag még a régi keretbe írhatna, miközben az már egy másik folyamat adatait tartalmazza.
 
-### 11.6. Igény szerinti lapozás és lapkivétel
+### II.6.6. Igény szerinti lapozás és lapkivétel
 
 Egy nagy dokumentum megnyitásakor először talán csak az első oldalra van szükség. Az **igény szerinti lapozás** lehetővé teszi, hogy a rendszer a fájl hosszához illeszkedő virtuális tartományt hozzon létre, és az egyes részeket csak a hozzáféréskor tegye elérhetővé.
 
@@ -114,7 +114,7 @@ Ha a kernel helyre tudja állítani a szükséges állapotot, a félbeszakadt ut
 
 A **cserehely** (*swap*) olyan módosított adatok ideiglenes tárolására is szolgálhat, amelyeknek nincs eredeti fájlbeli példányuk. Egy változatlan fájllap viszont eldobható, mert később újra beolvasható. A virtuális memória cserehely nélkül is biztosítja a címfordítást, a védelmet és a megosztást.
 
-### 11.7. Lapcsere, lokalitás és munkahalmaz
+### II.6.7. Lapcsere, lokalitás és munkahalmaz
 
 Ha elfogynak a szabad keretek, a rendszernek helyet kell felszabadítania. A választásnál két költség számít. Mennyibe kerül a jelenlegi tartalom megőrzése, és milyen hamar lesz rá újra szükség? Egy módosított, úgynevezett **piszkos lap** elengedése előtt szükség lehet az adatok kiírására.
 
@@ -130,7 +130,7 @@ Az **időbeli lokalitás** azt jelenti, hogy egy nemrég használt adatra hamaro
 
 A **munkahalmaz** az adott időablakban hivatkozott különböző lapok halmaza. Ha a folyamatok aktív lapjai tartósan nem férnek el együtt, a rendszer újra és újra kiszoríthatja a hamarosan szükséges lapokat. Ezt a jelenséget vergődésnek (*thrashing*) nevezzük. Ilyenkor kevesebb egyidejű feladat mellett akár több munka is elkészülhet ugyanannyi idő alatt.
 
-### 11.8. Megosztás és a memóriahasználat értelmezése
+### II.6.8. Megosztás és a memóriahasználat értelmezése
 
 A két szerkesztőpéldány ugyanazokat az utasításokat hajtja végre. A program változatlan kódlapjaihoz elegendő egyetlen közös fizikai példány. Mindkét folyamat olvashatja és végrehajthatja a kódot, miközben a két dokumentum adatai elkülönülnek.
 
@@ -148,4 +148,4 @@ A rezidens méret (RSS) a folyamat RAM-ban jelen lévő lapjait számolja. A ké
 
 A **virtuális méret** a címtérben elfoglalt területet, a **rezidens méret** a jelen lévő lapokat, a **munkahalmaz** pedig a közelmúltban használt lapokat jellemzi. A három érték ugyanannál a folyamatnál is jelentősen eltérhet.
 
-[10. Folyamatok és ütemezés](10-folyamatok.md) · [Tartalomjegyzék](jegyzet.md) · [12. Terminál és parancssor](12-terminal.md)
+[II.5. Folyamatok és ütemezés](10-folyamatok.md) · [Tartalomjegyzék](jegyzet.md) · [II.7. Terminál és parancssor](12-terminal.md)

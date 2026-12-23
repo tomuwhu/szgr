@@ -1,6 +1,6 @@
-# 23. Külső JavaScript-könyvtárak a cdnjs-ről
+# IV.4. Külső JavaScript-könyvtárak a cdnjs-ről
 
-### 23.1. Egy feladat, három megjelenítés
+### IV.4.1. Egy feladat, három megjelenítés
 
 A város egyik pontjából egy másikba két út vezet. Az első út rövid szakaszán torlódás alakul ki. Hány perc késés után éri meg kerülni? A [mintaprojektben](23-labor/index.html) egyetlen csúszkával változtatható a menetidő. A változás egyszerre látszik az úthálózaton, az oszlopdiagramon és a képletben.
 
@@ -14,7 +14,7 @@ A város egyik pontjából egy másikba két út vezet. Az első út rövid szak
 
 A döntést a saját JavaScript-programunk hozza meg. A könyvtárakhoz az eredményt és a kirajzolás módját adjuk át. Ezt a kapcsolatot nevezzük a könyvtár **programozási felületének** (API).
 
-### 23.2. Mit jelent a CDN és a cdnjs?
+### IV.4.2. Mit jelent a CDN és a cdnjs?
 
 A **CDN** (*Content Delivery Network*) tartalomelosztó hálózat. A böngésző egy URL alapján kéri a fájlt. A szolgáltató a rendelkezésre álló kiszolgálók és gyorsítótárak segítségével válaszol. A [cdnjs](https://cdnjs.com/) ilyen hálózaton teszi elérhetővé számos nyílt forrású könyvtár közzétett változatait.
 
@@ -43,7 +43,7 @@ https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.umd.min.js
 
 A `min` a fájlnévben itt minifikált kódot jelent. A fölösleges szóközök és megjegyzések elhagyása, valamint a helyi nevek rövidítése csökkentheti a méretet. A hálózaton alkalmazott gzip vagy Brotli tömörítés ettől külön lépés. A DevTools Network panelen ezért eltérhet az átvitt és a kibontott méret.
 
-### 23.3. A megfelelő fájl kiválasztása
+### IV.4.3. A megfelelő fájl kiválasztása
 
 A cdnjs keresőjében nyissuk meg a könyvtár adatlapját, válasszuk ki a verziót, majd keressük meg a felhasználási módunkhoz tartozó fájlt. Az adatlap sokszor ugyanannak a programnak többféle összeállítását is felsorolja.
 
@@ -59,7 +59,7 @@ Az **ES-modul** más használati mód. A modulból a szükséges neveket rendsze
 
 A KaTeX két közvetlen erőforrásának szerepe eltér. A JavaScript a képlet szerkezetét állítja elő. A CSS az elrendezéshez és a szükséges betűkészletek eléréséhez ad szabályokat. Ezért a `katex` név létezése mellett is előfordulhat hibás képletmegjelenítés.
 
-### 23.4. Betöltési sorrend és fájlellenőrzés
+### IV.4.4. Betöltési sorrend és fájlellenőrzés
 
 Az alábbi részlet a [minta HTML-fájljából](23-labor/index.html) származik. A Chart.js betöltése után a saját program már a `Chart` névre hivatkozhat. A teljes fájlban a két sor között a vis-network és a KaTeX hivatkozásai is szerepelnek.
 
@@ -79,7 +79,7 @@ Verziócserekor az URL-t és a fájlhoz tartozó ellenőrző értéket együtt k
 
 [MDN – a script elem](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script) · [Subresource Integrity](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity)
 
-### 23.5. A közös adatmodell
+### IV.4.5. A közös adatmodell
 
 Az úthálózat négy csomópontját A, B, C és D jelöli. A két lehetséges egyszerű út A-ból D-be az A–B–D és az A–C–D. Az élekhez rendelt pozitív számok az utazási időt jelentik percben. A rajzon két vonal azonos hosszú lehet akkor is, ha az egyik szakaszon tovább tart az út.
 
@@ -102,7 +102,7 @@ Az objektum tulajdonságainak neve a két végpontból áll. A `{...kezdet}` új
 
 A modellben a két út előre ismert. Ezért elegendő két összeadás és egy összehasonlítás. Ha új összeköttetést vezetnénk B és C között, további útvonalakat is figyelembe kellene venni. A vis-network attól még nem számítaná ki a legrövidebb utat, hogy kirajzoltuk az új élt.
 
-### 23.6. Chart.js – az első oszlopdiagram
+### IV.4.6. Chart.js – az első oszlopdiagram
 
 A két utazási idő összehasonlítására oszlopdiagramot használunk. A rajzfelület egy `canvas` elem. Az alábbi rövid változat külön HTML-oldalban, a Chart.js betöltése után próbálható ki. A mintaprojekt saját vásznán már van egy diagram.
 
@@ -136,7 +136,7 @@ A mintaprojektben az oszlopok fölé mozgatott egérmutatóval előhívható a p
 
 [Chart.js – oszlopdiagramok](https://www.chartjs.org/docs/latest/charts/bar.html)
 
-### 23.7. Vis.js – a hálózat felépítése
+### IV.4.7. Vis.js – a hálózat felépítése
 
 A vis-network két adathalmazból dolgozik. A **csomópontok** azonosítóval rendelkeznek, az **élek** ezekre az azonosítókra hivatkoznak. A következő önálló részlet az első két csomópontot és egyetlen összeköttetést rajzol ki. A hozzá tartozó `halozat` azonosítójú elemnek látható magasságot kell adni.
 
@@ -167,9 +167,9 @@ A `szakaszok.update({id:"AB", label:"9"})` utasítás a már meglévő él felir
 
 [vis-network – hálózatok és események](https://visjs.github.io/vis-network/docs/network/)
 
-### 23.8. KaTeX – a számítás megjelenítése
+### IV.4.8. KaTeX – a számítás megjelenítése
 
-A [16. fejezetben](16-formazott-szoveg.md) a képleteket egy dokumentum részeként írtuk le. A mintaprojektben a két összeg a felhasználó döntései szerint változik. A képletet ezért a program minden módosításkor újra összeállítja.
+A [III.2. fejezetben](16-formazott-szoveg.md) a képleteket egy dokumentum részeként írtuk le. A mintaprojektben a két összeg a felhasználó döntései szerint változik. A képletet ezért a program minden módosításkor újra összeállítja.
 
 A kezdőállapotban ezt a TeX-kifejezést szeretnénk átadni a KaTeX-nek.
 
@@ -199,7 +199,7 @@ A számszerű eredményt a JavaScript `Math.min` függvénye határozza meg. A K
 
 [KaTeX – a megjelenítő API](https://katex.org/docs/api)
 
-### 23.9. Az interaktív mintaprojekt vezérlése
+### IV.4.9. Az interaktív mintaprojekt vezérlése
 
 A [labor.js](23-labor/labor.js) az `utak` objektumban tartja a négy aktuális menetidőt. Az oldal kétféle kiválasztást támogat. A legördülő listában megadható a szakasz neve, vagy közvetlenül a gráf egyik összeköttetésére kattinthatunk.
 
@@ -220,7 +220,7 @@ ido.oninput = () => {
 };
 ```
 
-A `Number` azért lényeges, mert az űrlapmező `value` tulajdonsága szöveges. A [22. fejezetben](22-debug.md) láttuk, hogy a `"4" + 6` eredménye `"46"`. Az átalakítás után a 4 + 6 már a kívánt 10 percet adja.
+A `Number` azért lényeges, mert az űrlapmező `value` tulajdonsága szöveges. A [IV.3. fejezetben](22-debug.md) láttuk, hogy a `"4" + 6` eredménye `"46"`. Az átalakítás után a 4 + 6 már a kívánt 10 percet adja.
 
 **Mi történik egy csúszkamozdulat után?**
 
@@ -231,7 +231,7 @@ A `Number` azért lényeges, mert az űrlapmező `value` tulajdonsága szöveges
 
 A csúszka mozgatásához nincs szükség újabb cdnjs-kérésre. A betöltött függvények a látogató böngészőjében futnak.
 
-### 23.10. Frissítés, méretezés és közös jelölések
+### IV.4.10. Frissítés, méretezés és közös jelölések
 
 Egy hosszabb húzás alatt a csúszka számos `input` eseményt küldhet. A mintaprogram a diagramot és a gráfot egyszer hozza létre. A további események során a meglévő objektumokat módosítja.
 
@@ -257,9 +257,9 @@ A teljes változat a kiválasztott szakaszt vastagabb vonallal jelöli. A felső
 
 [Chart.js – diagramok frissítése](https://www.chartjs.org/docs/latest/developers/updates.html)
 
-### 23.11. Könyvtárbetöltési hibák a Chrome DevToolsban
+### IV.4.11. Könyvtárbetöltési hibák a Chrome DevToolsban
 
-A [21. fejezetben](21-devtools.md) megismert Network panelen töltsük újra az oldalt. A szűrőmezőbe írjuk be a `cdnjs.cloudflare.com` nevet. A három JavaScript-fájl és a KaTeX stíluslapja mellett a képlethez szükséges betűkészletek is megjelenhetnek.
+A [IV.2. fejezetben](21-devtools.md) megismert Network panelen töltsük újra az oldalt. A szűrőmezőbe írjuk be a `cdnjs.cloudflare.com` nevet. A három JavaScript-fájl és a KaTeX stíluslapja mellett a képlethez szükséges betűkészletek is megjelenhetnek.
 
 A Console panelen az alábbi kifejezések egyenként ellenőrzik a belépési pontokat. A `globalThis` használatával a hiányzó név is vizsgálható.
 
@@ -282,7 +282,7 @@ A mintában mind a négy eredmény `"function"`. Az `"undefined"` szűkíti a hi
 
 **Mi történik hálózat nélkül?** A ZIP a saját forrásfájlokat tartalmazza. Ha a külső könyvtárak nem érhetők el a gyorsítótárból sem, a labor állapotsora jelzi a hiányt. A szöveges összehasonlítás önállóan működik. Teljesen offline kiadáshoz a könyvtárak helyi példányai és a KaTeX CSS által hivatkozott betűkészletek is szükségesek.
 
-### 23.12. Ellenőrzési példák és önálló továbbfejlesztés
+### IV.4.12. Ellenőrzési példák és önálló továbbfejlesztés
 
 Nyissuk meg a [mintaprojektet](23-labor/index.html), majd kattintsunk az **Alaphelyzet** gombra. A felső út 10 perc, az alsó 12 perc. A következő próbák egymásra épülnek.
 
@@ -304,6 +304,6 @@ const kulonbseg = Math.abs(felso - also);
 
 A két út idejének felcserélésekor ez a szám változatlan. Az előjeles különbség ezzel szemben megmutatná azt is, melyik út gyorsabb. A mintaprojekt a döntésben már használja az abszolút értéket. Önálló módosításként jelenítsük meg a levezetését még egy KaTeX-képletben. A döntetlen esetén nullát kell kapnunk.
 
-Ha a projektet a [13-01. kiegészítő](13-kiegészítő-anyagok/13-01-git.md) szerint GitHub Pagesen publikáljuk, a három helyi fájl maradjon egy könyvtárban. A külső hivatkozások továbbra is a cdnjs HTTPS-címeire mutatnak.
+Ha a projektet a [II.8-01. kiegészítő](13-kiegészítő-anyagok/13-01-git.md) szerint GitHub Pagesen publikáljuk, a három helyi fájl maradjon egy könyvtárban. A külső hivatkozások továbbra is a cdnjs HTTPS-címeire mutatnak.
 
-[Mintaprojekt ZIP](23-labor.zip) · [22. Hibakeresés](22-debug.md) · [Tartalomjegyzék](jegyzet.md) · [24. Hálózati topológiák](24-halozatok.md)
+[Mintaprojekt ZIP](23-labor.zip) · [IV.3. Hibakeresés](22-debug.md) · [Tartalomjegyzék](jegyzet.md) · [V.1. Hálózati topológiák](24-halozatok.md)

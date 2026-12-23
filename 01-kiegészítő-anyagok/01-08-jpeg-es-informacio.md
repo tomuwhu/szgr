@@ -1,4 +1,4 @@
-# 01-08. Képtömörítés és információ – JPEG
+# I.1-08. Képtömörítés és információ – JPEG
 
 ### 1. Hogyan lesz 64 képpontból 71 bit?
 

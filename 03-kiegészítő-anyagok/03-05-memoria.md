@@ -1,4 +1,4 @@
-# 03-05. Memóriahierarchia, RAM és cache
+# I.3-05. Memóriahierarchia, RAM és cache
 
 ### 1. Honnan érkezik a következő bájt?
 

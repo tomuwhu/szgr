@@ -1,6 +1,6 @@
-# 08. Grafikus felhasználói felületek és a számítógép kezelése
+# II.3. Grafikus felhasználói felületek és a számítógép kezelése
 
-### 8.1. Egy feladat hat környezetben
+### II.3.1. Egy feladat hat környezetben
 
 Megérkezik a kirándulás új menetrendje. A letöltött PDF-ből ki kell keresni az indulás idejét, átírni a jegyzetet, és elhelyezni a dokumentum egy másolatát a Tanóra mappában. A feladat közben legalább két alkalmazást használunk. Miből látjuk, melyik fogadja éppen a gépelést? Hol keressük a letöltést? Honnan tudjuk, hogy a másolat valóban elkészült?
 
@@ -19,9 +19,9 @@ A KDE Plasma és a GNOME két külön asztali környezet. Ugyanazon Linux-disztr
 
 [Interaktív műhely](08-labor.html) · [Előző fejezet](07-kernel.md) · [Tartalomjegyzék](jegyzet.md)
 
-### 8.2. Mi történik egy kattintáskor?
+### II.3.2. Mi történik egy kattintáskor?
 
-A [07. fejezet](07-kernel.md) a kernelhez érkező kéréseket követte. Most az ellenkező irányból indulunk. A felhasználó egy látható gombra kattint, végül megváltozik a képernyő.
+A [II.2. fejezet](07-kernel.md) a kernelhez érkező kéréseket követte. Most az ellenkező irányból indulunk. A felhasználó egy látható gombra kattint, végül megváltozik a képernyő.
 
 1. Az egér elmozdulást és gombnyomást jelez. Az eszközkezelő réteg továbbítja a bemeneti adatokat.
 2. Az ablakrendszer a mutató helyzete, az ablakok sorrendje és az esetleges különleges egérkezelés alapján kiválasztja a címzettet.
@@ -35,7 +35,7 @@ A [07. fejezet](07-kernel.md) a kernelhez érkező kéréseket követte. Most az
 
 **Próba.** A [műhelyben](08-labor.html#focus) járd be a vezérlőket Tab segítségével. A narancssárga körvonal a böngésző billentyűzetfókusza. A sárga ablakkeret a modellben aktív dokumentumot jelöli. Figyeld meg a különbséget, amikor egy eszköztárgombra lépsz.
 
-### 8.3. Ablak, dokumentum, alkalmazás és munkaterület
+### II.3.3. Ablak, dokumentum, alkalmazás és munkaterület
 
 A dokumentum az adat, az alkalmazás az azt kezelő program, az ablak pedig az a felület, amelyen a programmal kapcsolatot tartunk. Egyetlen alkalmazás egyszerre több dokumentumot is mutathat lapokon vagy külön ablakokban.
 
@@ -54,7 +54,7 @@ A **virtuális asztal** vagy munkaterület az ablakok csoportosítását segíti
 
 A labor mentése csak a megnyitott böngészőlap memóriájában él. Valódi alkalmazásban automatikus mentés és verziókövetés is működhet.
 
-### 8.4. Windows 11 – a tálcától az ablakrögzítésig
+### II.3.4. Windows 11 – a tálcától az ablakrögzítésig
 
 A Start menüből alkalmazásokat indíthatunk és kereshetünk. A tálcán rögzített ikon akkor is megmaradhat, ha egyetlen hozzá tartozó ablak sincs nyitva. Egy ikon mögött több ablak is lehet. A mutatót az ikon fölé mozgatva megnézhetjük az elérhető előnézeteket.
 
@@ -77,7 +77,7 @@ A Start menüből alkalmazásokat indíthatunk és kereshetünk. A tálcán rög
 
 [Microsoft – Billentyűparancsok a Windowsban](https://support.microsoft.com/hu-hu/accessibility/windows/keyboard-shortcuts-in-windows)
 
-### 8.5. Linux – KDE Plasma és Dolphin
+### II.3.5. Linux – KDE Plasma és Dolphin
 
 A **Plasma** a KDE közösség asztali környezete. A panelen elérhető lehet az alkalmazásindító, a feladatkezelő és a rendszertálca. A panelek helye és tartalma testreszabható, ezért két gépen ugyanaz a Plasma eltérően nézhet ki.
 
@@ -97,7 +97,7 @@ A Plasma ablakváltója általában Alt + Tab kombinációval érhető el. Az eg
 
 [KDE – KRunner](https://docs.kde.org/stable_kf6/en/plasma-desktop/plasma-desktop/krunner.html) · [Dolphin – parancsok és gyorsbillentyűk](https://docs.kde.org/stable_kf6/en/dolphin/dolphin/command-reference.html)
 
-### 8.6. Linux – GNOME, áttekintés és munkaterületek
+### II.3.6. Linux – GNOME, áttekintés és munkaterületek
 
 A GNOME felületén a **Tevékenységek áttekintése** közös kiindulópont az ablakok, alkalmazások és munkaterületek eléréséhez. Nyomd meg a Super billentyűt. Ez sok PC-billentyűzeten a Windows-emblémás gomb. Az áttekintésben rögtön gépelhetsz a kereséshez.
 
@@ -118,7 +118,7 @@ Egyes disztribúciók saját dokkolót, bővítményeket és módosított gyorsb
 
 [GNOME – gyorsbillentyűk](https://help.gnome.org/gnome-help/shell-keyboard-shortcuts) · [Fájlok másolása és mozgatása](https://help.gnome.org/gnome-help/files-copy.html)
 
-### 8.7. macOS – Finder, Dock és alkalmazásmenü
+### II.3.7. macOS – Finder, Dock és alkalmazásmenü
 
 A képernyő tetején lévő menüsor az aktív alkalmazáshoz igazodik. Ha a Finderből átváltasz egy szövegszerkesztőbe, megváltozik az alkalmazás neve és a választható menüpontok köre. A Dockból elindíthatod vagy előtérbe hozhatod az alkalmazásokat.
 
@@ -138,7 +138,7 @@ A Mission Control a megnyitott ablakok és az asztali munkaterületek, a Spaces 
 
 [Apple – A Mac billentyűparancsai](https://support.apple.com/hu-hu/102650)
 
-### 8.8. Android – gesztusok és háromgombos navigáció
+### II.3.8. Android – gesztusok és háromgombos navigáció
 
 Androidon a gyártó saját kezdőképernyőt, beállítási menüt és fájlkezelőt is adhat a rendszerhez. Először nézd meg, hogy a készüléken megjelenik-e a három navigációs gomb. A táblázat a két gyakori kezelési módot hasonlítja össze.
 
@@ -161,7 +161,7 @@ A **Megosztás** menüvel a fájlt átadhatod más alkalmazásnak. A célalkalma
 
 [Google – Android-navigáció](https://support.google.com/android/answer/9079644?hl=hu) · [Files by Google – másolás új mappába](https://support.google.com/files/answer/9808835?hl=hu)
 
-### 8.9. iOS – Főképernyő, appváltó és Fájlok
+### II.3.9. iOS – Főképernyő, appváltó és Fájlok
 
 Az iPhone Főképernyőjén egy alkalmazás ikonjára koppintva indíthatod el az appot. Ha nem látod az ikont, húzd lefelé az ujjadat a Főképernyő közepéről, majd írd be az alkalmazás nevét. Az Appkönyvtárban is kereshetsz.
 
@@ -180,7 +180,7 @@ A böngészőben megjelenő dokumentumnál a megosztási lehetőségek közül v
 
 [Apple – keresés](https://support.apple.com/hu-hu/120630) · [Appváltás](https://support.apple.com/hu-hu/118408) · [Fájlok keresése](https://support.apple.com/hu-hu/102570)
 
-### 8.10. Másolás, áthelyezés és a vágólap
+### II.3.10. Másolás, áthelyezés és a vágólap
 
 A fájlon végzett műveletet három kérdéssel lehet pontosan megadni. Melyik objektumot jelöltem ki? Mit szeretnék vele tenni? Melyik mappában kell megjelennie az eredménynek?
 
@@ -198,7 +198,7 @@ A fájlon végzett műveletet három kérdéssel lehet pontosan megadni. Melyik 
 
 **Mi történik egérrel húzáskor?** A húzás alapértelmezett eredményét befolyásolhatja a forrás, a cél, a lenyomott módosítóbillentyű és a fájlkezelő. A visszajelzést még az elengedés előtt olvasd el. Gyakorláskor könnyebb ellenőrizni az eredményt, ha kifejezetten kiválasztod a kívánt műveletet.
 
-### 8.11. Olvashatóság és akadálymentes kezelés
+### II.3.11. Olvashatóság és akadálymentes kezelés
 
 Azonos képernyőfelbontás mellett az egyik felhasználó nagyobb betűket igényelhet, a másik billentyűzettel vagy képernyőolvasóval tájékozódik. Az első lépés annak eldöntése, hogy a szöveg mérete, a háttértől való elkülönülése vagy a művelet elérhetősége okoz nehézséget.
 
@@ -216,7 +216,7 @@ Azonos színeknél az arány 1:1, fekete és fehér között 21:1. A webes WCAG 
 
 [W3C – a minimális kontraszt követelménye](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
 
-### 8.12. Összefoglaló gyakorlat – a kirándulás dokumentumai
+### II.3.12. Összefoglaló gyakorlat – a kirándulás dokumentumai
 
 Az indulás 07:45-ről 07:50-re változott. A feladat egy módosított jegyzet és a menetrend eredeti példányát megőrző mappaszerkezet elkészítése. A munkához használj gyakorlóadatokat. Ha nincs kéznél mind a hat rendszer, az [első kísérlettel](08-labor.html#quiz) hasonlítsd össze az eltérő kezelési módokat.
 
@@ -232,6 +232,6 @@ Az indulás 07:45-ről 07:50-re változott. A feladat egy módosított jegyzet �
 
 **Hibakeresés 2.** Az appváltóban látszik egy dokumentum képe, de megnyitás után újratöltődik. A kártya korábbi képernyőképet is mutathat. A rendszer időközben felszabadíthatta az alkalmazás memóriáját. A mentett adat ellenőrzésére nyisd meg ismét a tényleges dokumentumot.
 
-**Kapcsolat a 09. fejezettel.** A grafikus fájlkezelő két különböző mappában azonos fájlnevet is megjeleníthet. Hogyan különbözteti meg ezeket a rendszer? Ehhez a meghajtók, csatolási pontok, könyvtárak és elérési utak kapcsolatát kell megismernünk.
+**Kapcsolat a II.4. fejezettel.** A grafikus fájlkezelő két különböző mappában azonos fájlnevet is megjeleníthet. Hogyan különbözteti meg ezeket a rendszer? Ehhez a meghajtók, csatolási pontok, könyvtárak és elérési utak kapcsolatát kell megismernünk.
 
-[Interaktív műhely](08-labor.html) · [09. Fájlrendszerek, partíciók és könyvtárstruktúrák](09-fajlrendszerek.md) · [Tartalomjegyzék](jegyzet.md)
+[Interaktív műhely](08-labor.html) · [II.4. Fájlrendszerek, partíciók és könyvtárstruktúrák](09-fajlrendszerek.md) · [Tartalomjegyzék](jegyzet.md)

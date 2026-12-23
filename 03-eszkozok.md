@@ -1,6 +1,6 @@
-# 3. Informatikai eszközök, működésük és jellemzőik
+# I.3. Informatikai eszközök, működésük és jellemzőik
 
-### 1. Mi történik, amikor megnyomjuk az exponálógombot?
+### I.3.1. Mi történik, amikor megnyomjuk az exponálógombot?
 
 Egy telefonon már látszik az elkészült fénykép, a galériában azonban még forog a mentést jelző karika. A másik készüléken csak fél perccel később jelenik meg a kép. Mikor készült el a fénykép? A válasz attól függ, hogy a képernyőn megjelenő előnézetet, a helyi fájlt vagy a távoli másolatot keressük.
 
@@ -21,7 +21,7 @@ Az előző fejezetben egy bitminta értelmezését a formátum határozta meg. M
 
 [Interaktív műhely](03-kepmuhely.html) · [Vissza a tartalomjegyzékhez](jegyzet.md)
 
-### 2. Bemeneti eszközök és a fizikai jel
+### I.3.2. Bemeneti eszközök és a fizikai jel
 
 Egy képpont száma mögött fizikai mérés áll. Az objektív a jelenet fényét a képérzékelőre vetíti. Az érzékelő fényérzékeny elemeiben a megvilágítás alatt elektromos töltés gyűlik össze. A kiolvasó áramkör ebből mérhető jelet állít elő, az analóg–digitális átalakító pedig véges számú kód egyikéhez rendeli a mért értéket.
 
@@ -44,7 +44,7 @@ Ha a vezérlő mintánként egy 16 bites szóba ír, már 24 MB hely szükséges
 
 A billentyűzet példája jól mutatja a szoftver szerepét. Ugyanaz a fizikai billentyű más betűt eredményezhet eltérő kiosztással. A kamera esetén egy gyakori színszűrős érzékelőhely is csak egy színtartományra érzékeny. A hiányzó színösszetevőket a képfeldolgozó a környező mintákból becsüli. A továbbiakban már előállított, csatornánként 8 bites RGB-képpel dolgozunk.
 
-### 3. A tárolt program és a processzor
+### I.3.3. A tárolt program és a processzor
 
 A processzor (CPU) utasításokat hajt végre. A tárolt program elve szerint a műveleteket leíró utasítások is kódolt adatokként helyezkednek el a memóriában. A vezérlőegység az utasítás helyét az utasításszámláló alapján határozza meg. A dekódolás során kiválasztja a műveletet és az operandusokat. A végrehajtó egység kiszámítja az eredményt.
 
@@ -69,7 +69,7 @@ $$
 
 **Próba.** A [képműhelyben](03-kepmuhely.html) válts a telítés és az alsó nyolc bit megtartása között. Figyeld meg a világos sávot, majd adj meg negatív korrekciót. Melyik szélen jelenik meg most az ugrás?
 
-### 4. Órajel, utasítások és párhuzamosság
+### I.3.4. Órajel, utasítások és párhuzamosság
 
 Egy 3 GHz-es mag órajele másodpercenként hárommilliárd periódust jelent. Egy periódus körülbelül 0,333 ns. Egyes utasítások eredményére több perióduson át kell várni, miközben más, független utasítások már végrehajthatók. Hogyan becsülhető így egy program futásideje?
 
@@ -94,7 +94,7 @@ A két gép ugyanazt a feladatot végezte. A B gépen a program kevesebb utasít
 
 Átfedés nélkül négy utasítás 12 ciklusig tartana. A rajzon hat ciklus elegendő. Ha a második utasításnak szüksége van az első eredményére, várakozás léphet fel. Az egymástól független képpontok feldolgozása ezért kedvezőbb lehet, mint egyetlen hosszú, egymásra épülő számítás.
 
-### 5. Regiszter, gyorsítótár és operatív memória
+### I.3.5. Regiszter, gyorsítótár és operatív memória
 
 A processzor sokkal gyakrabban használja egy kép aktuális sorát, mint egy órákkal korábban megnyitott dokumentumot. A memóriahierarchia ezt az egyenlőtlenséget használja ki. A leggyakrabban szükséges adatok másolatai a végrehajtó egységek közelében maradhatnak.
 
@@ -115,7 +115,7 @@ Egy 4000 képpont széles, sorvégi kitöltés nélküli RGB-képben az $(x,y)$ 
 
 **Találati arány.** Egy egyszerű modellben a keresés 1 ns, sikertelenség esetén a többlet 80 ns. Ha a hozzáférések 95%-a találat, az átlag $1+0{,}05\cdot80=5$ ns. A találati arány 99%-ra növelésekor már csak 1,8 ns. Ez egyetlen hozzáférés várható ideje. Egymással átfedő kérések esetén a teljes futásidő külön vizsgálatot igényel.
 
-### 6. Mennyi memória kell egy fényképhez?
+### I.3.6. Mennyi memória kell egy fényképhez?
 
 A galériában egy kép mellett 6 MB olvasható. A szerkesztő megnyitás után akár több mint száz megabájttal is növelheti memóriahasználatát. Honnan származik a különbség?
 
@@ -140,7 +140,7 @@ A különbség oka, hogy $1\ \mathrm{MB}=10^6$ bájt, míg $1\ \mathrm{MiB}=2^{2
 
 **Próba.** Duplázd meg a képműhelyben a szélességet és a magasságot. Hány azonos kép fér el ezután ugyanabban a memóriában? A négyszeres képpontszám miatt nagyjából negyedannyi.
 
-### 7. Háttértárak és a mentés útja
+### I.3.7. Háttértárak és a mentés útja
 
 Az operatív memória tipikus DRAM-cellája elektromos töltést tárol, amelyet időnként frissíteni kell. Tápellátás nélkül az adat elvész. A háttértár feladata, hogy a gép kikapcsolása után is megőrizze a fájlt. A kétféle tárolás közti különbség akkor válik látványossá, amikor egy alkalmazásban visszavonhatunk egy módosítást, miközben az eredeti fájl még érintetlen.
 
@@ -157,7 +157,7 @@ Az operatív memória tipikus DRAM-cellája elektromos töltést tárol, amelyet
 
 Ez egyszerűsített modell. Egy fájl több kérést is igényelhet, a rendszer pedig összevonhat vagy párhuzamosíthat kéréseket. A mentéskor az alkalmazás, az operációs rendszer és a meghajtó is pufferelhet. Külső tárolónál a biztonságos eltávolítás lehetőséget ad a függőben lévő írások befejezésére.
 
-### 8. Alaplap, vezérlők és az adatátvitel
+### I.3.8. Alaplap, vezérlők és az adatátvitel
 
 Az alaplap mechanikai rögzítést, tápellátási útvonalakat és elektromos összeköttetéseket biztosít. Egy asztali számítógépben a processzorhoz közvetlenül kapcsolódhat a memória és a grafikus kártya. További eszközök kapcsolókon vagy más vezérlőkön keresztül érhetők el. Telefonban sok vezérlő ugyanarra a rendszerchipre kerül.
 
@@ -177,7 +177,7 @@ Az alaplap mechanikai rögzítést, tápellátási útvonalakat és elektromos �
 
 **Vásárlási helyzet.** Egy külső SSD-hez formailag illeszkedik a kábel, mégis lassú a másolás. Az elérhető üzemmódot a gép portja, a kábel, a ház vezérlője és a meghajtó együtt határozza meg. Először ugyanazzal a nagy fájllal, azonos gépen csak a kábelt cseréljük ki. Ha egyszerre portot és meghajtót is cserélünk, az eltérés okát nehéz lesz megállapítani.
 
-### 9. Grafikus processzor és képfeldolgozás
+### I.3.9. Grafikus processzor és képfeldolgozás
 
 Egy 12 millió képpontos fénykép világosításakor minden kimeneti képpont kiszámítható a saját bemeneti értékéből. Osszuk fel a képet kis téglalapokra. Két különböző téglalap feldolgozása között ilyenkor nincs adatfüggőség. A grafikus processzor (GPU) sok ilyen egyszerű számítást képes párhuzamosan ütemezni.
 
@@ -202,7 +202,7 @@ Ha öt szűrőt alkalmazunk egymás után, és a köztes képeket a grafikus mem
 
 A képfeldolgozó áramkör (ISP) a kamera gyakori műveleteire, például színrekonstrukcióra specializálódhat. Egy készülékben tehát a CPU, a GPU és az ISP egyaránt részt vehet egyetlen fénykép előállításában.
 
-### 10. Kimeneti eszközök és az érzékelhető eredmény
+### I.3.10. Kimeneti eszközök és az érzékelhető eredmény
 
 A kijelzővezérlő a megjelenítendő képet tartalmazó memóriaterületről olvassa ki a képpontokat. Egy LCD-panelben a folyadékkristályos réteg és a polarizátorok a háttérvilágításból átjutó fényt szabályozzák. OLED-kijelzőben a világító képelemek maguk bocsátanak ki fényt. Mindkét esetben a digitális kódokból térben változó fényeloszlás keletkezik.
 
@@ -222,7 +222,7 @@ A megjelenő kép 1440 × 1080 képpontos lesz. Középre igazítva oldalanként
 
 **Nyomtatás.** 300 képpont/hüvelyk képsűrűségnél 3000 képpont 10 hüvelyket, azaz 25,4 cm-t fed le. A nyomtató festékpontjainak sűrűsége (DPI) ettől eltérhet, mert egy képpont árnyalatát több festékpont együttese is létrehozhatja.
 
-### 11. Hálózati eszközök és a távoli másolat
+### I.3.11. Hálózati eszközök és a távoli másolat
 
 A telefonon már megnyitható a fénykép, a laptop galériájában még hiányzik. Kövessük az adat útját egy olyan szolgáltatásban, amely a képet először távoli szerverre tölti fel. A telefon hálózati adaptere kereteket továbbít a vezeték nélküli hozzáférési pontnak. Az útválasztó a célhálózat felé továbbítja az IP-csomagokat. A szerver feldolgozza és tárolja a képet. A laptop külön kérésben töltheti le.
 
@@ -246,7 +246,7 @@ Ha a letöltés csak a teljes feltöltés után indul, az adatmozgatás együtt 
 
 **Hibakeresés.** Ha a helyi fájl repülő üzemmódban is teljes felbontásban megnyílik, azt már a telefon is eléri. Ha a szerver webes felületén is megvan, de a laptopon hiányzik, érdemes a laptop szinkronizációját és a kiválasztott fiókot ellenőrizni. A szinkronizált törlés a másolatokra is átterjedhet, ezért az önálló biztonsági mentésnek külön szerepe van.
 
-### 12. Teljesítmény, energia és eszközválasztás
+### I.3.12. Teljesítmény, energia és eszközválasztás
 
 Egy iskolai fotóműhely három gépet próbál ki. Az egyik gyorsan nyit meg egyetlen képet, a másik percenként több képet dolgoz fel, a harmadik akkumulátorról működik a legtovább. A döntéshez először minden gépen ugyanazt a képsorozatot, szűrőt és mentési minőséget kell kiválasztani.
 
@@ -270,20 +270,20 @@ Száz kép 2020 ms alatt készül el a soros 4000 ms helyett. A beolvasás megfe
 
 **Gyakorlati kiegészítés**
 
-[03-01. Mini assembler – a processzor lépésről lépésre](03-kiegészítő-anyagok/03-01-mini-assembler.md) · [8 oldalas PDF](03-kiegészítő-anyagok/03-01-mini-assembler.pdf) · [Szimulátor](https://gyakg.es6.eu/ass/) · [Utasításkészlet](https://schweigi.github.io/assembler-simulator/instruction-set.html)
+[I.3-01. Mini assembler – a processzor lépésről lépésre](03-kiegészítő-anyagok/03-01-mini-assembler.md) · [8 oldalas PDF](03-kiegészítő-anyagok/03-01-mini-assembler.pdf) · [Szimulátor](https://gyakg.es6.eu/ass/) · [Utasításkészlet](https://schweigi.github.io/assembler-simulator/instruction-set.html)
 
-[03-02. Eratoszthenész szitája és három további mintaprogram](03-kiegészítő-anyagok/03-02-eratoszthenesz.md) · [8 oldalas PDF](03-kiegészítő-anyagok/03-02-eratoszthenesz.pdf) · [Szita forráskódja](03-kiegészítő-anyagok/03-02-szita.asm)
+[I.3-02. Eratoszthenész szitája és három további mintaprogram](03-kiegészítő-anyagok/03-02-eratoszthenesz.md) · [8 oldalas PDF](03-kiegészítő-anyagok/03-02-eratoszthenesz.pdf) · [Szita forráskódja](03-kiegészítő-anyagok/03-02-szita.asm)
 
-[03-03. Buborékrendezés, minimumkiválasztás és beszúró rendezés](03-kiegészítő-anyagok/03-03-rendezesek.md) · [8 oldalas PDF](03-kiegészítő-anyagok/03-03-rendezesek.pdf) · [Buborék](03-kiegészítő-anyagok/03-03-buborek.asm) · [Minimum](03-kiegészítő-anyagok/03-03-minimum.asm) · [Beszúrás](03-kiegészítő-anyagok/03-03-beszuras.asm)
+[I.3-03. Buborékrendezés, minimumkiválasztás és beszúró rendezés](03-kiegészítő-anyagok/03-03-rendezesek.md) · [8 oldalas PDF](03-kiegészítő-anyagok/03-03-rendezesek.pdf) · [Buborék](03-kiegészítő-anyagok/03-03-buborek.asm) · [Minimum](03-kiegészítő-anyagok/03-03-minimum.asm) · [Beszúrás](03-kiegészítő-anyagok/03-03-beszuras.asm)
 
-[03-04. A grafikus processzor működése](03-kiegészítő-anyagok/03-04-gpu.md) · [16 oldalas PDF](03-kiegészítő-anyagok/03-04-gpu.pdf) · [Interaktív GPU-műhely](03-kiegészítő-anyagok/03-04-labor.html)
+[I.3-04. A grafikus processzor működése](03-kiegészítő-anyagok/03-04-gpu.md) · [16 oldalas PDF](03-kiegészítő-anyagok/03-04-gpu.pdf) · [Interaktív GPU-műhely](03-kiegészítő-anyagok/03-04-labor.html)
 
-[03-05. Memóriahierarchia, RAM és cache](03-kiegészítő-anyagok/03-05-memoria.md) · [16 oldalas PDF](03-kiegészítő-anyagok/03-05-memoria.pdf) · [Interaktív memórialabor](03-kiegészítő-anyagok/03-05-labor.html)
+[I.3-05. Memóriahierarchia, RAM és cache](03-kiegészítő-anyagok/03-05-memoria.md) · [16 oldalas PDF](03-kiegészítő-anyagok/03-05-memoria.pdf) · [Interaktív memórialabor](03-kiegészítő-anyagok/03-05-labor.html)
 
-[03-06. Háttértárak – a HDD és az SSD működése](03-kiegészítő-anyagok/03-06-hattertarak.md) · [16 oldalas PDF](03-kiegészítő-anyagok/03-06-hattertarak.pdf) · [Interaktív háttértárlabor](03-kiegészítő-anyagok/03-06-labor.html)
+[I.3-06. Háttértárak – a HDD és az SSD működése](03-kiegészítő-anyagok/03-06-hattertarak.md) · [16 oldalas PDF](03-kiegészítő-anyagok/03-06-hattertarak.pdf) · [Interaktív háttértárlabor](03-kiegészítő-anyagok/03-06-labor.html)
 
-[03-07. Az alaplap, a buszrendszerek és az interfészek](03-kiegészítő-anyagok/03-07-alaplap.md) · [16 oldalas PDF](03-kiegészítő-anyagok/03-07-alaplap.pdf) · [Interaktív alaplaplabor](03-kiegészítő-anyagok/03-07-labor.html)
+[I.3-07. Az alaplap, a buszrendszerek és az interfészek](03-kiegészítő-anyagok/03-07-alaplap.md) · [16 oldalas PDF](03-kiegészítő-anyagok/03-07-alaplap.pdf) · [Interaktív alaplaplabor](03-kiegészítő-anyagok/03-07-labor.html)
 
-[03-08. Beviteli és kiviteli perifériák](03-kiegészítő-anyagok/03-08-periferiak.md) · [16 oldalas PDF](03-kiegészítő-anyagok/03-08-periferiak.pdf) · [Interaktív periférialabor](03-kiegészítő-anyagok/03-08-labor.html)
+[I.3-08. Beviteli és kiviteli perifériák](03-kiegészítő-anyagok/03-08-periferiak.md) · [16 oldalas PDF](03-kiegészítő-anyagok/03-08-periferiak.pdf) · [Interaktív periférialabor](03-kiegészítő-anyagok/03-08-labor.html)
 
-[03-09. Hálózati eszközök és az adat útja](03-kiegészítő-anyagok/03-09-halozat.md) · [16 oldalas PDF](03-kiegészítő-anyagok/03-09-halozat.pdf) · [Interaktív hálózati labor](03-kiegészítő-anyagok/03-09-labor.html)
+[I.3-09. Hálózati eszközök és az adat útja](03-kiegészítő-anyagok/03-09-halozat.md) · [16 oldalas PDF](03-kiegészítő-anyagok/03-09-halozat.pdf) · [Interaktív hálózati labor](03-kiegészítő-anyagok/03-09-labor.html)

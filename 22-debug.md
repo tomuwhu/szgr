@@ -1,6 +1,6 @@
-# 22. HTML-, CSS- és JavaScript-hibakeresés
+# IV.3. HTML-, CSS- és JavaScript-hibakeresés
 
-### 22.1. A tünettől a bizonyítékig
+### IV.3.1. A tünettől a bizonyítékig
 
 Két csoport érkezik a planetáriumba, az egyikben ketten, a másikban hárman vannak. A belépő fejenként 1200 Ft. A pénztár 27 600 Ft-ot kér. A böngésző nem jelez hibát, a program még üzenetet is ír arról, hogy a számítás lefutott. Hol kezdjük a vizsgálatot?
 
@@ -15,11 +15,11 @@ Az összegből visszaszámolhatunk. A 27 600 / 1200 eredménye 23. Ez feltűnőe
 | Bizonyíték | A művelet előtt megnézzük mindkét változó típusát. |
 | Ellenőrzés | A javítás után más bemenettel is próbálkozunk. |
 
-A [21. fejezet](21-devtools.md) a Chrome DevTools paneljeit mutatta be. Itt egy-egy jelenségből indulunk ki. Ha rossz mező kap fókuszt, a HTML-kapcsolatokat vizsgáljuk. Ha jó az érték, de kilóg a keretből, a kiszámított méretekhez fordulunk. Ha egy pillanatra helyes, majd megváltozik, megkeressük, melyik programrész írja felül.
+A [IV.2. fejezet](21-devtools.md) a Chrome DevTools paneljeit mutatta be. Itt egy-egy jelenségből indulunk ki. Ha rossz mező kap fókuszt, a HTML-kapcsolatokat vizsgáljuk. Ha jó az érték, de kilóg a keretből, a kiszámított méretekhez fordulunk. Ha egy pillanatra helyes, majd megváltozik, megkeressük, melyik programrész írja felül.
 
 A fejezet hét példája ugyanannak a jegypénztárnak különböző állapotait használja. Az egyes hibákat egymástól függetlenül lehet vizsgálni.
 
-### 22.2. Az interaktív jegypénztár használata
+### IV.3.2. Az interaktív jegypénztár használata
 
 Nyissuk meg a [jegypénztárat](22-labor/index.html) Chrome-ban. A [ZIP-csomag](22-labor.zip) külön is letölthető. Kicsomagolás után a `22-labor` mappa `index.html` fájlját kell megnyitni. A négy fájl maradjon egy könyvtárban. A futtatáshoz nem kell hálózati kapcsolat vagy külön kiszolgáló.
 
@@ -29,7 +29,7 @@ A **Vizsgálat** listából válasszuk ki az adott esetet. A világos mező alat
 
 A DevTools Windows és Linux alatt a Ctrl+Shift+I, Macen a Command+Option+I kombinációval nyitható meg. A Sources panelen a Ctrl+P vagy Command+P fájlkeresővel keressük meg a [penztar.js](22-labor/penztar.js) fájlt. A hibákat a [labor.js](22-labor/labor.js) kapcsolja be, a megjelenést a [stilus.css](22-labor/stilus.css) szabályozza. Az élő DOM ezért szándékosan eltérhet az eredeti HTML-től.
 
-### 22.3. HTML – a felirat a másik mezőt aktiválja
+### IV.3.3. HTML – a felirat a másik mezőt aktiválja
 
 **01 · A címke.** Kattintsunk a „Második csoport” szövegre, közvetlenül a mező fölött. A kurzor a bal oldali mezőbe kerül. Ha közvetlenül a jobb mezőbe kattintunk, az rendben szerkeszthető. Ezzel máris szűkítettük a lehetséges okokat.
 
@@ -54,7 +54,7 @@ Az első két eredmény `"elso"`, a harmadik 1. A jobb mező létezik, az azonos
 
 **Tartós javítás.** Egy statikus oldalon a HTML-ben javítanánk a címkét. A laborban a `beallit` függvény írja át a `htmlFor` tulajdonságot. Az Alaphelyzet ezért újra előidézi a hibát. A Javított változatban a `$0.control?.id` eredménye a címke újbóli kijelölése után `"masodik"`.
 
-### 22.4. HTML – miért akar adatot küldeni a gomb?
+### IV.3.4. HTML – miért akar adatot küldeni a gomb?
 
 **02 · A gomb.** A Számítás gombra kattintva megjelenik a 6000 Ft, de az alsó sáv beküldési eseményt jelez. A labor megakadályozza az oldal elhagyását. Egy másik alkalmazásban ugyanilyen hiba miatt látszólag azonnal eltűnhetne a kiszámított összeg.
 
@@ -82,7 +82,7 @@ Ha a feladat valóban adatbeküldés lenne, érdemes volna a számítást az űr
 
 [Chrome – a Console segédfüggvényei](https://developer.chrome.com/docs/devtools/console/utilities)
 
-### 22.5. CSS – a helyes szabály mégsem érvényesül
+### IV.3.5. CSS – a helyes szabály mégsem érvényesül
 
 **03 · Az ár színe.** A Számítás gomb után az ár piros, pedig a stíluslapban zöld szín szerepel az összeghez tartozó osztályban. Az eredmény összege helyes. Elsőként az eredményt megjelenítő `output#ar` elemet vizsgáljuk meg.
 
@@ -106,7 +106,7 @@ A Styles nézetben kapcsoljuk ki a piros színt megadó deklarációt. A számí
 
 A tartós javítás attól függ, miért került az elemre az osztály. Ha a piros szín valódi hibát jelezne, az állapotot kiosztó programrészt kellene javítani. Egy általános `!important` felülírás a valódi hibajelzést is elfedhetné.
 
-### 22.6. CSS – 100 százalékos szélesség mellett is kilóg
+### IV.3.6. CSS – 100 százalékos szélesség mellett is kilóg
 
 **04 · A kilógó jegy.** A szaggatott vonal a rendelkezésre álló helyet mutatja. A fehér jegy jobb széle túlnyúlik rajta. Az Elements panelen jelöljük ki a `div#jegy` elemet, majd a Computed nézetben keressük meg a dobozmodell ábráját.
 
@@ -136,7 +136,7 @@ A Device Toolbar segítségével ismételjük meg a mérést 390 képpont széle
 
 [Chrome – CSS-eszközök](https://developer.chrome.com/docs/devtools/css/reference)
 
-### 22.7. JavaScript – helyes utasítások, téves eredmény
+### IV.3.7. JavaScript – helyes utasítások, téves eredmény
 
 **05 · A végösszeg.** A Sources panelen nyissuk meg a `penztar.js` fájlt. A `const letszam = a + b;` sor száma mellé kattintva állítsunk be töréspontot. A Számítás gomb után a program az összeadás végrehajtása előtt megáll.
 
@@ -163,7 +163,7 @@ const letszam = a + b;
 
 Az ellenőrzés itt azért fontos, mert üres számmezőnél a `valueAsNumber` eredménye `NaN` lehet. Lépjünk tovább az F10 (*Step over*) billentyűvel, figyeljük meg a létszámot, majd folytassuk a futást. A Javított változatra váltva ugyanazon a törésponton ellenőrizzük a szám típusú bemeneteket. Végül kapcsoljuk ki a töréspontot.
 
-### 22.8. JavaScript – hol keletkezik a kivétel?
+### IV.3.8. JavaScript – hol keletkezik a kivétel?
 
 **06 · A kivétel.** A Számítás gomb után az ár helyén gondolatjel marad. A Console panelen az alábbihoz hasonló üzenet jelenik meg.
 
@@ -193,7 +193,7 @@ A Call Stack megmutatja, hogy a `szamol` eseménykezelőben állt meg a program.
 
 Az `if (cel)` feltétel önmagában eltüntethetné a hibajelzést, de az összeg továbbra sem jelenne meg. A javítás ellenőrzéséhez folytassuk a futást, váltsunk át a javított állapotra, és ellenőrizzük a kiírt árat is. A következő próba előtt kapcsoljuk ki a kivételnél történő megállást.
 
-### 22.9. JavaScript – amikor a régi válasz érkezik utoljára
+### IV.3.9. JavaScript – amikor a régi válasz érkezik utoljára
 
 **07 · A késői válasz.** Indítsuk el a Két gyors kérés próbát. Az összeg először 6000 Ft lesz, majd körülbelül egy másodperc múlva 2400 Ft-ra változik. A legutoljára kért ajánlat ára 6000 Ft volt.
 
@@ -219,7 +219,7 @@ setTimeout(() => {
 
 Ez a javítás lényegére rövidített részlet. A teljes program a próbaváltást is figyeli, így egy előző feladat időzítője nem módosíthatja a következő példát. A javított esetben mindkét válasz megérkezik, de két másodperc után is 6000 Ft marad a kijelzőn.
 
-### 22.10. Melyik utasítás írta át az oldalt?
+### IV.3.10. Melyik utasítás írta át az oldalt?
 
 Amikor egy felirat magától megváltozik, gyakran még a fájl nevét sem ismerjük. A **DOM-töréspontot** arra az elemre tehetjük, amelyen a változás látszik. A Chrome a módosítást végrehajtó JavaScript-utasításnál áll meg.
 
@@ -240,7 +240,7 @@ A következő indításkor csak a már elavult válasznál állunk meg. A sorsz�
 
 [Chrome – a töréspontok típusai](https://developer.chrome.com/docs/devtools/javascript/breakpoints)
 
-### 22.11. Ideiglenes kísérletből tartós javítás
+### IV.3.11. Ideiglenes kísérletből tartós javítás
 
 Egy hibát először kis, visszafordítható módosítással érdemes ellenőrizni. Ha a Styles nézetben egy szabály kikapcsolásával megszűnik a túlnyúlás, az fontos bizonyíték. A lemezen tárolt stíluslapban ettől még szerepel a hibás sor.
 
@@ -262,9 +262,9 @@ const b = masodik.valueAsNumber;
 
 Nyissuk meg a másolatot, válasszuk a 05-ös próbát, és hagyjuk a kapcsolót hibás állásban. A számításnak ekkor is helyesnek kell lennie. A labor felirata a kiválasztott üzemmódot jelzi, a szerkesztett program helyességét a kapott eredménnyel ellenőrizzük.
 
-A módosítást a [13-01. Git-kiegészítő](13-kiegészítő-anyagok/13-01-git.md) szerint külön ágon is rögzíthetjük.
+A módosítást a [II.8-01. Git-kiegészítő](13-kiegészítő-anyagok/13-01-git.md) szerint külön ágon is rögzíthetjük.
 
-### 22.12. Ellenőrzési jegyzőkönyv és regressziós próba
+### IV.3.12. Ellenőrzési jegyzőkönyv és regressziós próba
 
 A **regresszió** olyan hiba, amely egy korábban működő viselkedést ront el. A javítás után ezért az eredeti hibapéldán túl más bemeneteket és kapcsolódó műveleteket is ellenőrzünk. Az alábbi táblázat minden sora az adott eset alaphelyzetéből indul.
 
@@ -291,4 +291,4 @@ A **regresszió** olyan hiba, amely egy korábban működő viselkedést ront el
 
 A 0 és 3 különösen tanulságos. A hibás változatban a `"03"` szövegből a szorzás során 3 lesz, ezért az ár véletlenül helyes. Fordított sorrendben a `"30"` már 30 főt jelentene. Egyetlen sikeres teszt így könnyen elfedheti az eredeti hibát.
 
-[Interaktív jegypénztár](22-labor/index.html) · [Mintaprojekt ZIP](22-labor.zip) · [21. DevTools](21-devtools.md) · [Tartalomjegyzék](jegyzet.md) · [23. Külső JavaScript-könyvtárak](23-cdnjs.md)
+[Interaktív jegypénztár](22-labor/index.html) · [Mintaprojekt ZIP](22-labor.zip) · [IV.2. DevTools](21-devtools.md) · [Tartalomjegyzék](jegyzet.md) · [IV.4. Külső JavaScript-könyvtárak](23-cdnjs.md)

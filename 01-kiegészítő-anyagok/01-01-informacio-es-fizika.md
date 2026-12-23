@@ -1,4 +1,4 @@
-# 1.1. Kiegészítés – Az információ fizikája
+# I.1-01. Kiegészítés – Az információ fizikája
 
 ### K.1. Milyen kérdésre válaszol az entrópia?
 

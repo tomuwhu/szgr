@@ -1,4 +1,4 @@
-# 01-10. Videótömörítés és információ – H.264
+# I.1-10. Videótömörítés és információ – H.264
 
 ### 1. Mit kell közölni a következő képkockáról?
 
@@ -76,7 +76,7 @@ G=\sum_{\mathbf p\in\mathcal B}
 \nabla Y(\mathbf p)\nabla Y(\mathbf p)^\top.
 $$
 
-Függőleges, egyenes él esetén $Y_y=0$, ezért $G$ második sajátértéke nulla. A vízszintes mozgás mérhető, a függőleges az él mentén határozatlan. Ez az apertúraprobléma. A 01-07. CT-jegyzetben ugyanilyen nulltér miatt maradt észrevétlen a sakktáblaminta. A hold változatos textúrája itt mindkét irányban ad támpontot.
+Függőleges, egyenes él esetén $Y_y=0$, ezért $G$ második sajátértéke nulla. A vízszintes mozgás mérhető, a függőleges az él mentén határozatlan. Ez az apertúraprobléma. Az I.1-07. CT-jegyzetben ugyanilyen nulltér miatt maradt észrevétlen a sakktáblaminta. A hold változatos textúrája itt mindkét irányban ad támpontot.
 
 ### 4. Mozgáskompenzáció és a dekódolóval közös referencia
 

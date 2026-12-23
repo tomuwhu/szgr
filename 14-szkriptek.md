@@ -1,6 +1,6 @@
-# 14. Shellszkriptek Linux és Windows alatt
+# II.9. Shellszkriptek Linux és Windows alatt
 
-### 14.1. A parancssortól a programig
+### II.9.1. A parancssortól a programig
 
 Egy beadandóhoz forrásfájl, dokumentáció és egy képeket tartalmazó könyvtár tartozik. A javítás előtt szeretnénk tudni, hogy a felsorolt útvonalak közül hány jelöl fájlt, hány könyvtárat, és hányat nem sikerült azonosítani. Egyetlen beadandónál elég lehet a könyvtárlista. Száz beadandónál már érdemes pontosan leírni a döntés menetét.
 
@@ -19,7 +19,7 @@ A cél mindhárom nyelven ugyanaz. A Bash gyakran parancsok sikerességét vizsg
 
 A fejezet végén a három teljes változat külön is elérhető. A példák közönséges helyi fájlokra és könyvtárakra vonatkoznak. A programok csak a megadott neveket vizsgálják, a könyvtárak tartalmát nem járják be.
 
-### 14.2. Forrásfájl, indítás és megjegyzések
+### II.9.2. Forrásfájl, indítás és megjegyzések
 
 Az alábbi három rövid program ugyanazt az üdvözlést írja ki. Az indítási példákban a munkakönyvtár tartalmazza a megfelelő fájlt.
 
@@ -53,7 +53,7 @@ param([string]$Nev)
 
 A `.\koszon.ps1 -Nev "Kiss Anna"` név szerint adja át a paramétert. A `.\` a jelenlegi könyvtárra utal. A szkriptek indítását a gép végrehajtási házirendje korlátozhatja. A példák futtatásához nincs szükség rendszergazdai műveletre.
 
-### 14.3. Értékadás, szöveg és aritmetika
+### II.9.3. Értékadás, szöveg és aritmetika
 
 A változó neve ugyanaz maradhat, miközben az értéke változik. Egy számláló növelésekor előbb a régi értéket olvassuk ki, hozzáadunk egyet, majd az eredményt ugyanott tároljuk.
 
@@ -92,7 +92,7 @@ $db++
 
 Az `[int]` egész típust jelöl. A `'7' + 1` eredménye itt a `71` szöveg, míg a `7 + 1` eredménye a 8 szám. Az első operandus típusa befolyásolja a műveletet. A változó értékét dupla idézőjelek között a PowerShell behelyettesíti, egyszeres idézőjelek között a dollárjel is közönséges karakter.
 
-### 14.4. Argumentumok és idézőjelek
+### II.9.4. Argumentumok és idézőjelek
 
 A `leltar` program három adatot kapjon. Az első fájlnév maga is tartalmaz szóközt. A hívás végén ezért a `"mai jegyzet.txt" kepek vazlat.txt` argumentumsor áll. Ha elveszítjük az első név határait, három helyett négy elemet vizsgálunk.
 
@@ -116,7 +116,7 @@ param(
 )
 ```
 
-### 14.5. Elágazás és feltételvizsgálat
+### II.9.5. Elágazás és feltételvizsgálat
 
 Egy pontszám legalább 90 ponttól kiváló, 60 ponttól megfelelő, egyébként elégtelen. A bemenet most ellenőrzött, 0 és 100 közötti egész. A feltételek sorrendje fontos, hiszen 95 pontra mindkét alsó korlát teljesül.
 
@@ -155,7 +155,7 @@ else { 'Elegtelen' }
 
 A PowerShell összehasonlító operátorai közül a `-eq` egyenlőséget, a `-ne` eltérést, a `-gt` és a `-lt` szigorú nagyságrendi viszonyt jelöl. Mindhárom program a `Megfelelo` ágat választja.
 
-### 14.6. Számlálós ciklus és a CMD sajátossága
+### II.9.6. Számlálós ciklus és a CMD sajátossága
 
 Az első öt pozitív egész összege 15. A ciklus minden lépésében hozzáadjuk az aktuális számot az eddigi összeghez. A részösszegek rendre 1, 3, 6, 10 és 15. Ez a sorozat megmutatja, hogy az értékadás és az érték kiolvasása mikor történik.
 
@@ -192,7 +192,7 @@ for ($i = 1; $i -le 5; $i++) {
 
 PowerShellben az önálló `$osszeg` kifejezés minden körben egy számot küld a sikeres kimeneti adatfolyamra. A hívó ezeket akár tömbként is összegyűjtheti.
 
-### 14.7. Bejárás és feltételes ismétlés
+### II.9.7. Bejárás és feltételes ismétlés
 
 Amikor a bemeneti elemek már rendelkezésre állnak, a ciklus közvetlenül ezeken lépkedhet végig. Az alábbi három részlet két fájlnevet dolgoz fel. Az első fájlnévben lévő szóköz mindegyikben megmarad.
 
@@ -229,7 +229,7 @@ done < "naplo.txt"
 
 Az `IFS=` megőrzi a szélső szóközöket, a `-r` megakadályozza a fordított törtvonal külön értelmezését. A második feltétel az utolsó, sorvég nélküli szöveget is beengedi. A `continue` a következő körre ugrik, a `break` az egész ciklust lezárja.
 
-### 14.8. Mikor áll meg egy ciklus?
+### II.9.8. Mikor áll meg egy ciklus?
 
 Egy 37 elemű adathalmazt legfeljebb tízes csoportokban dolgozunk fel. Minden lépésben a fennmaradó mennyiség és a tíz közül a kisebbet vesszük el. Így a számláló nem válik negatívvá.
 
@@ -270,7 +270,7 @@ endlocal
 
 A befejeződés indoka mindkét változatban ugyanaz. A hátralévő mennyiség nemnegatív egész, és minden végrehajtott körben legalább eggyel csökken. Ha az adag nulla lehetne pozitív maradék mellett, ez az érvelés már nem lenne érvényes.
 
-### 14.9. Függvények és visszatérési értékek
+### II.9.9. Függvények és visszatérési értékek
 
 Egy téglalap területét több helyen is ki kell számítani. A számítást külön névvel látjuk el, így a hívó két oldalt ad át, és az eredmény felhasználásával foglalkozhat. A példák kis pozitív egészeket feltételeznek.
 
@@ -315,7 +315,7 @@ $eredmeny = Get-Terulet -A 6 -B 7
 
 Az eredmény itt szám marad. A függvényben minden el nem nyelt sikeres kimenet a hívóhoz jut. Egy közbeiktatott szöveges üzenet miatt az eredmény akár kételemű tömbbé válhat.
 
-### 14.10. Hatókör, hibák és kilépési kódok
+### II.9.10. Hatókör, hibák és kilépési kódok
 
 A függvények kétféle kérdésre válaszolhatnak. Mennyi a számítás eredménye? Sikerült egyáltalán a számítás? A leltárprogram három darabszámot ír ki, és ettől függetlenül egyetlen kilépési kódot ad vissza.
 
@@ -356,7 +356,7 @@ try {
 
 A `-ErrorAction Stop` itt a hiányzó fájl miatt keletkező, egyébként nem megszakító hibát is a hibakezelő ágra irányítja.
 
-### 14.11. Teljes példa – Bash
+### II.9.11. Teljes példa – Bash
 
 [14-leltar.sh](14-leltar.sh) · Indítás a projektkönyvtárban
 
@@ -397,7 +397,7 @@ A `vizsgal` függvény saját `ut` változót használ, a három számláló vis
 
 A `>&2` a használati útmutatót a hibakimenetre küldi. A normál kimenet így az összesítés számára marad szabadon.
 
-### 14.12. Teljes példa – CMD
+### II.9.12. Teljes példa – CMD
 
 [14-leltar.cmd](14-leltar.cmd) · Indítás CMD-ből
 
@@ -438,7 +438,7 @@ A `%~a1` az aktuális argumentumhoz tartozó attribútumokat adja meg. A `%attr:
 
 A főprogram az attribútumokat adja át közös változóban. A `call` sorába így nem kerül fájlnév. A `shift` minden körben eggyel előrelépteti az argumentumokat. Az üres argumentum a lista végét jelenti, ezért csak nem üres útvonalakat várunk.
 
-### 14.13. Teljes példa – PowerShell
+### II.9.13. Teljes példa – PowerShell
 
 [14-leltar.ps1](14-leltar.ps1) · Indítás PowerShellből
 
@@ -476,7 +476,7 @@ A `Get-Kategoria` egy szöveges kulcsot ad vissza. A `$db` asszociatív tömbben
 
 A `-LiteralPath` a megadott nevet szó szerint kezeli. A `Leaf` a fájlrendszerben fájlt, a `Container` könyvtárat jelöl. A `-f` formázó operátor a sorszámozott helyekre illeszti az eredményeket.
 
-### 14.14. A három program összehasonlítása
+### II.9.14. A három program összehasonlítása
 
 A mintahívásban az első argumentum egy létező fájl, a második az aktuális könyvtár, a harmadik egy feltételezetten hiányzó név. Azonos környezetben a három program ugyanazt a számlálási szabályt követi.
 
@@ -501,4 +501,4 @@ A kimenet `Fajl=1 Mappa=1 Egyeb=1`, a kilépési kód 1. Az utolsó argumentum e
 
 A példák nem üres, helyi útvonalakat feltételeznek, helyettesítő karakterek nélkül. Az „egyéb” kategória oka lehet hiányzó név vagy hozzáférési akadály is. A szimbolikus hivatkozások, speciális eszközfájlok és a különböző shellvezérlő karakterek kezelése rendszerenként eltérhet.
 
-[13. Shellparancsok](13-shell.md) · [Tartalomjegyzék](jegyzet.md) · [15. Szövegfájlok és karakterkódolás](15-szovegfajlok.md)
+[II.8. Shellparancsok](13-shell.md) · [Tartalomjegyzék](jegyzet.md) · [III.1. Szövegfájlok és karakterkódolás](15-szovegfajlok.md)

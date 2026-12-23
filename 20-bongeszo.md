@@ -1,6 +1,6 @@
-# 20. A böngésző és funkciói
+# IV.1. A böngésző és funkciói
 
-### 20.1. A böngésző, a kereső és a webhely
+### IV.1.1. A böngésző, a kereső és a webhely
 
 Egy hallgató beírja a címsorba, hogy „képek digitalizálása”. A megjelenő találatok közül megnyit egy jegyzetet, amelyben a böngésző saját PDF-olvasóját használja. Az ablak végig ugyanaz maradt, közben három különböző feladatot végzett el a számítógép.
 
@@ -17,7 +17,7 @@ Ettől független az **alapértelmezett böngésző**. Ez az operációs rendsze
 
 A fejezet az asztali változatokra összpontosít. A Safari példái macOS-re vonatkoznak. A menük neve a verziótól, a felület nyelvétől és az intézményi beállításoktól függhet. A fontosabb menüpontok angol nevét is megadjuk.
 
-### 20.2. Mi történik az Enter lenyomása után?
+### IV.1.2. Mi történik az Enter lenyomása után?
 
 Az alábbi szemléltető URL egy tananyag meghatározott részére mutat. A cím részei eltérő feladatot látnak el.
 
@@ -39,9 +39,9 @@ A böngésző HTTP-kérést küld. A fenti példában a lekérdezési rész a ki
 
 A válasz állapotkódot és leíró adatokat tartalmazhat a dokumentum mellett. A `200` sikeres kiszolgálást, a `404` a kért erőforrás hiányát jelezheti. A névfeloldási hiba ettől eltérő helyzet. Ilyenkor a böngésző a megadott névhez nem talált használható hálózati címet, így a célkiszolgáló HTTP-válaszáig sem jutott el.
 
-### 20.3. Hogyan lesz a letöltött adatokból használható oldal?
+### IV.1.3. Hogyan lesz a letöltött adatokból használható oldal?
 
-A [13-01. fejezet képméret-kalkulátora](13-kiegészítő-anyagok/kepmeret/index.html) három helyi fájlból működik. Megnyitás után a szélesség módosításával azonnal új eredményt kapunk. A fájlokat a böngésző egyszer olvasta be, a további számítást már a gépünk végzi.
+A [II.8-01. fejezet képméret-kalkulátora](13-kiegészítő-anyagok/kepmeret/index.html) három helyi fájlból működik. Megnyitás után a szélesség módosításával azonnal új eredményt kapunk. A fájlokat a böngésző egyszer olvasta be, a további számítást már a gépünk végzi.
 
 ```text
 index.html  →  dokumentumszerkezet és beviteli mezők
@@ -64,7 +64,7 @@ Ha egy mező értéke változik, a JavaScript újraszámolhatja az eredményt é
 
 A Chrome és az Edge közös Chromium-alapja sok hasonlóságot magyaráz. A profilok, a beállítások és a kapcsolódó szolgáltatások ettől még különállók. Egy Chrome-ban adott kameraengedély például nem biztosít kamera-hozzáférést az Edge-ben.
 
-### 20.4. Lapok, ablakok és munkamenetek
+### IV.1.4. Lapok, ablakok és munkamenetek
 
 Egy beadandóhoz három forrást olvasunk, mellette nyitva van a feladatleírás és a szerkesztő. A források külön lapokra rendezhetők, két ablak egymás mellé helyezésével pedig egyszerre látható a feladat és a készülő megoldás.
 
@@ -86,7 +86,7 @@ A táblázat gyakori alapértelmezéseket mutat. A ⌘ a Command, a ⇧ a Shift 
 
 **A munkamenet helyreállítása** korábban nyitott lapokat hozhat vissza. Egy lejárt bejelentkezést vagy el nem mentett űrlapot azonban nem feltétlenül állít helyre. A fontos forrásokat célszerű könyvjelzőmappába gyűjteni, a készülő munkát pedig az alkalmazás mentési funkciójával rögzíteni.
 
-### 20.5. Indulás, kezdőlap és keresés
+### IV.1.5. Indulás, kezdőlap és keresés
 
 „Azt szeretném, hogy mindig az egyetemi portál nyíljon meg.” A megfelelő beállítást az dönti el, hogy a böngésző indításáról, új lapról vagy a Kezdőlap gombról van szó.
 
@@ -108,7 +108,7 @@ A táblázat gyakori alapértelmezéseket mutat. A ⌘ a Command, a ⇧ a Shift 
 
 A **keresési javaslatok** már gépelés közben megjelenhetnek. Egy részük a helyi előzményekből és könyvjelzőkből származhat, másokhoz a böngésző a keresőszolgáltatástól kérhet javaslatokat. Ha egy régi cím a kereső cseréje után is felbukkan, először azt érdemes tisztázni, melyik forrásból érkezik.
 
-### 20.6. Mit jegyez meg a böngésző?
+### IV.1.6. Mit jegyez meg a böngésző?
 
 Egy tananyagportál újranyitásakor a böngésző felkínálja a címet, a felhasználó bejelentkezve marad, és az ábrák gyorsan megjelennek. A három jelenséghez különböző adatok tartoznak.
 
@@ -127,7 +127,7 @@ A sütiket a böngésző a vonatkozó szabályok szerint HTTP-kérésekhez csato
 
 Szinkronizált profilnál egyes adatok törlése más eszközökön is érvényesülhet. A jóváhagyás előtt ellenőrizzük az adattípust, az időtartományt és a szinkronizálás hatókörét.
 
-### 20.7. Google Chrome – beállítások egy tanulói gépen
+### IV.1.7. Google Chrome – beállítások egy tanulói gépen
 
 A jobb felső hárompontos menüből válasszuk a **Beállítások** pontot, vagy írjuk a címsorba a `chrome://settings` címet. A beállítások saját keresője a menüpontokat szűri. A „letöltés” szót ide írva a böngésző mentési lehetőségeihez jutunk.
 
@@ -149,7 +149,7 @@ A `chrome://extensions` címen a telepített bővítmények láthatók. Ha egyet
 
 [Google – indítás és kezdőlap](https://support.google.com/chrome/answer/95314?hl=en) · [Webhelyengedélyek](https://support.google.com/chrome/answer/114662?hl=en) · [Letöltések](https://support.google.com/chrome/answer/95759?hl=en)
 
-### 20.8. Mozilla Firefox – keresés, dokumentumok és követésvédelem
+### IV.1.8. Mozilla Firefox – keresés, dokumentumok és követésvédelem
 
 A jobb felső háromvonalas menü **Beállítások** pontja vagy az `about:preferences` cím nyitja meg a beállításokat. A Firefox külön kezeli a böngésző indulását és az új ablakban megjelenő tartalmat.
 
@@ -167,7 +167,7 @@ A **fokozott követés elleni védelem** szokásos, szigorú vagy egyéni beáll
 
 [Mozilla – beállítási lapok](https://support.mozilla.org/en-US/kb/firefox-options-preferences-and-settings) · [Munkamenet helyreállítása](https://support.mozilla.org/en-US/kb/restore-previous-session) · [Követésvédelem](https://support.mozilla.org/en-US/kb/enhanced-tracking-protection-firefox-desktop)
 
-### 20.9. Microsoft Edge – címsor, profilok és engedélyek
+### IV.1.9. Microsoft Edge – címsor, profilok és engedélyek
 
 A hárompontos **Beállítások és egyéb lehetőségek** menüből nyissuk meg a Beállításokat. A közvetlen belső cím `edge://settings`. Ha egyszerre van nyitva intézményi és személyes profil, a módosítás előtt ellenőrizzük az ablak profiljelvényét.
 
@@ -191,7 +191,7 @@ A követésmegelőzés három szintje a **Basic**, **Balanced** és **Strict**. 
 
 [Microsoft – keresőváltás](https://support.microsoft.com/en-us/edge/change-your-default-search-engine-in-microsoft-edge) · [Webhelyengedélyek](https://support.microsoft.com/en-gb/edge/control-a-website-s-access-to-the-local-network-in-microsoft-edge) · [Követésmegelőzés](https://support.microsoft.com/en-us/edge/learn-about-tracking-prevention-in-microsoft-edge)
 
-### 20.10. Apple Safari – beállítások macOS-en
+### IV.1.10. Apple Safari – beállítások macOS-en
 
 Macen a képernyő felső menüsorában válasszuk a **Safari → Beállítások** menüpontot. A Command és a vessző együttes lenyomása is megnyitja a beállításokat. Az iPhone és az iPad beállítási útvonalai eltérnek a Mac menüitől.
 
@@ -212,7 +212,7 @@ Egy webhely tárolt adatainak célzott eltávolításához az Adatvédelem panel
 
 [Apple – általános beállítások](https://support.apple.com/guide/safari/ibrw1072/mac) · [Webhelyek](https://support.apple.com/guide/safari/ibrwe2159f50/mac) · [Webhelyadatok](https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac)
 
-### 20.11. Profilok, szinkronizálás és privát böngészés
+### IV.1.11. Profilok, szinkronizálás és privát böngészés
 
 Ugyanazt az oktatási rendszert tanárként és hallgatóként is meg kell nyitnunk. Ha két normál lapon ugyanazt a profilt használjuk, a lapok hozzáférhetnek ugyanahhoz a bejelentkezési sütihez. A második lapon végzett kijelentkezés ezért az első munkáját is megszakíthatja.
 
@@ -231,9 +231,9 @@ Az első három sor a Windows és Linux alatti billentyűket mutatja. A privát 
 
 A letöltött fájlok ettől még a lemezen maradhatnak. Egy szolgáltatásba belépve a szolgáltató azonosítani tudja a fiókot, és a hálózat üzemeltetője is láthat kapcsolati adatokat. Két privát ablak sem feltétlenül jelent két független munkamenetet.
 
-### 20.12. Letöltés, olvasás, nyomtatás és akadálymentesség
+### IV.1.12. Letöltés, olvasás, nyomtatás és akadálymentesség
 
-A [19. fejezet Markdown-forrása](19-kepek.md) és [PDF-változata](19-kepek.pdf) ugyanahhoz a tananyaghoz tartozik, mégis másként viselkedhet a böngészőben. A Markdown egyszerű szövegként jelenhet meg, a PDF-et pedig a beépített dokumentumolvasó nyithatja meg. A szerver által közölt tartalomtípus és a fájlkezelési beállítás egyaránt számít.
+A [III.5. fejezet Markdown-forrása](19-kepek.md) és [PDF-változata](19-kepek.pdf) ugyanahhoz a tananyaghoz tartozik, mégis másként viselkedhet a böngészőben. A Markdown egyszerű szövegként jelenhet meg, a PDF-et pedig a beépített dokumentumolvasó nyithatja meg. A szerver által közölt tartalomtípus és a fájlkezelési beállítás egyaránt számít.
 
 | Cél | Megfelelő művelet | Mit kapunk? |
 | --- | --- | --- |
@@ -248,7 +248,7 @@ Egy online teszt helyi másolatából hiányozhatnak a később lekért kérdés
 
 A Tab billentyűvel a fókuszálható elemek között léphetünk előre, a Shift+Tab kombinációval vissza. Ha egy vezérlő fókuszban van, az Enter vagy a szóköz a vezérlő típusától függően működtetheti. Egy képként beillesztett táblázat celláiban így nem lehet úgy navigálni, mint egy valódi űrlapon.
 
-### 20.13. Hibakeresés a beállítások segítségével
+### IV.1.13. Hibakeresés a beállítások segítségével
 
 Egy online órán a hallgató látja az előadást, de nem hallják a hangját. A videó működése alapján a kapcsolat legalább részben él. A mikrofon ettől függetlenül lehet némítva, rosszul kiválasztva vagy letiltva.
 
@@ -268,4 +268,4 @@ Egy online órán a hallgató látja az előadást, de nem hallják a hangját. 
 
 Ha a fenti ellenőrzések után sem világos, hogy maga a dokumentum, egy kép vagy egy programrészlet hiányzik, a böngésző fejlesztői eszközeivel már az egyes hálózati kérések és a futás közbeni hibák is megvizsgálhatók. Ezzel foglalkozik a következő fejezet.
 
-[19. Képek digitalizálása](19-kepek.md) · [Tartalomjegyzék](jegyzet.md) · [21. Chrome DevTools](21-devtools.md)
+[III.5. Képek digitalizálása](19-kepek.md) · [Tartalomjegyzék](jegyzet.md) · [IV.2. Chrome DevTools](21-devtools.md)

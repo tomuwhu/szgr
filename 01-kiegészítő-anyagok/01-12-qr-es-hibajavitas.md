@@ -1,4 +1,4 @@
-# 01-12. Hibajavító kódolás – QR és Reed–Solomon
+# I.1-12. Hibajavító kódolás – QR és Reed–Solomon
 
 ### 1. Mikor könnyebb 24 hibát javítani, mint négyet?
 
@@ -13,7 +13,7 @@ A három QR-ábra ugyanabból az üzenetből készült. A középsőn 24, a jobb
 
 A különbség kulcsa a **hiba mértékegysége**. A bemutatott Reed–Solomon-kód nyolcbites szimbólumokkal dolgozik. Ha ugyanazon bájt mind a nyolc bitje megváltozik, egy szimbólum hibás. Ha négy különböző bájtban egyetlen bit fordul át, négy szimbólum hibás. A középső ábra az első eset háromszorosát mutatja.
 
-A 01-11. jegyzetben az ismétlődés csökkentésével rövidítettük a leírást. Most tudatosan meghosszabbítjuk. A cél olyan ellenőrző összefüggések létrehozása, amelyek alapján a vevő a hibák helyét és értékét is meg tudja határozni.
+Az I.1-11. jegyzetben az ismétlődés csökkentésével rövidítettük a leírást. Most tudatosan meghosszabbítjuk. A cél olyan ellenőrző összefüggések létrehozása, amelyek alapján a vevő a hibák helyét és értékét is meg tudja határozni.
 
 Jelölje $M$ az üzenetet, $C=f(M)$ a hibamentes kódszót. Ha a kódoló determinisztikus és injektív, akkor $H_2(C)=H_2(M)$. A kódszó hosszabb lett, az üzenet Shannon-entrópiája változatlan. A többlet abból ered, hogy a lehetséges jelsorozatoknak csak egy kis része érvényes kódszó.
 

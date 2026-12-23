@@ -1,4 +1,4 @@
-# 01-11. Veszteségmentes adattömörítés – ZIP
+# I.1-11. Veszteségmentes adattömörítés – ZIP
 
 ### 1. Hogyan lesz 21 bájtból előbb 6, majd 118?
 

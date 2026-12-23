@@ -1,4 +1,4 @@
-# 01-04. Információ a mesterséges neurális hálózatokban
+# I.1-04. Információ a mesterséges neurális hálózatokban
 
 ### 1. Mit kell megjegyeznie egy nyelvi modellnek?
 

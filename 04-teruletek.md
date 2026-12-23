@@ -1,4 +1,4 @@
-# 4. Az informatika területei
+# I.4. Az informatika területei
 
 ### Egy utazás tizenöt nézőpontból
 
@@ -8,29 +8,29 @@ Az alábbi felosztás a tanulást segíti. A területek átfednek, ugyanaz a fel
 
 | Rész | Témakör | PDF-oldal |
 |---|---|---:|
-| 04.01 | Elméleti informatika | 2 |
-| 04.02 | Algoritmusok és adatszerkezetek | 4 |
-| 04.03 | Információelmélet és kódoláselmélet | 6 |
-| 04.04 | Számítógép-architektúrák | 8 |
-| 04.05 | Rendszerinformatika | 10 |
-| 04.06 | Programozási nyelvek és szoftvertechnológia | 12 |
-| 04.07 | Adatbázisok és információs rendszerek | 14 |
-| 04.08 | Számítógép-hálózatok és kommunikáció | 16 |
-| 04.09 | Algoritmikus biztonság és kriptográfia | 18 |
-| 04.10 | Mesterséges intelligencia és adattudomány | 20 |
-| 04.11 | Számítógépes grafika, képfeldolgozás és számítógépes látás | 22 |
-| 04.12 | Tudományos számítások és alkalmazott informatika | 28 |
-| 04.13 | Kvantuminformatika | 30 |
-| 04.14 | Kognitív informatika és neuroinformatika | 32 |
-| 04.15 | Az informatika társadalmi vonatkozásai | 34 |
+| I.4.01 | Elméleti informatika | 2 |
+| I.4.02 | Algoritmusok és adatszerkezetek | 4 |
+| I.4.03 | Információelmélet és kódoláselmélet | 6 |
+| I.4.04 | Számítógép-architektúrák | 8 |
+| I.4.05 | Rendszerinformatika | 10 |
+| I.4.06 | Programozási nyelvek és szoftvertechnológia | 12 |
+| I.4.07 | Adatbázisok és információs rendszerek | 14 |
+| I.4.08 | Számítógép-hálózatok és kommunikáció | 16 |
+| I.4.09 | Algoritmikus biztonság és kriptográfia | 18 |
+| I.4.10 | Mesterséges intelligencia és adattudomány | 20 |
+| I.4.11 | Számítógépes grafika, képfeldolgozás és számítógépes látás | 22 |
+| I.4.12 | Tudományos számítások és alkalmazott informatika | 28 |
+| I.4.13 | Kvantuminformatika | 30 |
+| I.4.14 | Kognitív informatika és neuroinformatika | 32 |
+| I.4.15 | Az informatika társadalmi vonatkozásai | 34 |
 
 A példák egyszerűsített, szemléltető adatokkal dolgoznak. A számításokat először érdemes a megoldás letakarásával kipróbálni.
 
 [Jegyzet](jegyzet.md) · [Jel és információ](01-bevezetes.md) · [Számábrázolás](02-adatformátumok.md) · [Eszközök](03-eszkozok.md)
 
-### 04.01. Elméleti informatika
+### I.4.01. Elméleti informatika
 
-[04-01. Formális nyelvek, automaták és Turing-gépek](04-kiegészítő-anyagok/04-01-elmelet.md) · [PDF](04-kiegészítő-anyagok/04-01-elmelet.pdf) · [Interaktív labor](04-kiegészítő-anyagok/04-01-labor.html)
+[I.4-01. Formális nyelvek, automaták és Turing-gépek](04-kiegészítő-anyagok/04-01-elmelet.md) · [PDF](04-kiegészítő-anyagok/04-01-elmelet.pdf) · [Interaktív labor](04-kiegészítő-anyagok/04-01-labor.html)
 
 **Mely feladatokra létezhet általános megoldás?**
 
@@ -60,17 +60,17 @@ Tegyük fel, hogy $m$ állapot elegendő. Vizsgáljuk az üres szót és az egyt
 
 **Megoldás.** Hat bit 64 értéket különböztet meg, beleértve a nullát. A hibát és a szakaszt külön kezeljük.
 
-**Kapcsolódás a 04.02. részhez.** A kiszámíthatóság után a szükséges lépések számát vizsgáljuk.
+**Kapcsolódás az I.4.02. részhez.** A kiszámíthatóság után a szükséges lépések számát vizsgáljuk.
 
-### 04.02. Algoritmusok és adatszerkezetek
+### I.4.02. Algoritmusok és adatszerkezetek
 
-[04-02. Bonyolultságelmélet](04-kiegészítő-anyagok/04-02-bonyolultsag.md) · [PDF](04-kiegészítő-anyagok/04-02-bonyolultsag.pdf) · [Interaktív labor](04-kiegészítő-anyagok/04-02-labor.html)
+[I.4-02. Bonyolultságelmélet](04-kiegészítő-anyagok/04-02-bonyolultsag.md) · [PDF](04-kiegészítő-anyagok/04-02-bonyolultsag.pdf) · [Interaktív labor](04-kiegészítő-anyagok/04-02-labor.html)
 
-[04-03. Függvények növekedése, rendezések és prioritási sorok](04-kiegészítő-anyagok/04-03-rendezes.md) · [PDF](04-kiegészítő-anyagok/04-03-rendezes.pdf) · [Labor](04-kiegészítő-anyagok/04-03-labor.html) · [JavaScript](04-kiegészítő-anyagok/04-03-algoritmusok.js)
+[I.4-03. Függvények növekedése, rendezések és prioritási sorok](04-kiegészítő-anyagok/04-03-rendezes.md) · [PDF](04-kiegészítő-anyagok/04-03-rendezes.pdf) · [Labor](04-kiegészítő-anyagok/04-03-labor.html) · [JavaScript](04-kiegészítő-anyagok/04-03-algoritmusok.js)
 
-[04-04. Láncolt listák, vermek, sorok és rendezett halmazok](04-kiegészítő-anyagok/04-04-adatszerkezetek.md) · [PDF](04-kiegészítő-anyagok/04-04-adatszerkezetek.pdf) · [Labor](04-kiegészítő-anyagok/04-04-labor.html) · [C17](04-kiegészítő-anyagok/04-04-adatszerkezetek.c)
+[I.4-04. Láncolt listák, vermek, sorok és rendezett halmazok](04-kiegészítő-anyagok/04-04-adatszerkezetek.md) · [PDF](04-kiegészítő-anyagok/04-04-adatszerkezetek.pdf) · [Labor](04-kiegészítő-anyagok/04-04-labor.html) · [C17](04-kiegészítő-anyagok/04-04-adatszerkezetek.c)
 
-[04-05. A C nyelvtől a konzolalkalmazásig](04-kiegészítő-anyagok/04-05-c-nyelv.md) · [PDF](04-kiegészítő-anyagok/04-05-c-nyelv.pdf) · [Labor](04-kiegészítő-anyagok/04-05-labor.html) · [C17-projekt](04-kiegészítő-anyagok/04-05-fajlszam.zip)
+[I.4-05. A C nyelvtől a konzolalkalmazásig](04-kiegészítő-anyagok/04-05-c-nyelv.md) · [PDF](04-kiegészítő-anyagok/04-05-c-nyelv.pdf) · [Labor](04-kiegészítő-anyagok/04-05-labor.html) · [C17-projekt](04-kiegészítő-anyagok/04-05-fajlszam.zip)
 
 **Hogyan oldjuk meg a feladatot elfogadható idő- és tárigénnyel?**
 
@@ -109,9 +109,9 @@ A javításkor az elődöt is felírjuk. D elődje B, B-é C, C-é A. Visszafel�
 
 **Megoldás.** A korábbi nyertes tízpercesre nő. A → C → D nyolc perc, a közvetlen járat kilenc. Valódi menetrendnél a várakozás az érkezési időtől is függ.
 
-**Kapcsolódás a 04.01. részhez.** A kiszámíthatóság után a szükséges lépések számát vizsgáljuk.
+**Kapcsolódás az I.4.01. részhez.** A kiszámíthatóság után a szükséges lépések számát vizsgáljuk.
 
-### 04.03. Információelmélet és kódoláselmélet
+### I.4.03. Információelmélet és kódoláselmélet
 
 **Hány bit szükséges egy üzenethez, és mennyi redundancia segíti a helyreállítást?**
 
@@ -152,9 +152,9 @@ $$P_{\mathrm{hiba}}=3p^2(1-p)+p^3.$$
 
 A forráskódolás a megjósolható részeket tömöríti. A csatornakódolás tudatosan tervezett összefüggésekkel segíti a hibajavítást. A két művelet ugyanabban az adatútban egymás után is alkalmazható.
 
-**Kapcsolódás a 04.08. részhez.** A redundancia növeli a továbbított adatmennyiséget.
+**Kapcsolódás az I.4.08. részhez.** A redundancia növeli a továbbított adatmennyiséget.
 
-### 04.04. Számítógép-architektúrák
+### I.4.04. Számítógép-architektúrák
 
 **Hogyan hajtja végre az áramkör a program utasításait?**
 
@@ -192,9 +192,9 @@ Ideális esetben $n$ utasítás ideje $5+n-1$ ciklus. Nyolc utasítás így tize
 
 **Megoldás.** A futás 32 ciklus. Az adatok elrendezése így a teljesítményt is meghatározza. Képszűréskor sok képpont azonos művelete párhuzamosan végezhető GPU-n, de ehhez a szükséges szomszédos mintákat is el kell érni.
 
-**Kapcsolódás a 04.05. részhez.** Az operációs rendszer osztja ki a processzoridőt.
+**Kapcsolódás az I.4.05. részhez.** Az operációs rendszer osztja ki a processzoridőt.
 
-### 04.05. Rendszerinformatika
+### I.4.05. Rendszerinformatika
 
 **Hogyan osztoznak a programok az erőforrásokon?**
 
@@ -233,11 +233,11 @@ A várt kilenc helyett nyolcat kapunk. Ez **versenyhelyzet**. Egy atomi növelé
 
 Több zár új gondot okozhat. Ha A a jegyet zárolja és a számlára vár, B pedig a számlát zárolja és a jegyre vár, holtpont alakul ki. Egységes zárolási sorrenddel ez a körkörös várakozás kizárható.
 
-**Kapcsolódás a 04.04. részhez.** Az operációs rendszer osztja ki a processzoridőt.
+**Kapcsolódás az I.4.04. részhez.** Az operációs rendszer osztja ki a processzoridőt.
 
-### 04.06. Programozási nyelvek és szoftvertechnológia
+### I.4.06. Programozási nyelvek és szoftvertechnológia
 
-[04-06. JavaScript, callback, Promise, fetch és JSON](04-kiegészítő-anyagok/04-06-javascript.md) · [PDF](04-kiegészítő-anyagok/04-06-javascript.pdf) · [JavaScript-műhely](04-kiegészítő-anyagok/04-06-labor.html)
+[I.4-06. JavaScript, callback, Promise, fetch és JSON](04-kiegészítő-anyagok/04-06-javascript.md) · [PDF](04-kiegészítő-anyagok/04-06-javascript.pdf) · [JavaScript-műhely](04-kiegészítő-anyagok/04-06-labor.html)
 
 **Hogyan fejezhető ki és ellenőrizhető egy követelmény?**
 
@@ -281,9 +281,9 @@ $$0\le w<1440,\qquad (most+w)\bmod 1440=indulas.$$
 
 **Megoldás.** A függvény szombati indulást feltételez. A bemenethez dátum és közlekedési naptár kell. Ezt a követelmény változásakor külön teszttel rögzítsük.
 
-**Kapcsolódás a 04.01. részhez.** A nyelvtan meghatározza, mely forrásszövegek elemezhetők.
+**Kapcsolódás az I.4.01. részhez.** A nyelvtan meghatározza, mely forrásszövegek elemezhetők.
 
-### 04.07. Adatbázisok és információs rendszerek
+### I.4.07. Adatbázisok és információs rendszerek
 
 **Hogyan maradnak következetesek az összefüggő adatok?**
 
@@ -333,9 +333,9 @@ A **tranzakció** összetartozó adatbázis-módosításokat fog össze. Ha a he
 
 **Megoldás.** A pozitivitás önmagában kevés. Az indulásonként létező helyeket külön táblában tárolhatjuk, és az út–hely párra idegen kulccsal hivatkozhatunk.
 
-**Kapcsolódás a 04.02. részhez.** Az index szerkezete szabja meg a keresés költségét.
+**Kapcsolódás az I.4.02. részhez.** Az index szerkezete szabja meg a keresés költségét.
 
-### 04.08. Számítógép-hálózatok és kommunikáció
+### I.4.08. Számítógép-hálózatok és kommunikáció
 
 **Hogyan jut el az üzenet a megfelelő címzetthez?**
 
@@ -374,9 +374,9 @@ Ha minden jármű egyszerre küld, 70 000 bájt érkezik egy hullámban. Egy má
 
 **Megoldás.** A 102-es mérés két másodperces, a most érkező 101-es már hét. Azonos küldő és folyamatos sorszámozás mellett megtartjuk a 102-est. Az előzményeket elemző adatbázisba mindkettőt felvehetjük. A megjelenítés és az archiválás eltérő rendezést igényel.
 
-**Kapcsolódás a 04.02. részhez.** A routerek gráfon keresnek útvonalakat.
+**Kapcsolódás az I.4.02. részhez.** A routerek gráfon keresnek útvonalakat.
 
-### 04.09. Algoritmikus biztonság és kriptográfia
+### I.4.09. Algoritmikus biztonság és kriptográfia
 
 **Milyen feltételek mellett bízhatunk egy digitális állításban?**
 
@@ -412,9 +412,9 @@ A negyedik döntéshez szükség van a harmadik esemény emlékére. A jegy báj
 
 **Megoldás.** Ellenőrizheti az aláírást és a helyi feltételeket. A másik készüléken történt friss felhasználásról nincs biztos információja. A rendszer tervezőinek dönteniük kell, mikor engedhető meg az utólagos egyeztetés.
 
-**Kapcsolódás a 04.06. részhez.** A jogosultsági feltételeket a programnak minden érintett műveletnél érvényesítenie kell.
+**Kapcsolódás az I.4.06. részhez.** A jogosultsági feltételeket a programnak minden érintett műveletnél érvényesítenie kell.
 
-### 04.10. Mesterséges intelligencia és adattudomány
+### I.4.10. Mesterséges intelligencia és adattudomány
 
 **Hogyan becsülhetünk ismeretlen értékeket korábbi megfigyelésekből?**
 
@@ -450,13 +450,13 @@ A riasztások közül $8/20=40\%$ volt indokolt. Ez a pozitív prediktív érté
 
 Egy nyelvi modell szöveges tájékoztatást készíthet a becslésből. A következő szövegegység valószínűsége és a csatlakozás elérésének valószínűsége más eseményre vonatkozik. A kiírt indulási időt a menetrendi adatokkal ellenőrizzük.
 
-**Kapcsolódás a 04.07. részhez.** A hibás táblakapcsolás eltorzíthatja a tanítóadatok gyakoriságait.
+**Kapcsolódás az I.4.07. részhez.** A hibás táblakapcsolás eltorzíthatja a tanítóadatok gyakoriságait.
 
-### 04.11. Számítógépes grafika, képfeldolgozás és számítógépes látás
+### I.4.11. Számítógépes grafika, képfeldolgozás és számítógépes látás
 
 **Hogyan lesz egy modellből kép, majd a képből mérhető állítás?**
 
-#### 04.11.1. Digitális képek, pixelmátrixok és színterek
+#### I.4.11.1. Digitális képek, pixelmátrixok és színterek
 
 Egy busz kijelzőjén két lámpa világít. A tervező megrajzolja a lámpákat, a kamera képet készít róluk, a program pedig megszámolja a világító foltokat. A három feladat bemenete és eredménye más.
 
@@ -474,13 +474,13 @@ $$I=\begin{bmatrix}
 
 Nyolcbites szürkeárnyalatos tárolásnál a 35 minta 35 bájt. Csatornánként nyolcbites RGB esetén 105 bájt kell, a fájl fejlécét figyelmen kívül hagyva. A színtér mondja meg, milyen színt jelöl egy RGB-hármas. Fizikai fények összeadásakor lineáris fényértékekkel számoljunk. Az sRGB kódértékek nem arányosak közvetlenül a fényintenzitással.
 
-### 04.11.2. Kétdimenziós és háromdimenziós grafika
+### I.4.11.2. Kétdimenziós és háromdimenziós grafika
 
 Egy kétdimenziós tervrajzon elég megadni a lámpák középpontját, sugarát és színét. A vektoros leírásból tetszőleges felbontású rácsra rajzolhatunk. A raszteres képen már az adott rácshoz tartozó mintákat tároljuk.
 
 Három dimenzióban megjelenik a kijelző vastagsága, a burkolat, a fényforrás és a kamera helyzete. Oldalról nézve a burkolat eltakarhatja az egyik lámpát. A modellben továbbra is két lámpa van.
 
-#### 04.11.3. Geometriai transzformációk és perspektíva
+#### I.4.11.3. Geometriai transzformációk és perspektíva
 
 A rajzot kétszeresére nagyítjuk, majd három egységgel jobbra és eggyel lefelé toljuk. Homogén koordinátákkal mindkét művelet egyetlen mátrixba írható.
 
@@ -492,7 +492,7 @@ Fordított sorrendben $(1,2)$ előbb $(4,3)$, majd $(8,6)$ lesz. A sorrend tehá
 
 Egy egyszerű lyukkamera modelljében $u=c_x+fX/Z$, $v=c_y+fY/Z$, ahol $Z>0$ a mélység, $f$ a fókusztávolság pixelben. Ha $f=800$ és a két lámpa 0,2 méterre van egymástól, azonos, tízméteres mélységben 16 pixel választja el őket. Húsz méterről már csak nyolc.
 
-### 04.11.4. Renderelés, raszterizáció és sugárkövetés
+### I.4.11.4. Renderelés, raszterizáció és sugárkövetés
 
 A renderelés során a jelenetből képet számítunk. A lámpa előlapját háromszögekre bonthatjuk. A raszterizáló megkeresi, mely mintapontokat fedik a vetített háromszögek. A mélységvizsgálat segít eldönteni, melyik felület látható.
 
@@ -508,7 +508,7 @@ Vegyük a $(0,0)$, $(4,0)$ és $(0,4)$ csúcsú háromszöget. Belső pontjaira 
 
 **Próba.** Egy pixel négy mintájából egy a 240-es lámpára esik, három a 20-as háttérre. Lineáris értékekkel az átlag $(240+3\cdot20)/4=75$. Egy 100-as küszöb mellett ez a fény már kiesik.
 
-### 04.11.5. Képfeldolgozás, konvolúció és zajcsökkentés
+### I.4.11.5. Képfeldolgozás, konvolúció és zajcsökkentés
 
 Egy lokális szűrő a környező képpontokból számít új értéket. A konvolúcióban a $K$ szűrő súlyait a megfelelő eltolásokhoz rendeljük.
 
@@ -523,13 +523,13 @@ A bal lámpa közepén a $3\times3$ átlagoló maszk négy 20-as, négy 150-es �
 
 A medián jól eltávolítja az elszigetelt kiugrást. Egy valódi, egypixeles távoli lámpát is eltüntethet. A kép szélén külön döntés, hogy a hiányzó mintákat tükrözzük, konstanssal pótoljuk vagy kihagyjuk.
 
-#### 04.11.6. Fourier-transzformáció és térbeli frekvencia
+#### I.4.11.6. Fourier-transzformáció és térbeli frekvencia
 
 A kétdimenziós diszkrét Fourier-transzformáció a képet különböző irányú és sűrűségű hullámokra bontja. A normálatlan transzformáció nulla frekvenciájú tagja a minták összege. Itt $25\cdot20+8\cdot150+2\cdot240=2180$.
 
 A gyors térbeli változásokat csillapító szűrés az apró részleteket is gyengíti. Periodikus csíkozásnál célzottan vizsgálhatjuk a csíkozás frekvenciájához tartozó csúcsokat. A szabályos LED-rács önmagában is adhat ilyen csúcsokat.
 
-### 04.11.7. Élek, szegmentálás és matematikai morfológia
+### I.4.11.7. Élek, szegmentálás és matematikai morfológia
 
 A középső sorban a szomszédos értékek előjeles különbsége rendre $90,-90,-130,130,90,-90$. A nagy abszolút különbség erős helyi átmenetet jelez. A szegmentáláshoz most minden legalább 100-as értékű képpontot az előtérhez sorolunk.
 
@@ -539,13 +539,13 @@ A bináris maszkban a **dilatáció** egy kereszt alakú szerkezeti elemmel hozz
 
 A példában az erózió után két középpont marad. Az ezt követő dilatáció visszaállítja a két keresztet. Ez a műveletpár a nyitás. Egy magányos zajpont már az első lépésben eltűnne.
 
-#### 04.11.8. Számítógépes látás és objektumdetektálás
+#### I.4.11.8. Számítógépes látás és objektumdetektálás
 
 Oldalszomszédság alapján két összefüggő tartományt találunk, egyenként öt pixellel. A bal oldali súlypont vízszintes koordinátája $(0+1+1+1+2)/5=1$, függőleges koordinátája 2. A másik középpont $(5,2)$.
 
 **Feladat.** Mi történik, ha a középső $(3,2)$ pixel értéke 120-ra nő? A két folt összeér, így egyetlen komponenst kapunk. A világító lámpák számát csak akkor mérjük helyesen, ha a képi tartományok külön maradnak.
 
-### 04.11.9. Neurális hálózatok, CNN és Vision Transformer
+### I.4.11.9. Neurális hálózatok, CNN és Vision Transformer
 
 A rögzített küszöb napsütésben és sötétben eltérően működhet. Tanuló eljáráshoz különböző megvilágítású képeket gyűjtünk, és megjelöljük a lámpák helyét. A tesztképeket más felvételsorozatokból választjuk, hogy két majdnem azonos képkocka ne könnyítse meg a tesztet.
 
@@ -553,7 +553,7 @@ A **CNN** tanult szűrőket alkalmaz sok képpozícióban. Egy egycsatornás ké
 
 A **Vision Transformer** képrészletekből vektorokat képez, majd figyelmi mechanizmussal összekapcsolja őket. Egy $224\times224$ képet $16\times16$ méretű, nem átfedő foltokra bontva 196 képi egység keletkezik. A pozíciókódolás segít megkülönböztetni a felső és alsó sorokat.
 
-#### 04.11.10. Virtuális és kiterjesztett valóság
+#### I.4.11.10. Virtuális és kiterjesztett valóság
 
 Virtuális valóságban egy megálló modelljében próbálhatjuk ki a kijelzőt. Kiterjesztett valóságban a telefon élő kameraképére rajzolunk keretet a felismert járat köré. Ehhez a kamera helyzetének változását is követni kell.
 
@@ -561,7 +561,7 @@ Virtuális valóságban egy megálló modelljében próbálhatjuk ki a kijelzőt
 
 [Kísérletezés a korábbi képműhelyben](03-kepmuhely.html)
 
-### 04.12. Tudományos számítások és alkalmazott informatika
+### I.4.12. Tudományos számítások és alkalmazott informatika
 
 **Milyen pontosan írja le a számítás a vizsgált folyamatot?**
 
@@ -601,9 +601,9 @@ A fedélzeti program mintavételez. Minden időköz elején mért sebességet á
 
 A robotikában ebből helyzetbecslés lehet. A térinformatikában a helyzetet úthálózatra illesztjük. Egy állandó mérési eltérést mindkét alkalmazás továbbvihet még akkor is, ha az integrálást pontosan végeztük.
 
-**Kapcsolódás a 04.02. részhez.** A választott algoritmustól a számítási hiba is függ.
+**Kapcsolódás az I.4.02. részhez.** A választott algoritmustól a számítási hiba is függ.
 
-### 04.13. Kvantuminformatika
+### I.4.13. Kvantuminformatika
 
 **Hogyan számolunk kvantumállapotokkal és mérésekkel?**
 
@@ -645,9 +645,9 @@ Az első esetben biztosan nullát, a másodikban biztosan egyet mérünk. Ez az 
 
 Egy $n$ kvantumbites tiszta állapot általános leírásához $2^n$ amplitúdót használunk. Egyetlen alapbeli mérésből egy $n$ bites szót olvasunk ki. Az algoritmusnak a keresett tulajdonságot kell a mérhető eloszlásban kiemelnie.
 
-**Kapcsolódás a 04.01. részhez.** Ugyanazt a döntési feladatot különböző számítási modellekben is vizsgálhatjuk.
+**Kapcsolódás az I.4.01. részhez.** Ugyanazt a döntési feladatot különböző számítási modellekben is vizsgálhatjuk.
 
-### 04.14. Kognitív informatika és neuroinformatika
+### I.4.14. Kognitív informatika és neuroinformatika
 
 **Hogyan függ össze a mért idegi jel az észleléssel és a döntéssel?**
 
@@ -682,9 +682,9 @@ Mindkét próbában $4/0{,}1=40$ kisülést kapunk másodpercre vetítve. A telj
 
 Annak eldöntéséhez, hogy a válaszidő tényleg hordoz-e információt a megmutatott számról, sok ismétlés kell. A felismerési szabályt külön próbákon értékeljük, és összevetjük az összekevert ingercímkékkel kapott eredménnyel. A sikeres előrejelzés önmagában még nem bizonyít oksági kapcsolatot.
 
-**Kapcsolódás a 04.03. részhez.** A kölcsönös információ inger és válasz kapcsolatát méri.
+**Kapcsolódás az I.4.03. részhez.** A kölcsönös információ inger és válasz kapcsolatát méri.
 
-### 04.15. Az informatika társadalmi vonatkozásai
+### I.4.15. Az informatika társadalmi vonatkozásai
 
 **Kinek segít a rendszer, ki viseli a hibák költségét?**
 
@@ -721,7 +721,7 @@ Egy ilyen vizsgálatnál gyakran elegendő a feladattípus, a helyszín, az idő
 
 **Megoldás.** A csoportban $16/20=80\%$, összesen $94/100=94\%$ az eredmény. A teljes mintában négy, az érintett csoportban húsz százalékpont a javulás. Új résztvevőkkel végzett ismétlés segít megítélni, mennyire általánosítható a változás.
 
-**Kapcsolódás a 04.06. részhez.** A hozzáférhetőségi igényből tesztelhető követelmény készül.
+**Kapcsolódás az I.4.06. részhez.** A hozzáférhetőségi igényből tesztelhető követelmény készül.
 
 ### Összefoglaló műhely · Miért késik a kijelző?
 

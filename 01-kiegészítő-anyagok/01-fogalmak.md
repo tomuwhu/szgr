@@ -1,4 +1,4 @@
-# 01. Fogalmak – információ és kódolás
+# I.1-00. Fogalmak – információ és kódolás
 
 ### <a id="f1"></a>1. Hogyan használd ezt a jegyzetet?
 
@@ -10,18 +10,18 @@ Mit jelent, hogy egy szövegben kevés az új információ, egy mérés sok info
 
 | Alkalmazás | Alapok | Magyarázat | Kiegészítés |
 |---|---|---|---|
-| Fizika | 5–9, 13 | [16–17](#f16) | [01-01](01-01-informacio-es-fizika.md) |
-| Sejtbiológia | 3–7 | [18–19](#f18) | [01-02](01-02-informacio-a-sejtben.md) |
-| Idegtudomány | 4, 9, 13 | [20–21](#f20) | [01-03](01-03-informacio-az-agyban.md) |
-| Neurális hálózatok | 6–7, 10–13 | [22–23](#f22) | [01-04](01-04-informacio-a-neuralis-halozatokban.md) |
-| Kvantuminformatika | 10–11, 15 | [24–26](#f24) | [01-05](01-05-informacio-a-kvantumszamitogepben.md) |
-| Fekete lyukak | 16, 24–25 | [27–28](#f27) | [01-06](01-06-fekete-lyukak-es-informacio.md) |
-| CT | 10–15 | [29–30](#f29) | [01-07](01-07-ct-es-inverz-problemak.md) |
-| JPEG | 10–12, 14–15, 31 | [32](#f32) | [01-08](01-08-jpeg-es-informacio.md) |
-| MP3 | 14–15, 31 | [33](#f33) | [01-09](01-09-mp3-es-informacio.md) |
-| H.264 | 6, 12, 14, 31 | [34](#f34) | [01-10](01-10-h264-es-informacio.md) |
-| ZIP | 5–8, 31 | [35](#f35) | [01-11](01-11-zip-es-informacio.md) |
-| QR-kódok | 2, 11 | [36–37](#f36) | [01-12](01-12-qr-es-hibajavitas.md) |
+| Fizika | 5–9, 13 | [16–17](#f16) | [I.1-01](01-01-informacio-es-fizika.md) |
+| Sejtbiológia | 3–7 | [18–19](#f18) | [I.1-02](01-02-informacio-a-sejtben.md) |
+| Idegtudomány | 4, 9, 13 | [20–21](#f20) | [I.1-03](01-03-informacio-az-agyban.md) |
+| Neurális hálózatok | 6–7, 10–13 | [22–23](#f22) | [I.1-04](01-04-informacio-a-neuralis-halozatokban.md) |
+| Kvantuminformatika | 10–11, 15 | [24–26](#f24) | [I.1-05](01-05-informacio-a-kvantumszamitogepben.md) |
+| Fekete lyukak | 16, 24–25 | [27–28](#f27) | [I.1-06](01-06-fekete-lyukak-es-informacio.md) |
+| CT | 10–15 | [29–30](#f29) | [I.1-07](01-07-ct-es-inverz-problemak.md) |
+| JPEG | 10–12, 14–15, 31 | [32](#f32) | [I.1-08](01-08-jpeg-es-informacio.md) |
+| MP3 | 14–15, 31 | [33](#f33) | [I.1-09](01-09-mp3-es-informacio.md) |
+| H.264 | 6, 12, 14, 31 | [34](#f34) | [I.1-10](01-10-h264-es-informacio.md) |
+| ZIP | 5–8, 31 | [35](#f35) | [I.1-11](01-11-zip-es-informacio.md) |
+| QR-kódok | 2, 11 | [36–37](#f36) | [I.1-12](01-12-qr-es-hibajavitas.md) |
 
 
 A [38–39. oldalon](#f38) feladatok és részletes megoldások találhatók. A 40. oldaltól [betűrendes fogalommutató](#f40) segít a keresésben. A példákhoz az [alapjegyzet](../01-bevezetes.md) és a [programok jegyzéke](README.md) is elérhető.

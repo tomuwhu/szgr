@@ -1,6 +1,6 @@
-# 2. Adatformátumok, kódolás és számábrázolás
+# I.2. Adatformátumok, kódolás és számábrázolás
 
-### <a id="s1"></a>1. Ugyanaz a nyolc bit, három különböző szám
+### <a id="s1"></a>I.2.1. Ugyanaz a nyolc bit, három különböző szám
 
 Egy mérőműszerből a **11111101** bitsorozat érkezik. A kezelő szerint a kijelzőn −3 jelent meg, a fájlt olvasó program mégis 253-at ír ki. Melyikük téved? A kérdést addig nem dönthetjük el, amíg nem ismerjük az adat formátumát.
 
@@ -28,7 +28,7 @@ Az **adatformátum** megmondja, milyen mezőkből áll az adat, melyik hány bit
 
 A [futtatható JavaScript-példatár](02-szamok.cjs) a kódrészleteket a fejezet sorrendjében tartalmazza. A projektmappában a `node 02-szamok.cjs` parancs futtatja őket. Böngészőkonzolban a 3. oldal segédfüggvényeit másold be először. A kódban a tizedesjel pont, a magyar magyarázatban vessző.
 
-### <a id="s2"></a>2. Szöveg, bináris adat és hexadecimális jelölés
+### <a id="s2"></a>I.2.2. Szöveg, bináris adat és hexadecimális jelölés
 
 A 65 számot egy bájtban tárolhatjuk. A „65” szöveg viszont két karakter. UTF-8 kódolással a 6 karakter kódja 54, az 5 karakteré 53. Ha egy távadótól a 65-ös bájt érkezik, ugyanaz a bájt UTF-8 szövegként az A betűt jelenti.
 
@@ -54,7 +54,7 @@ A `TextEncoder` UTF-8 bájtokat állít elő. A `TextDecoder` ezekből szöveget
 
 **Gyakorlati következmény.** Egy fájl több bájtból álló szövegmezőjéhez sokszor bájthosszt kell megadni. A „tű” két UTF-16 kódegységből, de három UTF-8 bájtból áll. Ha kettőt olvasunk, az utolsó karakter közepén állunk meg. A hossz mértékegysége is a formátum része.
 
-### <a id="s3"></a>3. Mit olvasunk ki egy JavaScript-számból?
+### <a id="s3"></a>I.2.3. Mit olvasunk ki egy JavaScript-számból?
 
 A JavaScript két beépített numerikus típusa a `Number` és a `BigInt`. A `42`, a `42.0` és a `0x2A` ugyanaz a Number-érték. A `42n` már BigInt. A Number számolási modellje az IEEE 754 kettős pontosságú bináris formátumára épül. A motor egy kis egészet belsőleg optimalizálva is tárolhat. A nyelv nem enged közvetlenül belenézni egy változó fizikai memóriacímére.
 
@@ -84,7 +84,7 @@ A `tar` a formátumnévben lévő bitszámból kiszámítja a bájtok számát, 
 
 **Három külön művelet.** A `(42).toString(2)` a szám kettes számrendszerbeli szövegét adja. A `setFloat64` a Number értékét nyolc bájtra írja. A `setUint8` egy bájtra alakítja. A `kiir` már a ténylegesen beírt bájtokat formázza. Ezért a vezető nullákat is látjuk.
 
-### <a id="s4"></a>4. Előjel nélküli 8 bites egész – Uint8
+### <a id="s4"></a>I.2.4. Előjel nélküli 8 bites egész – Uint8
 
 Nyolc biten minden pozíción két érték közül választhatunk. Összesen $2^8=256$ mintázatunk van. Az első a nulla, az utolsó $2^8-1=255$. Jobbról balra haladva minden helyi érték kétszerese az előzőnek.
 
@@ -114,7 +114,7 @@ console.log(new Uint8ClampedArray([300, -1, 2.5, 3.5]));
 A képfeldolgozásban használt `Uint8ClampedArray` a tartomány szélére korlátozza az értéket, majd a legközelebbi egészhez kerekít, pontos félúton a pároshoz. Ezért egy túl fényes pixel 255 marad, és nem fordul át sötétbe.
 
 
-### <a id="s5"></a>5. Előjeles 8 bites egész – kettes komplemens
+### <a id="s5"></a>I.2.5. Előjeles 8 bites egész – kettes komplemens
 
 A negatív értékeknek is helyet kell biztosítani ugyanabban a 256 mintázatban. Kettes komplemensnél a legfelső bit helyi értéke $-128$, a többi változatlan. Az előjeles tartomány −128-tól +127-ig terjed.
 
@@ -145,7 +145,7 @@ A két olvasás ugyanazt a bájtot érinti. A bitek megváltoztatása nélkül k
 
 **Miért működik az összeadás?** A −37 kódjához adjuk hozzá 40-et. A $219+40=259$ alsó nyolc bitje a 3-at adja, ami a helyes előjeles eredmény. A 127 és 1 összege viszont kívül esik a tartományon. A tárolt −128 ekkor túlcsordulás eredménye. A −128 ellentettje szintén nem fér el Int8-ban, mert +128-hoz már szélesebb előjeles típus kell.
 
-### <a id="s6"></a>6. 16 és 32 bit – tartomány és előjelkiterjesztés
+### <a id="s6"></a>I.2.6. 16 és 32 bit – tartomány és előjelkiterjesztés
 
 Ha egy mérés értéke 1000, egyetlen bájt kevés. A 16 bites mező két, a 32 bites négy bájtból áll. Az $n$ bites előjel nélküli tartomány $0$ és $2^n-1$, az előjeles $-2^{n-1}$ és $2^{n-1}-1$ között van.
 
@@ -176,7 +176,7 @@ Az 50 000 ugyan elfér Uint16-ban, de az előjeles olvasáskor $50\,000-65\,536=
 
 **MSc-mélyítés.** A negatív $s$ szám $n$ bites előjel nélküli kódja $2^n+s$. Ha $m>n$, akkor az új kódhoz $2^m-2^n$ értéket kell hozzáadni. Ennek pontosan az $n$ és $m-1$ közötti bitjei egyesek. Ez bizonyítja az előjelkiterjesztési szabályt.
 
-### <a id="s7"></a>7. Bájtsorrend és ugyanazon tár többféle olvasata
+### <a id="s7"></a>I.2.7. Bájtsorrend és ugyanazon tár többféle olvasata
 
 A 16 bites 0x1234 értéke $18\cdot256+52=4660$. Ha két egymást követő memóriacímet használunk, melyikre kerüljön a 18-as és melyikre az 52-es bájt?
 
@@ -202,7 +202,7 @@ A `DataView` több-bájtos műveleteinél a `true` jelenti a kis helyi értékű
 
 **Gyakorlati próba.** A 34 12 bájtpár lehet 4660 vagy 13 330 is. A formátum leírása dönti el, melyik helyes. Az előző fejezet ZIP-példájában a fejléc több-bájtos egész mezőit little-endian sorrendben kellett értelmezni. A `Uint16Array` ezzel szemben a futtató rendszer saját bájtsorrendjét követi. Hordozható fájlolvasásnál célszerű a sorrendet kifejezetten megadni.
 
-### <a id="s8"></a>8. Bitek kiválasztása, átírása és eltolása
+### <a id="s8"></a>I.2.8. Bitek kiválasztása, átírása és eltolása
 
 Egy műszer állapotbájtjának 0. bitje az üzemkész állapotot, 1. bitje a hibát, a 2–4. bitek az üzemmódot jelölik. A bitpozíciókat jobbról, nullától számozzuk. Egy **maszk** egyesei megjelölik, mely bitekkel akarunk dolgozni.
 
@@ -231,7 +231,7 @@ A `>>> 2` eltolja a kívánt mezőt a jobb szélre. A 7 kettes alakja 111, így 
 **A JavaScript fontos korlátja.** Number operandusokkal a bitműveletek 32 bites egészekkel dolgoznak. A `>>` előjelet terjeszt ki, a `>>>` balról nullákat ír és előjel nélküli eredményt ad. Az eltolásból az alsó öt bit számít, ezért 32 helyett nulla hellyel történik az utolsó balra tolás. A `^` kizáró vagy, a hatványozás jele `**`. A 64 bites Number-érték nyers bitmintájának vizsgálatához más módszerre lesz szükség.
 
 
-### <a id="s9"></a>9. Fixpontos törtek – a bináris pont helye
+### <a id="s9"></a>I.2.9. Fixpontos törtek – a bináris pont helye
 
 A kettes számrendszerben a ponttól jobbra az első helyi érték $1/2$, a második $1/4$, majd $1/8$ következik. A $13{,}25$ binárisan $1101{,}01_2$, mert $8+4+1+1/4=13{,}25$. Fixpontos ábrázolásnál előre megállapodunk a törtbitek számában. A tárolt egészben a pontnak nincs külön bitje.
 
@@ -262,7 +262,7 @@ A tartomány $[-128,\ 127{,}99609375]$, a lépés $1/256$. A 0,1 értéket itt 2
 
 **Műveletek.** Azonos skálájú kódokat összeadhatunk, ha az eredmény elfér. Szorzáskor a skálatényező is négyzetre emelkedik. Az 1,5 és 2 kódja 384 és 512. Az eredmény kódja $384\cdot512/256=768$, ami 3-at jelent. A köztes szorzatnak több bit kell, mint a végeredménynek.
 
-### <a id="s10"></a>10. IEEE 754 – a 32 bites lebegőpontos szám
+### <a id="s10"></a>I.2.10. IEEE 754 – a 32 bites lebegőpontos szám
 
 A fixpontos ábrázolásnál azonos a szomszédos értékek távolsága. A lebegőpontos formátum egy skálatényezőt is tárol. A tízes tudományos jelölésben $1325=1{,}325\cdot10^3$. A bináris megfelelője a −13,25 példáján
 
@@ -295,7 +295,7 @@ console.log(Math.fround(0.1));         // 0.10000000149011612
 
 A visszaszámítás $-(1+0{,}65625)\cdot8=-13{,}25$. A `getUint32` pontosan ugyanazokat a biteket adta vissza egész számként. A `Math.fround` egy Number értéket a legközelebbi binary32 értékre kerekít, de az eredmény típusa továbbra is Number. A 0,1 példáján látszik, hogy a kisebb tárolási méret a pontosságot is érinti.
 
-### <a id="s11"></a>11. A JavaScript Number 64 bitjének kiolvasása
+### <a id="s11"></a>I.2.11. A JavaScript Number 64 bitjének kiolvasása
 
 A **binary64** formátumban az előjel után 11 kitevőbit és 52 törtbit következik. A normál számoknál a rejtett vezető egyessel 53 értékes bináris számjegyet kapunk. A kitevő eltolása 1023.
 
@@ -327,7 +327,7 @@ console.log(mezo64(0.1).hex); // 3f b9 99 99 99 99 99 9a
 
 **Kísérlet.** A bitnézegetőben írd be az 1-et Float64 formátumban. Kapcsold át a jobb szélső törtbitet. Az érték $1+2^{-52}$ lesz. Ha inkább csak a legfelső bitet váltod át, −1-et kapsz. Az előjel itt másként működik, mint a kettes komplemensnél.
 
-### <a id="s12"></a>12. Nulla, szubnormális szám, végtelen és NaN
+### <a id="s12"></a>I.2.12. Nulla, szubnormális szám, végtelen és NaN
 
 A lebegőpontos kódolásban két kitevőmező különleges jelentésű. A csupa nulla kitevőmező a nullának és a szubnormális számoknak van fenntartva. A csupa egyes kitevőmező a végteleneket és a NaN értékeket jelzi. A táblázat a 64 bites formátumra vonatkozik.
 
@@ -358,7 +358,7 @@ A két nulla számszerű összehasonlításban egyenlő, de az előjel megmaradh
 **Fontos a bitnézegetőben.** Sokféle bitminta jelent NaN-t. Ha egy konkrét NaN-mintát Number-ként kiolvasunk, majd ismét kiírunk, a bitazonosság nem garantált. A nyers bájtokat külön kell megőrizni. A bitnézegető a kézi bitmódosításkor ezért közvetlenül a tárolót változtatja.
 
 
-### <a id="s13"></a>13. Kerekítési hiba és az egész számok pontossági határa
+### <a id="s13"></a>I.2.13. Kerekítési hiba és az egész számok pontossági határa
 
 A tizedes 0,1 bináris alakját ismételt kettővel szorzással kaphatjuk meg. Minden lépésben az egész rész lesz a következő bit, a törtrésszel folytatjuk. A 0,1-ből 0,2, majd 0,4, 0,8, 1,6 és 1,2 lesz. A maradék ismét 0,2, így a sorozat periodikus.
 
@@ -384,7 +384,7 @@ Ezért maga a $2^{53}$ pontos, a nála eggyel nagyobb egész viszont félúton f
 
 **Összehasonlítás.** Mért értékeknél az elfogadható hibát az alkalmazás pontossága alapján válasszuk. A $|a-b|\leq\max(\varepsilon_{\rm abs},\varepsilon_{\rm rel}\max(|a|,|b|))$ feltétel véges számokra a nulla közelében abszolút, nagy értékeknél relatív tűrést is kezel.
 
-### <a id="s14"></a>14. BigInt és a 64 bites egészek
+### <a id="s14"></a>I.2.14. BigInt és a 64 bites egészek
 
 Egy adatbázis azonosítója 9007199254740993. Ha a program először Number-ként olvassa be, az eggyel kisebb értéket kapja. Az utólagos típusváltás már nem tudja kitalálni az elveszett bitet. A BigInt literál vagy a tizedes szövegből közvetlenül felépített BigInt megőrzi az egész értéket.
 
@@ -413,7 +413,7 @@ A `BigInt` egész aritmetikát biztosít, a méretet a megvalósítás és az er
 
 **Típuskeverés.** Az `id + 1` kivételt vált ki. Helyesen `id + 1n`. A BigInt osztása nulla felé csonkít. A negatív BigInt `toString(2)` eredménye előjeles szöveg, például −3 esetén `-11`. Kettes komplemenshez előbb válasszunk szélességet. A `BigInt.asUintN` pontosan ezt teszi.
 
-### <a id="s15"></a>15. Nagy egészek bájtonkénti tárolása
+### <a id="s15"></a>I.2.15. Nagy egészek bájtonkénti tárolása
 
 Mekkora tárterület kell a $2^{100}+3$ számhoz? A legmagasabb egyes a 100. helyen van, a számozás nullánál kezdődik, tehát 101 bitre van szükségünk. Nyolccal osztva és felfelé kerekítve 13 bájtot kapunk. A legelső bájt három kihasználatlan felső bitje nulla.
 
@@ -446,7 +446,7 @@ A `255n` maszk az alsó nyolc bitet emeli ki. Minden lépésben 256-tal osztjuk 
 
 **Negatív nagy egészek.** Előjeles átvitelhez külön előjelmezőt vagy megállapodás szerinti kettes komplemenst használhatunk. A +128 minimális előjel nélküli alakja 80, előjeles kettes komplemensben viszont 00 80 kell, különben −128-nak látszana. Egymás után tárolt változó hosszúságú számoknál a bájthosszt vagy a határjelölést is közölni kell.
 
-### <a id="s16"></a>16. Összetett adatformátum – egy mérési rekord
+### <a id="s16"></a>I.2.16. Összetett adatformátum – egy mérési rekord
 
 A bevezető fejezet hűtőjének méréseit bináris rekordokban tároljuk. Az azonosító előjel nélküli 16 bites egész, a hőmérséklet előjeles, nyolc törtbites fixpontos szám. Az időt az indulás óta eltelt másodpercekben tároljuk. A példában a több-bájtos mezők little-endian sorrendűek.
 
@@ -482,7 +482,7 @@ A `DataView` tetszőleges bájteltolást megenged, ha az egész mező belefér a
 **Hibakeresés.** Ha a hőmérsékletet előjel nélkül olvassuk, 242,75 °C-ot kapunk. Ha a helyes Int16 típussal, de fordított sorrendben, akkor a kód 0xC0F2, az érték −63,0546875 °C. Mindkét hiba formailag értelmes számot eredményez. Ezért különösen fontos a mezőleírás és az ismert bájtsorozattal végzett teszt.
 
 
-### <a id="s17"></a>17. Önellenőrzés és megoldások
+### <a id="s17"></a>I.2.17. Önellenőrzés és megoldások
 
 **1. Egy bájt, két olvasat.** A tárolt minta 10010110. Mennyi Uint8 és Int8 formátumban? Melyik egyetlen bitet változtatnád meg ahhoz, hogy az előjel nélküli érték 22 legyen?
 
@@ -509,7 +509,7 @@ A `DataView` tetszőleges bájteltolást megenged, ha az egész mező belefér a
 
 **Kutatási kiegészítések**
 
-- [02-01. Egzakt összegzés](02-kiegészítő-anyagok/02-01-egzakt-osszegzes.md) · [PDF](02-kiegészítő-anyagok/02-01-egzakt-osszegzes.pdf) · [JavaScript](02-kiegészítő-anyagok/02-01-egzakt-osszegzes.cjs)
-- [02-02. Egy teljes összeadó, két számértelmezés](02-kiegészítő-anyagok/02-02-osszeado.md) · [PDF](02-kiegészítő-anyagok/02-02-osszeado.pdf) · [Bitlabor](02-kiegészítő-anyagok/02-02-osszeado.html) · [Ellenőrzés](02-kiegészítő-anyagok/02-02-ellenorzes.cjs)
+- [I.2-01. Egzakt összegzés](02-kiegészítő-anyagok/02-01-egzakt-osszegzes.md) · [PDF](02-kiegészítő-anyagok/02-01-egzakt-osszegzes.pdf) · [JavaScript](02-kiegészítő-anyagok/02-01-egzakt-osszegzes.cjs)
+- [I.2-02. Egy teljes összeadó, két számértelmezés](02-kiegészítő-anyagok/02-02-osszeado.md) · [PDF](02-kiegészítő-anyagok/02-02-osszeado.pdf) · [Bitlabor](02-kiegészítő-anyagok/02-02-osszeado.html) · [Ellenőrzés](02-kiegészítő-anyagok/02-02-ellenorzes.cjs)
 
 

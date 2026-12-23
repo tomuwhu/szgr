@@ -1,6 +1,6 @@
-# 17. A hang digitalizálása és a hangformátumok
+# III.3. A hang digitalizálása és a hangformátumok
 
-### 17.1. A levegő rezgésétől a számsorozatig
+### III.3.1. A levegő rezgésétől a számsorozatig
 
 Egy nyolc másodperces [dallam WAV-fájlja](17-mintak/dallam.wav) 705 644 bájtot foglal. A [FLAC-változat](17-mintak/dallam.flac) ennek kevesebb mint a negyede, mégis mind a 352 800 mintát pontosan visszaadja. Az [MP3-változat](17-mintak/dallam.mp3) még kisebb, de a visszaállított minták többsége eltér az eredetitől. Mit mérünk ezekkel a számokkal, és mit hallunk a különbségekből?
 
@@ -18,7 +18,7 @@ A mintavételezés és a kvantálás két külön döntés. Az egyik azt határo
 
 A fejezet dallamát közvetlenül számokból állítottuk elő. Ezzel kizártuk a mikrofon és a környezet zaját, így a tárolás hatását ugyanazon a kiinduló jelen vizsgálhatjuk.
 
-### 17.2. Frekvencia, amplitúdó és hangszín
+### III.3.2. Frekvencia, amplitúdó és hangszín
 
 Egy hangvilla közel szinuszos rezgést hoz létre. A legegyszerűbb modellben a jel értékét három adat határozza meg. Az amplitúdó a kitérés nagyságát, a frekvencia a másodpercenkénti periódusok számát, a kezdőfázis a rezgés kiinduló állapotát adja meg.
 
@@ -43,7 +43,7 @@ A 440 és a 880 Hz-es zenei hang között egy oktáv a különbség. Ha viszont 
 
 A mellékelt dallam minden hangjához nyolc harmonikust adtunk össze. A magasabb összetevők gyorsabban csengenek le, ezért egy hangon belül is változik a hangszín. Ezt a változást a felvétel időben egymást követő mintái együtt őrzik meg. Egyetlen mintából még a hangmagasság sem állapítható meg.
 
-### 17.3. Mintavételezés az időtengely mentén
+### III.3.3. Mintavételezés az időtengely mentén
 
 A mintavételi frekvencia azt adja meg, hogy csatornánként másodpercenként hány értéket rögzítünk. Egyenletes mintavételezésnél a szomszédos mérések között azonos idő telik el. Ha a mintavételi frekvencia `fₛ`, a mintaköz ennek reciproka.
 
@@ -68,7 +68,7 @@ A szögletes zárójelben szereplő egész szám a minta sorszáma. Az első min
 
 A 8. minta már a következő periódus kezdete. Ha a lejátszó ugyanezt a számsort 16 000 Hz-es ütemben olvassa ki, a nyolc mintaköz feleannyi idő alatt telik el. A hang egy oktávval magasabban és kétszeres sebességgel szólal meg.
 
-### 17.4. A mintavételi tétel és az aliasing
+### III.3.4. A mintavételi tétel és az aliasing
 
 Egy sávkorlátozott jel ideális körülmények között pontosan visszaállítható az egyenletes mintáiból, ha a mintavételi frekvencia nagyobb a jel legmagasabb frekvenciájának kétszeresénél.
 
@@ -86,7 +86,7 @@ Ezt a jelenséget **frekvenciavisszahajlásnak** (*aliasing*) nevezzük. A 7000 
 
 Ezért a mintavétel előtt korlátozzuk a jel sávszélességét. A 44,1 kHz-es rendszerben a Nyquist-frekvencia 22,05 kHz. Ha 20 kHz-ig szeretnénk megőrizni a hangot, a szűrőnek marad átmeneti tartománya. Alacsonyabb mintavételi frekvenciára alakításkor az új határhoz igazodó szűrésre is szükség van.
 
-### 17.5. Kvantálás az amplitúdótengely mentén
+### III.3.5. Kvantálás az amplitúdótengely mentén
 
 Egy mintavételi időpontban a jel értéke például 0,61. Ha a szomszédos ábrázolható szintek 0,50 és 0,75, akkor a legközelebbi érték 0,50. A tárolt és az eredeti érték különbsége −0,11. Ez a **kvantálási hiba**.
 
@@ -109,7 +109,7 @@ A görbe amplitúdója 0,8. A 3 bites ábrázolás nyolc szintje −1, −0,75, 
 
 Minden további bit felezi a lépésközt. Legközelebbi értékre kerekítve, túlvezérlés nélkül a hiba nagysága legfeljebb fél lépés. A mintavételi frekvencia növelése önmagában nem felezi meg ezt a hibahatárt.
 
-### 17.6. Bitmélység, zaj és túlvezérlés
+### III.3.6. Bitmélység, zaj és túlvezérlés
 
 A kvantálási hiba a halk lecsengéseknél különösen feltűnő lehet. Ha a jel amplitúdója már a lépésköz felét sem éri el, egyszerű kerekítéssel minden minta nullává válhat. A finom átmenet helyén hirtelen csendet kapunk.
 
@@ -130,9 +130,9 @@ Ez 16 biten körülbelül 98 dB. A mikrofon, az elektronika és a környezet zaj
 
 **Túlvezérléskor** a jel kilép az ábrázolható tartományból. A határolás (*clipping*) az eltérő csúcsértékeket ugyanarra a szélső szintre vágja. Utólag hiába halkítjuk le a felvételt, a levágott csúcsok eredeti alakja ismeretlen marad.
 
-### 17.7. PCM, csatornák és adatsebesség
+### III.3.7. PCM, csatornák és adatsebesség
 
-A lineáris **PCM** (*Pulse Code Modulation*, impulzuskód-moduláció) a minták egyenletesen kvantált értékeit számsorozatként tárolja. A 16 bites előjeles PCM a 02. fejezetben megismert kettes komplemenst használja. A lehetséges egész értékek −32 768-tól 32 767-ig terjednek.
+A lineáris **PCM** (*Pulse Code Modulation*, impulzuskód-moduláció) a minták egyenletesen kvantált értékeit számsorozatként tárolja. A 16 bites előjeles PCM az I.2. fejezetben megismert kettes komplemenst használja. A lehetséges egész értékek −32 768-tól 32 767-ig terjednek.
 
 A kis bájtsorrendű 16 bites PCM-ben a +1000 érték hexadecimálisan `03E8`, így a fájlban `E8 03` áll. A −1000 kódja `FC18`, a bájtok sorrendje `18 FC`. Sztereó felvételnél egy időponthoz tartozó bal és jobb minta együtt egy **mintakeret**.
 
@@ -157,7 +157,7 @@ $$
 
 A táblázatban 1 kbit/s = 1000 bit/s. A sztereó példában a két csatorna kétszeres adatsebességet igényel, miközben az egyes csatornák mintái között ugyanannyi idő telik el, mint monóban.
 
-### 17.8. WAV – mit mond el a fájl fejléce?
+### III.3.8. WAV – mit mond el a fájl fejléce?
 
 A **WAV** vagy WAVE konténerformátum. Megadja, hogyan helyezkedjenek el a hang tulajdonságait leíró és a tényleges hangadatokat tároló blokkok. Leggyakoribb tartalma a lineáris PCM, de más kódolású hangot is hordozhat.
 
@@ -185,7 +185,7 @@ A 24. pozíciótól álló `44 AC 00 00` kis bájtsorrendben a `0000AC44` számo
 
 Ebben a fájlban a hang a 44. bájtpozíción kezdődik. Más WAV-fájlban további leíró blokkok is lehetnek, ezért egy általános olvasó a blokkazonosítókat és a hozzájuk tartozó hosszmezőket követi.
 
-### 17.9. FLAC és MP3 – mi marad meg a tömörítés után?
+### III.3.9. FLAC és MP3 – mi marad meg a tömörítés után?
 
 A **FLAC** veszteségmentesen tömöríti a PCM-hangot. Az egymást követő minták gyakran összefüggenek. Ha a következő érték jól becsülhető, elég a becsléshez szükséges adatokat és az előrejelzési hibát tárolni.
 
@@ -202,9 +202,9 @@ Az **MP3** veszteséges eljárás. A kódoló rövid időszakaszokon vizsgálja 
 
 Az így kapott kvantált értékek Huffman-kódolása már veszteségmentes lépés. A korábban elhagyott részleteket azonban a dekóder ebből nem tudja visszaállítani. Az MP3 WAV-ba mentése ezért növeli a fájlméretet, miközben az eredeti minták továbbra sem állnak rendelkezésre.
 
-**Kapcsolódó kiegészítő anyag** – [01-09. Hangtömörítés és információ – MP3](01-kiegészítő-anyagok/01-09-mp3-es-informacio.md) · [PDF](01-kiegészítő-anyagok/01-09-mp3-es-informacio.pdf) · [JavaScript-példa](01-kiegészítő-anyagok/01-09-mp3-demo.cjs). Az 5–7. rész az elfedéstől a kvantáláson át a tényleges MP3-kódszavakig követi a feldolgozást.
+**Kapcsolódó kiegészítő anyag** – [I.1-09. Hangtömörítés és információ – MP3](01-kiegészítő-anyagok/01-09-mp3-es-informacio.md) · [PDF](01-kiegészítő-anyagok/01-09-mp3-es-informacio.pdf) · [JavaScript-példa](01-kiegészítő-anyagok/01-09-mp3-demo.cjs). Az 5–7. rész az elfedéstől a kvantáláson át a tényleges MP3-kódszavakig követi a feldolgozást.
 
-### 17.10. Hangformátumok és felhasználási területeik
+### III.3.10. Hangformátumok és felhasználási területeik
 
 A **kodek** határozza meg, hogyan kódoljuk és állítjuk vissza a hangot. A **konténer** a kódolt adatok, időzítési információk és leíró adatok elrendezését szabályozza. A kettő közötti különbség különösen akkor fontos, amikor egy lejátszó megnyit egy fájlt, de a hangját nem tudja dekódolni.
 
@@ -224,7 +224,7 @@ Az `.m4a` kiterjesztés mögött egyaránt lehet AAC és ALAC hang. Az Ogg szint
 
 Egy háromperces, átlagosan 128 kbit/s-os hanganyag adatmérete körülbelül 128 000 · 180 / 8 = 2 880 000 bájt. A bitráta önmagában nem minőségi osztályzat. A kodek, a csatornák száma és a felvétel tartalma is befolyásolja az eredményt.
 
-### 17.11. Négy hangfájl összehasonlítása
+### III.3.11. Négy hangfájl összehasonlítása
 
 A mellékelt dallam tizenhat fél másodperces hangból áll. A négy fájlt visszafejtettük 44 100 Hz-es, 16 bites, monó PCM-re. A táblázat utolsó oszlopa azt mutatja, hány időpontban tért el a visszakapott egész szám a kiinduló WAV megfelelő mintájától.
 
@@ -241,4 +241,4 @@ A mellékelt dallam tizenhat fél másodperces hangból áll. A négy fájlt vis
 
 Lejátszáskor a dekóder mintákat állít elő, a digitális–analóg átalakító és a rekonstrukciós szűrő folytonos villamos jelet hoz létre, a hangszóró pedig ismét nyomásváltozásokat kelt. Az eredményben így a teljes folyamat döntései hallhatók a sávkorlátozástól a kvantáláson át a választott tömörítésig.
 
-[16. Formázott szöveg](16-formazott-szoveg.md) · [Tartalomjegyzék](jegyzet.md) · [01-09. Az MP3 elmélete](01-kiegészítő-anyagok/01-09-mp3-es-informacio.md) · [18. A videó digitalizálása](18-video.md)
+[III.2. Formázott szöveg](16-formazott-szoveg.md) · [Tartalomjegyzék](jegyzet.md) · [I.1-09. Az MP3 elmélete](01-kiegészítő-anyagok/01-09-mp3-es-informacio.md) · [III.4. A videó digitalizálása](18-video.md)

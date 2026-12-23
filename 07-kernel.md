@@ -1,6 +1,6 @@
-# 07. Az operációs rendszer architektúrája, kernel és rendszerhívások
+# II.2. Az operációs rendszer architektúrája, kernel és rendszerhívások
 
-### 7.1. Négy bájt útja
+### II.2.1. Négy bájt útja
 
 Egy szerkesztő megnyitotta a `menetrend.txt` fájlt. Az első sor eleje `12A;07:45`. A program négy bájtot kér, hogy kiolvassa az első mezőt a pontosvesszővel együtt. Az első négy karakter ASCII-kódolásban valóban négy bájt.
 
@@ -21,9 +21,9 @@ A két sorban szereplő `fd` egy korábban megnyitott fájl leírója. A `buf` a
 
 **Előzetes kérdés.** Ha az adat már a memóriában van, kell-e még rendszerhívás? A szokásos Linux `read` hívásnál igen. A kernel a gyorsítótárból is kiszolgálhatja a kérést. Ha azonban az alkalmazás saját könyvtári pufferében is megvan a négy bájt, egy magasabb szintű olvasás akár teljesen felhasználói módban elvégezhető.
 
-[Interaktív labor](07-labor.html) · [Futtatható Node.js-példa](07-olvasas.cjs) · [06. fejezet](06-operacios-rendszerek.md)
+[Interaktív labor](07-labor.html) · [Futtatható Node.js-példa](07-olvasas.cjs) · [II.1. fejezet](06-operacios-rendszerek.md)
 
-### 7.2. A rendszermag felépítése
+### II.2.2. A rendszermag felépítése
 
 A **kernel** az operációs rendszer központi, kiemelt jogosultságokkal működő része. Egyik feladata a közösen használt erőforrások felügyelete. Másik feladata olyan műveletek biztosítása, amelyekkel a programok a saját jogosultságaik keretei között használhatják ezeket az erőforrásokat.
 
@@ -42,7 +42,7 @@ Egy általános célú rendszerben a következő feladatköröket különíthetj
 
 A kernel kódja több helyzetben futhat. Egy rendszerhíváskor a hívó szál nevében dolgozhat. Eszközeseménykor megszakításkezelő futhat. Későbbre halasztott feladatokat külön kernelszálak is végezhetnek. Ezért félrevezető volna a kernelt egyetlen, időnként sorra kerülő alkalmazásként elképzelni.
 
-### 7.3. A védelmi határ átlépése
+### II.2.3. A védelmi határ átlépése
 
 Tegyük fel, hogy a szerkesztő címként véletlenül egy másik folyamatban érvényes számot ad át. A szám önmagában nem jogosít fel idegen memória írására. Az aktuális címtér, a lapok hozzáférési engedélyei és a kernel ellenőrzései együtt határozzák meg, használható-e a célterület.
 
@@ -61,7 +61,7 @@ Tegyük fel, hogy a szerkesztő címként véletlenül egy másik folyamatban é
 
 [Microsoft – User Mode and Kernel Mode](https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode)
 
-### 7.4. Monolitikus, moduláris és mikrokerneles felépítés
+### II.2.4. Monolitikus, moduláris és mikrokerneles felépítés
 
 Egy fájl olvasásához fájlrendszeri kód szükséges. Hol fusson ez a kód? A válasz meghatározza, hogy a kérés továbbításához elegendő-e egy belső függvényhívás, vagy elkülönített szolgáltatást kell megszólítani.
 
@@ -79,7 +79,7 @@ Egy fájl olvasásához fájlrendszeri kód szükséges. Hol fusson ez a kód? A
 
 **2. kísérlet.** A [laborban](07-labor.html#ipc) hasonlítsd össze mindkét útvonalat bekapcsolt szolgáltatáshibával is. A lépések száma szemléltető adat. A tényleges sebességhez mérésekre lenne szükség.
 
-### 7.5. Három rendszer, három szervezési példa
+### II.2.5. Három rendszer, három szervezési példa
 
 **Linux.** A virtuális fájlrendszer, a VFS közös műveleti felületet nyújt a különböző fájlrendszerekhez. Egy program ugyanazzal a `read` függvénnyel olvashat különböző háttértárolókon lévő fájlokból. A konkrét megvalósítást az adott megnyitott objektumhoz tartozó műveletek határozzák meg.
 
@@ -93,7 +93,7 @@ A **hibrid kernel** elnevezést többféle eredetű szervezési megoldás együt
 
 [Linux VFS](https://docs.kernel.org/filesystems/vfs.html) · [Windows kernelmódú összetevők](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/overview-of-windows-components) · [Apple XNU](https://github.com/apple-oss-distributions/xnu) · [QNX mikrokernel](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_SERVICES.html)
 
-### 7.6. API, ABI és a rendszerhívás gépi szintje
+### II.2.6. API, ABI és a rendszerhívás gépi szintje
 
 Az **API** a programozó számára látható műveleteket és használatuk szabályait adja meg. Az **ABI** a lefordított kód együttműködésének gépi szintű megállapodásait rögzíti. Ide tartozhat a paraméterek helye, az adatok mérete és a visszatérési érték átadása.
 
@@ -122,7 +122,7 @@ A JavaScript `fetch` művelete magasabb szintű API. Egyetlen hívásához több
 
 [Linux – syscall(2), architektúránkénti megállapodások](https://man7.org/linux/man-pages/man2/syscall.2.html)
 
-### 7.7. Rendszerhívás, kivétel és megszakítás
+### II.2.7. Rendszerhívás, kivétel és megszakítás
 
 A processzor többféle esemény miatt kerülhet a rendszermag kódjába. A különbség megértéséhez azt kell megvizsgálnunk, mi indította el az eseményt, és az éppen végrehajtott utasításhoz kötődik-e.
 
@@ -140,7 +140,7 @@ A kategóriák gépi megvalósítása összefügghet. Egyes architektúrákon a 
 
 A befejezés után A ismét futásra kész lehet. Az, hogy mikor kapja meg ténylegesen a processzort, már az ütemező döntése. A laborban erre külön lépés szolgál.
 
-### 7.8. A fájlleíró mögötti objektumok
+### II.2.8. A fájlleíró mögötti objektumok
 
 A Unix-szerű rendszerekben a **fájlleíró** egy folyamatban értelmezett kis nemnegatív egész. Egy másik folyamatban ugyanaz a szám egészen másik objektumot jelölhet. A 0, 1 és 2 leíró szokásosan a szabványos bemenet, kimenet és hibakimenet.
 
@@ -161,7 +161,7 @@ A `dup` új leírót hoz létre ugyanarra a megnyitott fájlleírásra. Ezért a
 
 [Linux – dup(2)](https://man7.org/linux/man-pages/man2/dup.2.html)
 
-### 7.9. Az olvasás sikeres, rövid vagy hibás eredménye
+### II.2.9. Az olvasás sikeres, rövid vagy hibás eredménye
 
 A `read` harmadik argumentuma felső korlát. Ha négy bájtot kértünk, a kétbájtos válasz is lehet sikeres. A fájl utolsó két karakterénél pontosan ezt láttuk a laborban.
 
@@ -200,7 +200,7 @@ Az `EINTR` esetében a műveletet jel szakította meg adatátadás előtt, ezér
 
 [Linux – read(2)](https://man7.org/linux/man-pages/man2/read.2.html)
 
-### 7.10. Folyamatközi kommunikáció és várakozás
+### II.2.10. Folyamatközi kommunikáció és várakozás
 
 Az **IPC** (interprocess communication) külön folyamatok együttműködését teszi lehetővé. Ha az egyik folyamatban egy puffer címe 4096, ebből még nem derül ki, mit látna ugyanazon a virtuális címen a másik folyamat.
 
@@ -217,9 +217,9 @@ A megosztott memória csökkentheti a másolások számát. A két félnek viszo
 
 **Nem blokkoló olvasás.** Ha az író még létezik, de adat most nincs, a hívó például `EAGAIN` jelzést kaphat. Ez különbözik a fájlvégtől. A program más munkát végezhet vagy értesítést várhat.
 
-**Kapcsolat a 04-06. résszel.** A JavaScript Promise segítségével későbbi eredményt kezelünk. A futtatókörnyezet ezt eseményértesítéssel vagy háttérben dolgozó szállal is megvalósíthatja. Az alkalmazás szintjén látott aszinkron viselkedésből nem olvasható ki közvetlenül a kernel működése.
+**Kapcsolat az I.4-06. résszel.** A JavaScript Promise segítségével későbbi eredményt kezelünk. A futtatókörnyezet ezt eseményértesítéssel vagy háttérben dolgozó szállal is megvalósíthatja. Az alkalmazás szintjén látott aszinkron viselkedésből nem olvasható ki közvetlenül a kernel működése.
 
-### 7.11. Futtatható olvasási példa Windows, Linux és macOS alatt
+### II.2.11. Futtatható olvasási példa Windows, Linux és macOS alatt
 
 A [07-olvasas.cjs](07-olvasas.cjs) program Node.js alatt fut. Saját forrásfájlját nyitja meg csak olvasásra. A projektmappában a `node 07-olvasas.cjs` parancs indítja. A böngésző konzoljában a Node.js fájlkezelési modulja nem áll rendelkezésre.
 
@@ -252,7 +252,7 @@ A `finally` blokk hiba esetén is megkísérli a lezárást. A példa eleje ASCI
 
 [Node.js fájlkezelés](https://nodejs.org/api/fs.html) · [Windows ReadFile](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-readfile)
 
-### 7.12. A rendszerhívások költsége és a pufferelés
+### II.2.12. A rendszerhívások költsége és a pufferelés
 
 Tegyük fel, hogy 4096 bájt olvasható adatunk van, és a fájlméretet előre ismerjük. Minden hívásnak van egy állandó költsége, ezenfelül a másolt bájtokért is fizetünk. A modellben nincs eszközvárakozás, és a fájl végéig minden kérés teljesül.
 
@@ -267,10 +267,10 @@ $$H=\left\lceil\frac{N}{b}\right\rceil,\qquad T=Hc+Nd.$$
 | 256 bájt | 16 | 4 416 |
 | 4096 bájt | 1 | 4 116 |
 
-**4. kísérlet.** A [laborban](07-labor.html#cost) válassz 1000 bájtot és 256 bájtos puffert. Három teljes blokk után $1000-768=232$ bájt marad. Négy adatot adó hívással a költség 1080 egység. Ha a 7.9. alfejezet ciklusához hasonlóan külön olvasással keressük a fájl végét, egy további hívást is számolnunk kell.
+**4. kísérlet.** A [laborban](07-labor.html#cost) válassz 1000 bájtot és 256 bájtos puffert. Három teljes blokk után $1000-768=232$ bájt marad. Négy adatot adó hívással a költség 1080 egység. Ha a II.2.9. alfejezet ciklusához hasonlóan külön olvasással keressük a fájl végét, egy további hívást is számolnunk kell.
 
 **Miért ne használjunk mindig óriási puffert?** Sok párhuzamos kérésnél a memóriaköltségek összeadódnak. Egy interaktív alkalmazás válaszidejét ronthatja, ha túl sokáig vár az adatok összegyűjtésére. A táblázat egyetlen költségmodellt mutat.
 
 **Zárófeladat.** Ha egy program 4096 bájtot olvas egyetlen hívással, hány fizikai lemezművelet történt? Az adatokból nem dönthető el. Gyorsítótár-találatnál akár nulla, máskor több művelet is szükséges lehet.
 
-[Labor](07-labor.html) · [08. Grafikus felhasználói felületek](08-gui.md) · [Tartalomjegyzék](jegyzet.md)
+[Labor](07-labor.html) · [II.3. Grafikus felhasználói felületek](08-gui.md) · [Tartalomjegyzék](jegyzet.md)

@@ -1,4 +1,4 @@
-# 04-01. Elméleti informatika
+# I.4-01. Elméleti informatika
 
 ### 1. Két jegy, két áthaladás, két szabály
 
@@ -19,7 +19,7 @@ Az elméleti informatika három egymásra épülő kérdést tesz fel. Hogyan í
 
 **Első kísérlet.** Az [interaktív laborban](04-01-labor.html) válaszd a 2. kísérletet, majd a `jjaa` szót. Két lépés után állj meg. Ismételd meg a 3. kísérlettel. Figyeld meg, mit őrzött meg a két gép ugyanabból az előtagból.
 
-[Vissza a 04. fejezethez](../04-teruletek.md) · [Labor](04-01-labor.html)
+[Vissza az I.4. fejezethez](../04-teruletek.md) · [Labor](04-01-labor.html)
 
 ### 2. Ábécé, szó, nyelv és műveletek
 

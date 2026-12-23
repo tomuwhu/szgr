@@ -1,6 +1,6 @@
-# 18. A videó digitalizálása, formátumok és kodekek
+# III.4. A videó digitalizálása, formátumok és kodekek
 
-### 18.1. Mit rögzítünk egy mozgó jelenetből?
+### III.4.1. Mit rögzítünk egy mozgó jelenetből?
 
 A [négy másodperces jelenetben](18-mintak/vonat-30.mp4) a vonat jobbra halad, a szélmalom forog, a hegyek mozdulatlanok. A filmet megállítva egyetlen állóképet látunk. A mozgásról akkor kapunk információt, amikor összehasonlítjuk az egymást követő képeket, és azt is tudjuk, mennyi idő telt el közöttük.
 
@@ -14,7 +14,7 @@ A [hang digitalizálásánál](17-hang.md) időpontok sorozatában rögzítettü
 
 A mellékelt animációt számítógéppel rajzoltuk. Pontosan ismerjük a vonat sebességét, így külön mérhető, mit változtat a térbeli felbontás és mit a képkockasebesség. A hat videó szándékosan néma, hogy a fájlméretek összevetését hangsáv se befolyásolja.
 
-### 18.2. A kamera és a térbeli felbontás
+### III.4.2. A kamera és a térbeli felbontás
 
 A kamera objektívje az érzékelőre vetíti a jelenet képét. Az érzékelő fényérzékeny elemei az expozíció ideje alatt töltést gyűjtenek. A kiolvasás és az analóg–digitális átalakítás után a képfeldolgozó többek között korrigálhatja a fehéregyensúlyt, csökkentheti a zajt és átméretezheti a képet.
 
@@ -35,7 +35,7 @@ Ha a szélességet és a magasságot is megkétszerezzük, négyszer annyi képp
 
 A nagyobb képrács több részlet rögzítésére ad lehetőséget. Egy életlenül felvett felirat betűit azonban önmagában a képpontok számának növelése nem teszi olvashatóvá.
 
-### 18.3. Képarány, átméretezés és térbeli hibák
+### III.4.3. Képarány, átméretezés és térbeli hibák
 
 Négyzetes képpontok esetén a képarány a szélesség és a magasság hányadosa. A 960 × 540 és a 480 × 270 képpontból álló minta egyaránt 16∶9 arányú. A vonat mindkettőben ugyanolyan arányban tölti ki a képet.
 
@@ -53,7 +53,7 @@ Régebbi videóknál a képpontok megjelenítési aránya eltérhet az 1∶1-tő
 
 A [960 × 540-es](18-mintak/vonat-30.mp4) és a [480 × 270-es változatot](18-mintak/vonat-kicsi.mp4) azonos ablakméretben összevetve a léceken és a vonat ablakain látható legjobban a különbség. A felnagyítás új képpontokat számol, de az eredeti mérés elveszett részletei nem állíthatók vissza egyértelműen.
 
-### 18.4. Képkockasebesség és mozgás
+### III.4.4. Képkockasebesség és mozgás
 
 A képkockasebesség mértékegysége az fps (*frames per second*). Állandó ütemű videónál a szomszédos képkockák megjelenítésének kezdete között eltelt idő a képkockasebesség reciproka. Ha a tárgy képi sebessége v képpont másodpercenként, akkor az egy képkockaközre eső elmozdulás is kiszámítható.
 
@@ -76,7 +76,7 @@ A [10 fps-es változat](18-mintak/vonat-10.mp4) a [30 fps-es felvétel](18-minta
 
 Ha mind a 120 eredeti képet megtartanánk, és másodpercenként csak tízet mutatnánk meg, 12 másodperces lassított felvétel készülne. A képek ritkítása és a lejátszási idő megváltoztatása tehát két külön művelet.
 
-### 18.5. Expozíció, időbeli aliasing és képfrissítés
+### III.4.5. Expozíció, időbeli aliasing és képfrissítés
 
 **Az expozíciós idő** azt jelzi, mennyi ideig gyűjt fényt az érzékelő egy képhez vagy egy képsorhoz. A 30 fps ütem 33,33 ms-os képkockaközt jelent, de ezen belül az expozíció tarthat például 1/60 vagy 1/240 másodpercig is.
 
@@ -94,7 +94,7 @@ A váltott soros felvétel két egymást követő félképe más időpontot ábr
 
 Egy 60 Hz-es kijelző minden 30 fps-es képet kétszer mutathat. Ettől a felvételben továbbra is csak 30 különböző mozgásállapot áll rendelkezésre másodpercenként.
 
-### 18.6. Színek, bitmélység és színmintavételezés
+### III.4.6. Színek, bitmélység és színmintavételezés
 
 Az RGB-ábrázolásban a vörös, zöld és kék összetevő együtt adja a képpont színét. Összetevőnként 8 bit esetén egy csatorna 256 értéket vehet fel. A három csatorna együtt 24 bitet, vagyis 3 bájtot igényel képpontonként.
 
@@ -112,7 +112,7 @@ A 4:2:0 formában négy képpontra hat minta jut. Nyolcbites összetevőkkel ez 
 
 A 10 bites ábrázolás összetevőnként 1024 kódértéket kínál. A több fokozat csökkentheti az égbolt sávosodását. A HDR megjelenítéshez a bitmélységen túl a fényesség kódolását és a színek értelmezését is ismerni kell.
 
-### 18.7. Mennyi helyet igényel a nyers videó?
+### III.4.7. Mennyi helyet igényel a nyers videó?
 
 Vegyünk egy 1920 × 1080 képpontos, 30 fps-es felvételt. Jelölje W a szélességet, H a magasságot, b a képpontonkénti átlagos bitszámot, f a képkockasebességet. Kitöltés, hang és fájlfejlécek nélkül a nyers adatsebesség bit/s-ban, illetve a t másodperces felvétel mérete bájtban
 
@@ -132,7 +132,7 @@ Itt 1 GB egymilliárd bájt. A 4K UHD felbontásra és 60 fps-re váltás a kép
 
 **A vonatos jelenet mérlege.** A 960 × 540 képpontos, 8 bites 4:2:0 videó egyetlen nyers képe 777 600 bájt. A 120 képkocka 93 312 000 bájt lenne. A mellékelt H.264-es MP4 mindössze 286 961 bájt. A nagy különbséghez hozzájárul, hogy a háttér állandó, a színes felületek nagy része egységes, a vonat mozgása pedig jól előre jelezhető. Egy zajos, kézből felvett erdei jelenetnél más eredmény várható.
 
-### 18.8. Képen belüli és képek közötti tömörítés
+### III.4.8. Képen belüli és képek közötti tömörítés
 
 A szélmalom mögötti égbolton a szomszédos képpontok hasonló színűek. Ez **térbeli redundancia**. A hegyek a következő képen is ugyanott maradnak. Ez **időbeli redundancia**. A kétféle szabályosság más-más becslést tesz lehetővé.
 
@@ -152,9 +152,9 @@ Az első összefüggés a kódolóban képzett különbség, a második a dekód
 | P | Korábban dekódolt referenciaképek alapján is becsülhetők a blokkjai. |
 | B | Két referencialista használható, akár időben később megjelenő képpel is. |
 
-A P- és B-képek egyes részei önállóan is kódolhatók. A mozgásbecslést és a maradék számítását a [01-10. Videótömörítés és információ – H.264](01-kiegészítő-anyagok/01-10-h264-es-informacio.md) kiegészítő 3–5. része vezeti le egy 16 × 16-os blokkon.
+A P- és B-képek egyes részei önállóan is kódolhatók. A mozgásbecslést és a maradék számítását az [I.1-10. Videótömörítés és információ – H.264](01-kiegészítő-anyagok/01-10-h264-es-informacio.md) kiegészítő 3–5. része vezeti le egy 16 × 16-os blokkon.
 
-### 18.9. Képsorrend, keresés és a hang időzítése
+### III.4.9. Képsorrend, keresés és a hang időzítése
 
 Tegyük fel, hogy két egymás közötti képet egy korábbi és egy későbbi állapotból szeretnénk megbecsülni. A lejátszónak előbb mindkét referenciát vissza kell állítania. A dekódolás sorrendje ezért eltérhet a megjelenítés sorrendjétől.
 
@@ -173,7 +173,7 @@ A képek csoportját gyakran GOP-nak nevezik. Sűrűbb önálló belépési pont
 
 Változó képkockasebességnél (VFR) az egymást követő megjelenítési időpontok távolsága változik. A képkocka sorszámából és az átlagos fps-ből ilyenkor nem számítható ki pontosan, mikor hangzott el egy adott szó.
 
-### 18.10. Kodekek – H.264, H.265 és társaik
+### III.4.10. Kodekek – H.264, H.265 és társaik
 
 A videokódolási szabvány meghatározza a kódolt adatok szerkezetét és a képek visszaállításának szabályait. A kódolóprogram több lehetséges megoldás közül választhat. Két kódoló ezért ugyanabból a forrásból ugyanazon szabvány szerint eltérő méretű és minőségű videót készíthet.
 
@@ -190,7 +190,7 @@ A [H.264 / AVC](https://www.itu.int/rec/T-REC-H.264/en) alapvető szervezési eg
 
 Az **x264** és az **x265** konkrét kódolóprogramok. A mintákban használt CRF minőségi beállítás számai kódolónként másképp értelmezendők. Egyetlen fájlméretből nem lehet azonos vizuális minőség mellett elérhető általános megtakarítást számítani.
 
-### 18.11. Konténerek – AVI, MP4, MKV és WebM
+### III.4.11. Konténerek – AVI, MP4, MKV és WebM
 
 Egy filmben lehet egy képsáv, két szinkronhang, több felirat és fejezetlista. A **konténer** ezeket a sávokat, a lejátszáshoz szükséges időzítést és a kereséshez használható adatokat fogja össze. A képsáv és az egyes hangsávok kódolása egymástól független lehet.
 
@@ -211,7 +211,7 @@ Az MKV a [Matroska konténer](https://www.rfc-editor.org/rfc/rfc9559.html) vide�
 2. Az újracsomagolás (*remux*) a kódolt sávot másik konténerbe helyezi. A minták között az [MP4](18-mintak/vonat-30.mp4) és az [MKV](18-mintak/vonat.mkv) így kapcsolódik egymáshoz.
 3. Az átkódolás (*transcode*) visszafejti, majd újra kódolja a képeket. Erre van szükség például egy HEVC-sáv H.264-re alakításához. Veszteséges újrakódoláskor további részletek veszhetnek el.
 
-### 18.12. Hat videófájl összehasonlítása
+### III.4.12. Hat videófájl összehasonlítása
 
 A táblázat minden sora ugyanazt a négy másodperces mozgást mutatja. A fájlméretek a teljes állományra vonatkoznak. A visszafejtett képek számát minden fájlnál ellenőriztük.
 
@@ -232,7 +232,7 @@ A táblázat minden sora ugyanazt a négy másodperces mozgást mutatja. A fájl
 
 Ha a böngésző valamelyik változatot nem játssza le, a fájl külön médialejátszóban is megnyitható.
 
-### 18.13. Bitráta, tárhely és formátumválasztás
+### III.4.13. Bitráta, tárhely és formátumválasztás
 
 A tömörített videó méretét az átlagos adatsebességből lehet megbecsülni. Több sávnál össze kell adni az egyes sávok bitrátáját. A konténer saját adatai ezen felül foglalnak helyet.
 
@@ -254,6 +254,6 @@ Ez körülbelül 1,39 GB, kettes alapú egységben 1,30 GiB. Egy további 128 kb
 
 Változó bitrátánál a pillanatnyi adatsebesség jelentősen meghaladhatja az átlagot. A lejátszó puffere átmenetileg áthidalhatja ezt a különbséget. Hosszabb ideig elégtelen sávszélességnél a lejátszás megakadhat vagy kisebb bitrátájú változatra válthat.
 
-**Részletes levezetés és mérés** – [01-10. Videótömörítés és információ – H.264](01-kiegészítő-anyagok/01-10-h264-es-informacio.md) · [PDF](01-kiegészítő-anyagok/01-10-h264-es-informacio.pdf) · [JavaScript-példa](01-kiegészítő-anyagok/01-10-h264-demo.cjs)
+**Részletes levezetés és mérés** – [I.1-10. Videótömörítés és információ – H.264](01-kiegészítő-anyagok/01-10-h264-es-informacio.md) · [PDF](01-kiegészítő-anyagok/01-10-h264-es-informacio.pdf) · [JavaScript-példa](01-kiegészítő-anyagok/01-10-h264-demo.cjs)
 
-[17. A hang digitalizálása](17-hang.md) · [Tartalomjegyzék](jegyzet.md) · [19. Képek digitalizálása](19-kepek.md)
+[III.3. A hang digitalizálása](17-hang.md) · [Tartalomjegyzék](jegyzet.md) · [III.5. Képek digitalizálása](19-kepek.md)

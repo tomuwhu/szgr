@@ -1,4 +1,4 @@
-# 04-04. Láncolt listák, vermek, sorok és rendezett halmazok
+# I.4-04. Láncolt listák, vermek, sorok és rendezett halmazok
 
 ### 1. Mit nyerünk a rendezéssel?
 
@@ -351,4 +351,4 @@ while (p && p->kulcs <= 10) {
 
 A részletet a törléseket végző ciklus elé illeszd. Az elvárt eredmény `4 6 8 10`. Ha $k$ elemet írunk ki, megfelelően méretezett ugrólistán a várható költség $O(\log n+k)$. A kimenet előállítása önmagában legalább $k$ elem feldolgozását igényli.
 
-[Interaktív labor](04-04-labor.html) · [04. fejezet](../04-teruletek.md) · [Tartalomjegyzék](../jegyzet.md)
+[Interaktív labor](04-04-labor.html) · [I.4. fejezet](../04-teruletek.md) · [Tartalomjegyzék](../jegyzet.md)

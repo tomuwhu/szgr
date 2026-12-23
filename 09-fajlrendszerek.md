@@ -1,8 +1,8 @@
-# 09. Fájlrendszerek, partíciók és könyvtárstruktúrák
+# II.4. Fájlrendszerek, partíciók és könyvtárstruktúrák
 
-### 9.1. Hol van a menetrend?
+### II.4.1. Hol van a menetrend?
 
-A [08. fejezetben](08-gui.md) a `menetrend.pdf` fájlt a Letöltések mappából a Tanóra mappába másoltuk. A két név azonos. Honnan tudja a gép, melyik példányt akarjuk megnyitni? Ha a másolat a D: meghajtóra kerül, biztosan két külön fizikai lemezen van a dokumentum?
+A [II.3. fejezetben](08-gui.md) a `menetrend.pdf` fájlt a Letöltések mappából a Tanóra mappába másoltuk. A két név azonos. Honnan tudja a gép, melyik példányt akarjuk megnyitni? Ha a másolat a D: meghajtóra kerül, biztosan két külön fizikai lemezen van a dokumentum?
 
 A válaszhoz különválasztjuk a tárolás rétegeit. Egy egyszerű gépen az alábbi láncot követhetjük.
 
@@ -20,7 +20,7 @@ Két meghajtóbetű mögött állhat ugyanaz az SSD. Fordítva is lehetséges, h
 
 [Interaktív fájlrendszer-labor](09-labor.html) · [Tartalomjegyzék](jegyzet.md)
 
-### 9.2. Szektorok, blokkok és a lemez kapacitása
+### II.4.2. Szektorok, blokkok és a lemez kapacitása
 
 A háttértár a gazdagép felé számozott logikai szektorokat mutathat. A **logikai blokkcímzés** (LBA) során a cím a blokk sorszáma. Ha az első blokk sorszáma nulla, az $i$ sorszámú, $s$ bájtos logikai blokk kezdőeltolása $i\cdot s$ bájt.
 
@@ -45,7 +45,7 @@ A különbséget itt teljes egészében a mértékegység magyarázza. Ettől f�
 
 **Ellenőrzés.** Ha egy program 512 bájtos helyett 4096 bájtos logikai szektorokkal számol, az 1 MiB-os kezdőeltoláshoz a 256-os szektort kell választania.
 
-### 9.3. Partíciók és partíciós táblák – MBR és GPT
+### II.4.3. Partíciók és partíciós táblák – MBR és GPT
 
 A **partíció** egy lemez kijelölt logikai címtartománya. A partíciós tábla többek között azt rögzíti, hogy melyik partíció hol kezdődik és mekkora. Ha egy bejegyzés az első és utolsó szektort is beleértve a 2048–4095 tartományt jelöli, a szektorok száma $4095-2048+1=2048$.
 
@@ -64,7 +64,7 @@ GPT esetén a lemez elején védő MBR szolgálja a régi eszközökkel való eg
 
 [Microsoft – Windows és GPT, gyakori kérdések](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-and-gpt-faq)
 
-### 9.4. Partíció, kötet, formázás és csatolás
+### II.4.4. Partíció, kötet, formázás és csatolás
 
 Egy új tároló használatba vételekor több külön döntést hozunk. A particionálással címtartományokat jelölünk ki. A kötetkezelés ezekből használható logikai tárolót alkothat. A formázás létrehozza a fájlrendszer alapstruktúráit. A csatolás elérhetővé teszi a fájlrendszert a névtérben.
 
@@ -78,7 +78,7 @@ Válaszd az **Elég összesen?** gombot. A rendszer 192 GiB-ot, az adatok 64 GiB
 
 **Valódi gépen** a kötet bővítésének lehetősége a szabad terület helyétől, a kötetkezelőtől és a fájlrendszertől függ. A labor csúszkái különböző terveket mutatnak. Meglévő partíció törlése vagy újraformázása adatvesztést okozhat. A fejezet gyakorlataihoz kizárólag a böngészős modell és adatokat lekérdező parancsok szükségesek.
 
-### 9.5. A fájl mérete és a tényleges helyfoglalás
+### II.4.5. A fájl mérete és a tényleges helyfoglalás
 
 Egy egyszerű fájlrendszerben az adatblokkok kiosztása egész egységekben történik. Legyen $s$ a fájl logikai mérete bájtban, $b$ a foglalási egység mérete. Ha minden blokk kizárólag ehhez a fájlhoz tartozik, az adatblokkok száma és a kihasználatlan hely
 
@@ -100,7 +100,7 @@ u=nb-s.$$
 
 A kihasználatlan blokkrész a belső töredezettség egyik példája. A valóságban a metaadatok külön helyet igényelhetnek. Tömörítés, ritka fájl, megosztott blokkok vagy nagyon kis fájlok helyben tárolása esetén a mért helyfoglalás eltérhet a képlettől.
 
-### 9.6. Hogyan találja meg a rendszer a fájl darabjait?
+### II.4.6. Hogyan találja meg a rendszer a fájl darabjait?
 
 Egy 16 KiB-os fájl négy 4 KiB-os blokkját a fájlon belül 0-tól 3-ig számozzuk. A tárolón ezekhez rendre a 40, 41, 90 és 91 sorszámú fájlrendszerblokkok tartoznak. Az alkalmazás folyamatos bájtsorozatot lát, miközben a háttérben két elkülönült tartomány szerepel.
 
@@ -119,7 +119,7 @@ Egy 16 KiB-os fájl négy 4 KiB-os blokkját a fájlon belül 0-tól 3-ig számo
 
 Az egymástól távoli tartományok merevlemezen többlet fejmozgást igényelhetnek. SSD-n nincs mechanikus fejmozgás, de a sok apró tartomány nyilvántartása ott is munkát jelent.
 
-### 9.7. Könyvtárbejegyzés, inode és metaadat
+### II.4.7. Könyvtárbejegyzés, inode és metaadat
 
 Egy Unix-szerű fájlrendszert szemléltető modellben a könyvtár neveket rendel fájlrendszeren belüli azonosítókhoz. A **könyvtárbejegyzés** tartalmazza a nevet és az inode számát. Az inode a fájlobjektum leíró adatait és a tartalom eléréséhez szükséges információkat tárolja.
 
@@ -143,7 +143,7 @@ Az első két név ugyanahhoz az objektumhoz vezet. A harmadik fájl tartalma ke
 
 [Linux kernel – az ext4 inode szerkezete](https://docs.kernel.org/filesystems/ext4/inodes.html)
 
-### 9.8. Könyvtárfa, abszolút és relatív elérési út
+### II.4.8. Könyvtárfa, abszolút és relatív elérési út
 
 A könyvtárak egymásba ágyazásával hierarchia jön létre. Az alábbi ábrán az `Ora` könyvtárban dolgozunk, és a jegyzetbe a mellette található `Kepek` könyvtár képét szeretnénk beilleszteni.
 
@@ -174,7 +174,7 @@ Az **abszolút út** a gyökérből indul, a **relatív út** egy választott ki
 
 [Linux – útvonalak feloldása](https://man7.org/linux/man-pages/man7/path_resolution.7.html)
 
-### 9.9. Windows – meghajtóbetűk és hálózati útvonalak
+### II.4.9. Windows – meghajtóbetűk és hálózati útvonalak
 
 A Windows Fájlkezelőjében megjelenő Ez a gép nézet több meghajtót fog össze. A `C:\` és a `D:\` két külön gyökérként érhető el. A visszaperjel az útvonal összetevőit választja el.
 
@@ -195,7 +195,7 @@ A meghajtóbetű hálózati megosztáshoz is tartozhat. A `Z:\Tanora` egyik gép
 
 [Microsoft – fájlnevek, elérési utak és névterek](https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file)
 
-### 9.10. Linux és macOS – egy névtér, több fájlrendszer
+### II.4.10. Linux és macOS – egy névtér, több fájlrendszer
 
 Unix-szerű rendszerekben az abszolút útvonalak a `/` gyökérből indulnak. A könyvtárfa különböző részei mögött más-más fájlrendszer lehet. A **csatolási pont** az a hely, ahol egy további fájlrendszert elérhetővé teszünk.
 
@@ -219,7 +219,7 @@ A csatolás idejére a korábbi tartalom ezen az útvonalon takarásba kerül. A
 
 **Valódi külső meghajtón** a kiadás vagy leválasztás lehetőséget ad a folyamatban lévő írások befejezésére. A rendszer jelzését várd meg, mielőtt fizikailag eltávolítod az eszközt.
 
-### 9.11. Másolat, hard link és szimbolikus link
+### II.4.11. Másolat, hard link és szimbolikus link
 
 Egy projektben több helyről is szükség lehet ugyanarra a dokumentumra. Először azt döntsd el, hogy a két helyen végzett szerkesztéseknek együtt kell-e változniuk.
 
@@ -239,7 +239,7 @@ A modellben az utolsó leíró lezárása után az eredeti tárterület felszaba
 
 [Linux – szimbolikus linkek](https://man7.org/linux/man-pages/man7/symlink.7.html) · [A név eltávolítása](https://man7.org/linux/man-pages/man2/unlink.2.html)
 
-### 9.12. FAT32, exFAT, NTFS, ext4 és APFS
+### II.4.12. FAT32, exFAT, NTFS, ext4 és APFS
 
 Fájlrendszer választásakor a használni kívánt eszközökből és a legnagyobb fájl méretéből érdemes kiindulni. A hordozhatóság, a jogosultságkezelés és a helyreállítási lehetőségek külön szempontok.
 
@@ -257,7 +257,7 @@ Fájlrendszer választásakor a használni kívánt eszközökből és a legnagy
 
 [Microsoft – fájlrendszerek összehasonlítása](https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison) · [NTFS](https://learn.microsoft.com/en-us/windows-server/storage/file-server/ntfs-overview) · [Apple – APFS és formátumok](https://support.apple.com/guide/disk-utility/file-system-formats-dsku19ed921c/mac)
 
-### 9.13. Mi történik megszakított mentéskor?
+### II.4.13. Mi történik megszakított mentéskor?
 
 Egy fájl bővítése több, egymással összefüggő változást igényelhet. A fájlrendszer lefoglal egy új blokkot, bejegyzi a fájlhoz tartozó tartományok közé, majd módosítja a méretet. Ha közben megszűnik a tápellátás, előfordulhat, hogy a nyilvántartások csak részben frissültek.
 
@@ -275,7 +275,7 @@ Egy fájl bővítése több, egymással összefüggő változást igényelhet. A
 
 [Linux kernel – az ext4 naplója](https://docs.kernel.org/filesystems/ext4/journal.html)
 
-### 9.14. Felderítő gyakorlat – mit látunk a saját gépünkön?
+### II.4.14. Felderítő gyakorlat – mit látunk a saját gépünkön?
 
 Az alábbi parancsok adatokat kérdeznek le. Válaszd a saját rendszerednek megfelelő példát. A tényleges kimenet a gép felépítésétől és a hozzáférési jogosultságoktól függ.
 
@@ -311,4 +311,4 @@ Keresd meg a fizikai tárolót, az APFS-konténert és a hozzá tartozó kötete
 
 **Összefoglaló.** Egy kiválasztott dokumentumhoz írd fel az abszolút útvonalat, a kötet vagy csatolási pont nevét, a fájlrendszert és az alatta látható eszközt. Ha hálózati megosztást választottál, a távoli fizikai lemez adatai a saját gépedről nem feltétlenül láthatók.
 
-[PowerShell – Get-Partition](https://learn.microsoft.com/en-us/powershell/module/storage/get-partition) · [Linux – lsblk](https://man7.org/linux/man-pages/man8/lsblk.8.html) · [Labor](09-labor.html) · [10. Folyamatok és ütemezés](10-folyamatok.md) · [Tartalomjegyzék](jegyzet.md)
+[PowerShell – Get-Partition](https://learn.microsoft.com/en-us/powershell/module/storage/get-partition) · [Linux – lsblk](https://man7.org/linux/man-pages/man8/lsblk.8.html) · [Labor](09-labor.html) · [II.5. Folyamatok és ütemezés](10-folyamatok.md) · [Tartalomjegyzék](jegyzet.md)

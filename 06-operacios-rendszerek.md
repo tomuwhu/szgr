@@ -1,8 +1,8 @@
 # II. Operációs rendszerek
 
-## 06. Az operációs rendszerek alapfogalmai, feladatai, története és típusai
+## II.1. Az operációs rendszerek alapfogalmai, feladatai, története és típusai
 
-### 6.1. Ki menti el a jegyzetet?
+### II.1.1. Ki menti el a jegyzetet?
 
 A számítógépen egyszerre fut egy szövegszerkesztő, egy zenelejátszó és egy böngésző. Megnyomjuk a mentés gombját. A zene folytatódik, a böngésző adatokat fogad, a dokumentum pedig később újra megnyitható. Ki dönti el, hogy melyik program mikor számolhat, és hová kerülnek a dokumentum bájtjai?
 
@@ -20,7 +20,7 @@ A fejezet első felében egy bekapcsolástól a mentésig követjük a gép műk
 
 [Interaktív labor – négy kísérlet](06-labor.html) · [Előző fejezet](05-fuggvenyek.md) · [Tartalomjegyzék](jegyzet.md)
 
-### 6.2. Mi tartozik az operációs rendszerhez?
+### II.1.2. Mi tartozik az operációs rendszerhez?
 
 A rendszer határát kétféleképpen szokás megvonni. Szűk értelemben a **rendszermagot**, vagyis a kernelt vizsgáljuk. Tágabban a rendszerhez tartozó szolgáltatásokat, segédprogramokat és kezelőfelületeket is ideértjük.
 
@@ -42,7 +42,7 @@ A bejelentkezett felhasználó jogosultsága és a processzor végrehajtási mó
 
 [Microsoft – felhasználói mód és kernelmód](https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode)
 
-### 6.3. A bekapcsolástól az első alkalmazásig
+### II.1.3. A bekapcsolástól az első alkalmazásig
 
 A processzor indulásakor még nincs működő fájlkezelő, amelyből elindíthatnánk az operációs rendszert. A kezdeti lépéseket a gép állandó tárában elérhető alapszoftver, a firmware végzi. Kövessünk egy tipikus UEFI-alapú személyi számítógépet.
 
@@ -62,7 +62,7 @@ A processzor indulásakor még nincs működő fájlkezelő, amelyből elindíth
 
 Egy tünet több okból is kialakulhat. Hasznosabb kérdés, hogy **melyik volt az utolsó biztosan működő lépés**, mint hogy melyik alkatrészt cseréljük ki először.
 
-### 6.4. Program, folyamat és végrehajtási szál
+### II.1.4. Program, folyamat és végrehajtási szál
 
 A háttértáron lévő program utasítások és adatok leírása. Indításkor a rendszer végrehajtási környezetet hoz létre. A **folyamat** rendelkezik többek között címtérrel, megnyitott erőforrásokra mutató hivatkozásokkal és biztonsági környezettel.
 
@@ -79,7 +79,7 @@ Egy szerkesztő egyik szála fogadhatja a billentyűleütéseket, miközben egy 
 
 **Miért nem azonos az ablak és a folyamat?** Egyetlen folyamat több ablakot kezelhet. Egy böngészőablak mögött ugyanakkor több folyamat is dolgozhat. Az ablakok számából ezért nem számolható ki a futó folyamatok száma.
 
-### 6.5. Processzoridő és az eszközre várakozás
+### II.1.5. Processzoridő és az eszközre várakozás
 
 Egyetlen processzormagon két munka indul. A két időegységig számol, négy egységig adatot olvas, majd még egy egységig számol. B négy egységnyi számítást kér. Az olvasást az eszköz a processzorral párhuzamosan tudja végezni.
 
@@ -100,7 +100,7 @@ A két munka befejezéséhez szükséges idő csökkent. A saját befejezési id
 
 A valódi **környezetváltás** időbe kerül. A rendszernek mentenie kell a félretett szál állapotát és visszaállítania a következőét. A labor ezt a költséget nullának veszi.
 
-### 6.6. Memória mint elkülönített munkaterület
+### II.1.6. Memória mint elkülönített munkaterület
 
 Két program egyaránt a 6-os címet szeretné olvasni. Hogyan lehet ott két különböző adat? A folyamat által látott virtuális címhez a rendszer és a hardver együtt rendeli hozzá a fizikai memória megfelelő helyét.
 
@@ -121,7 +121,7 @@ $$p_A=4\cdot4+2=18,\qquad p_B=2\cdot4+2=10.$$
 
 **Mi történik a 14-es címen?** A modellben a 3. lap érvénytelen, ezért hibát jelzünk. Valódi rendszerben egy pillanatnyilag hiányzó lap érvényes tartományba is eshet. A rendszer ilyenkor megkísérelheti előkészíteni a lapot, majd folytathatja a megszakított utasítást.
 
-### 6.7. Fájlok, eszközök és a mentés útja
+### II.1.7. Fájlok, eszközök és a mentés útja
 
 A **fájlrendszer** a tartósan tárolt adatokat elnevezhető objektumokba szervezi. A név és a könyvtárbeli hely mellett méretet, időadatokat és hozzáférési információkat is kezel. Egy megnyitott fájlra az alkalmazás hivatkozással, például fájlleíróval hivatkozhat.
 
@@ -141,7 +141,7 @@ A **fájlrendszer** a tartósan tárolt adatokat elnevezhető objektumokba szerv
 
 Egy megszakítás jelezheti, hogy az eszköz figyelmet kér. Nagyobb adatblokk átvitelénél a közvetlen memória-hozzáférés (DMA) lehetővé teszi az adatmozgatást anélkül, hogy a processzor minden bájtot külön másolna. A művelet előkészítése és ellenőrzése továbbra is feladatot ad a rendszernek.
 
-### 6.8. Felhasználók, jogosultságok és védelem
+### II.1.8. Felhasználók, jogosultságok és védelem
 
 Egy iskolai gépen Anna szerkeszti a menetrendet, Béla ellenőrzi, Csilla pedig egy másik osztály tanulója. Anna és Béla ugyanazon a számítógépen is eltérő műveletekre kaphat engedélyt.
 
@@ -161,7 +161,7 @@ A `640` három nyolcas számrendszerbeli számjegy. Anna írhatja és olvashatja
 
 A labor egy meglévő fájl műveleteit vizsgálja. Fájl törlésénél vagy átnevezésénél a szülőkönyvtár jogosultságai is meghatározók.
 
-### 6.9. Az operátortól az időosztásig
+### II.1.9. Az operátortól az időosztásig
 
 A korai számítógépeken a feladatok közötti előkészítés jelentős gépidőt kötött le. A következő program betöltése, az adatok előkészítése és az eredmény átvétele emberi munkát igényelt. A drága gép közben várakozhatott.
 
@@ -180,7 +180,7 @@ A System/360 gépcsalád megnevezése, az OS/360 a hozzá készült operációs 
 
 [CTSS és Multics története](https://www.multicians.org/b2.html) · [Az IBM System/360 története](https://www.ibm.com/history/system-360)
 
-### 6.10. A Unix öröksége és a személyi számítógép
+### II.1.10. A Unix öröksége és a személyi számítógép
 
 A Bell Labs kutatói az 1969–1970 körüli első Unix-változatokban többfelhasználós, időosztásos környezetet építettek. A rendszer egyik maradandó ötlete a kis eszközök összekapcsolása. Egy program kimenete egy másik bemenetére irányítható.
 
@@ -198,7 +198,7 @@ Egy Unix-szerű parancsértelmezőben az első program három sort ír ki. A `so
 
 [Ritchie és Thompson eredeti Unix-tanulmánya](https://www.bell-labs.com/usr/dmr/www/cacm.pdf) · [Szoftvertörténeti idővonal](https://www.computerhistory.org/timeline/software-languages/) · [Linux, 1991](https://www.computerhistory.org/timeline/1991/)
 
-### 6.11. Windows, Linux és macOS a gyakorlatban
+### II.1.11. Windows, Linux és macOS a gyakorlatban
 
 Ugyanazt a feladatot három gépen is elvégezhetjük. Megkeressük a saját könyvtárunkat, felsoroljuk a tartalmát, majd megnézzük a futó folyamatokat. A rendszerek által megoldott alapfeladat hasonló, a használt eszközök és az adatok megjelenítése eltérhet.
 
@@ -229,7 +229,7 @@ A PowerShell-példa öt folyamatobjektumot választ ki. A második példában a 
 
 [Apple – a Darwin rendszer felépítése](https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/KernelProgramming/Architecture/Architecture.html)
 
-### 6.12. Az operációs rendszerek típusai
+### II.1.12. Az operációs rendszerek típusai
 
 Az operációs rendszereket több, egymástól független szempont szerint osztályozhatjuk. Ugyanaz a Linux-alapú gép kiszolgálhat interaktív felhasználókat, éjszaka kötegelt feladatokat futtathat, és közben hálózati szolgáltatást nyújthat.
 
@@ -248,7 +248,7 @@ Az operációs rendszereket több, egymástól független szempont szerint oszt�
 
 **Példa.** Egy egyetemi számítási szerverre többen bejelentkezhetnek. A beadott számítások várólistára kerülnek, majd szabad kapacitás esetén elindulnak. A bejelentkezés interaktív, a számítás kötegelt, az egész rendszer többfelhasználós.
 
-### 6.13. Mobil, beágyazott és valós idejű rendszerek
+### II.1.13. Mobil, beágyazott és valós idejű rendszerek
 
 Az első iPhone 2007-ben jelent meg, az első kereskedelmi Android-telefon, a T-Mobile G1 pedig 2008-ban. A mobilkészülékeken különösen fontossá vált az akkumulátor üzemideje, az alkalmazások elkülönítése és az érzékelőkhöz való hozzáférés szabályozása.
 
@@ -269,7 +269,7 @@ Az Android Linux-alapú rendszermagot használ, amely fölött saját alkalmazá
 
 [Apple – iPhone-modellek](https://support.apple.com/en-us/108044) · [Az első Android-telefon](https://android-developers.googleblog.com/2008/10/android-market-now-available-for-users.html) · [Az Android kernel](https://source.android.com/docs/core/architecture/kernel)
 
-### 6.14. Összefoglaló műhely – egy iskolai számítógépterem
+### II.1.14. Összefoglaló műhely – egy iskolai számítógépterem
 
 Egy teremben húsz diák dolgozik. A dokumentumokat közös kiszolgálóra mentik, a gépek egy nyomtatót használnak. Anna tudja módosítani a menetrendet, Béla csak olvasni tudja. Csilla a saját gépén zenét hallgat, közben egy nagy fájlt másol.
 
@@ -281,6 +281,6 @@ Egy teremben húsz diák dolgozik. A dokumentumokat közös kiszolgálóra menti
 
 **4. Egy processzor 40%-ban foglalt, a mentés mégis lassú. Biztosan gyorsabb CPU kell?** A kihasználtságból ez nem következik. Mérjük meg külön a helyi és a hálózati mentés idejét ugyanazzal a fájllal. A különbség segíthet elkülöníteni a hálózat és a kiszolgáló szerepét. A gyorsítótár miatt a mérést ismételjük meg.
 
-**Átvezetés a 07. fejezethez.** A szerkesztő fájlt akar írni, de közvetlenül nem vezérelheti a háttértárat. A következő kérdés az, hogyan jut el a kérés biztonságosan az alkalmazásból a rendszermaghoz, majd hogyan kapja vissza az eredményt.
+**Átvezetés a II.2. fejezethez.** A szerkesztő fájlt akar írni, de közvetlenül nem vezérelheti a háttértárat. A következő kérdés az, hogyan jut el a kérés biztonságosan az alkalmazásból a rendszermaghoz, majd hogyan kapja vissza az eredményt.
 
-[Mind a négy kísérlet](06-labor.html) · [07. Kernel és rendszerhívások](07-kernel.md) · [Tartalomjegyzék](jegyzet.md)
+[Mind a négy kísérlet](06-labor.html) · [II.2. Kernel és rendszerhívások](07-kernel.md) · [Tartalomjegyzék](jegyzet.md)

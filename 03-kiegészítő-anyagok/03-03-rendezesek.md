@@ -1,4 +1,4 @@
-# 03-03. Három rendezés ugyanazon a nyolcbites gépen
+# I.3-03. Három rendezés ugyanazon a nyolcbites gépen
 
 ### 1. Mit árul el egyetlen menet?
 

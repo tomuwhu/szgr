@@ -1,8 +1,8 @@
-# 13. Shellparancsok, jogosultságok és felhasználók
+# II.8. Shellparancsok, jogosultságok és felhasználók
 
-**Kiegészítő anyag** – [13-01. Git, GitHub és a frontend publikálása](13-kiegészítő-anyagok/13-01-git.md) · [PDF](13-kiegészítő-anyagok/13-01-git.pdf) · [Mintaprojekt](13-kiegészítő-anyagok/kepmeret.zip)
+**Kiegészítő anyag** – [II.8-01. Git, GitHub és a frontend publikálása](13-kiegészítő-anyagok/13-01-git.md) · [PDF](13-kiegészítő-anyagok/13-01-git.pdf) · [Mintaprojekt](13-kiegészítő-anyagok/kepmeret.zip)
 
-### 13.1. Mitől függ egy parancs hatása?
+### II.8.1. Mitől függ egy parancs hatása?
 
 Anna egy közös könyvtárban látja a jegyzőkönyvet, el is tudja olvasni, de a szerkesztő mentéskor hibát jelez. Később kiderül, hogy ugyanazt a fájlt egy másik programmal módosítani tudja. Hogyan függhet a mentés sikere a programtól?
 
@@ -19,7 +19,7 @@ A fejezet Linuxon Bash környezetet és elterjedt GNU segédprogramokat, Windows
 
 **Azonos név, eltérő parancs.** A `ls` Linuxon rendszerint külső program. Windows PowerShellben gyakran a `Get-ChildItem` álneve. A `ls -la` GNU kapcsolóit ezért nem lehet automatikusan átvinni. A név feloldását Bashban a `type ls`, PowerShellben a `Get-Command ls` mutatja meg.
 
-### 13.2. Tájékozódás a könyvtárfában
+### II.8.2. Tájékozódás a könyvtárfában
 
 A fájlrendszerben az abszolút útvonal rögzített kiindulópontot ad, a relatív útvonal a munkakönyvtárhoz képest értendő. A `.` az aktuális, a `..` a szülőkönyvtárat jelöli. A könyvtárváltás a következő relatív útvonalak jelentését módosítja.
 
@@ -35,7 +35,7 @@ A GNU `ls` hosszú listájában a `-l` hatására megjelenik többek között a 
 
 A **keresés** más kérdésre válaszol, mint a listázás. A `find . -type f -name '*.txt'` a jelenlegi könyvtártól indulva a teljes fában keres megfelelő nevű szabályos fájlokat. Az idézés megőrzi a mintát a keresőprogram számára. A `grep` ezzel szemben szövegek tartalmában kereshet.
 
-### 13.3. Létrehozás, másolás, átnevezés és törlés
+### II.8.3. Létrehozás, másolás, átnevezés és törlés
 
 Tegyük fel, hogy a `forras` könyvtárban már létezik a `jegyzet.txt` fájl, a `kiadas` könyvtár pedig még üres. A `cp forras/jegyzet.txt kiadas/` önálló másolatot hoz létre. Ha később módosul az eredeti, a kiadási példány tartalma változatlan marad.
 
@@ -51,7 +51,7 @@ A `mv` ugyanazon fájlrendszeren belül rendszerint a könyvtárbejegyzéseket m
 
 Ezeknél a műveleteknél nem szabad a grafikus felület lomtárára számítani. A PowerShell `Remove-Item .\vazlat.txt -WhatIf` alakja végrehajtás nélkül jelzi a tervezett műveletet. Linuxon a törölt névhez tartozó adatok addig megmaradhatnak, amíg másik merev hivatkozás vagy nyitott fájlleíró tartozik hozzájuk.
 
-### 13.4. Előtér, háttér és az & jel
+### II.8.4. Előtér, háttér és az & jel
 
 Ha egy hosszú feldolgozás az előtérben fut, az interaktív shell általában megvárja a befejezését. Háttérben indítva hamarabb visszakaphatjuk a promptot. A háttérbe helyezés önmagában sem az eredmény tárolásáról, sem a terminál bezárása utáni továbbfutásról nem gondoskodik.
 
@@ -70,7 +70,7 @@ PowerShellben a `Get-Job` a munkamenet feladatait mutatja. A `Receive-Job` az ö
 
 További részletek a [Bash parancslistáiról](https://www.gnu.org/software/bash/manual/html_node/Lists.html) és a [PowerShell operátorairól](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_operators).
 
-### 13.5. Folyamatok megfigyelése és leállítása
+### II.8.5. Folyamatok megfigyelése és leállítása
 
 A **PID** egy futó folyamat azonosítója. Egy program több példánya külön PID-et kap. Az azonosító a folyamat megszűnése után újra kiosztható, ezért egy korábbi listában talált szám később már másik folyamatra utalhat.
 
@@ -89,7 +89,7 @@ Windows alatt a `tasklist` vagy a `Get-Process` ad folyamatlistát. A PowerShell
 
 A `kill -TERM 4210` a példabeli 4210-es PID-et célozza. A jel elküldésének sikere önmagában még nem igazolja a kilépést. Windows alatt a `taskkill` és a `Stop-Process` folyamatazonosító alapján is működik, de nem követi a Unix teljes jelmodelljét. Mentetlen adatok esetén az alkalmazás saját bezárási művelete ad lehetőséget a mentésre.
 
-### 13.6. Linux-jogosultságok és a chmod
+### II.8.6. Linux-jogosultságok és a chmod
 
 A `-rw-r----- 1 anna szerkesztok 824 jun 10 09:00 jegyzet.txt` bejegyzés elején álló kötőjel szabályos fájlt jelöl. Könyvtár esetén itt `d` állna. Az utána következő kilenc karakter három hármas csoportra tagolódik.
 
@@ -111,7 +111,7 @@ A `chmod 640 jegyzet.txt` nyolcas számrendszerbeli számjegyei rendre 4+2, 4 é
 
 A `chown anna:szerkesztok jegyzet.txt` a tulajdonost és a csoportot állítja be megfelelő rendszergazdai jogosultsággal. Csak a csoport módosítására a `chgrp` is alkalmas. A tulajdonosváltás és a módbitek beállítása két külön művelet.
 
-### 13.7. Közös könyvtárak Linuxon
+### II.8.7. Közös könyvtárak Linuxon
 
 Térjünk vissza Anna mentési hibájához. Legyen a könyvtár tulajdonosa Béla, a fájlé Anna. Mindketten a szerkesztők csoportjába tartoznak. A példában hagyományos jogosultságok érvényesek, további korlátozás nélkül.
 
@@ -128,7 +128,7 @@ A könyvtár **setgid** bitje segíthet, hogy az új elemek a könyvtár csoport
 
 Ha egyetlen további olvasónak kell hozzáférést adni, kiterjesztett hozzáférési lista (ACL) is használható. A `getfacl` megjeleníti, a `setfacl` módosítja a bejegyzéseket. Az ACL maszkja korlátozhatja a név szerint felvett felhasználók és csoportok tényleges jogait.
 
-### 13.8. Windows-jogosultságok és öröklődés
+### II.8.8. Windows-jogosultságok és öröklődés
 
 Windows alatt a felhasználók és csoportok biztonsági azonosítót (SID) kapnak. A folyamat hozzáférési tokenje tartalmazza a felhasználó és a figyelembe vehető csoportok azonosítóit. Az NTFS-objektum biztonsági leírója többek között a tulajdonost és a hozzáférést szabályozó listát (DACL) rögzíti.
 
@@ -147,7 +147,7 @@ A hozzáférés ellenőrzése során a rendszer sorrendben vizsgálja az alkalma
 
 PowerShellben a `Get-Acl` a biztonsági leírót olvassa ki, a `Set-Acl` egy előkészített leírót alkalmaz. Utóbbi több szabályt is érinthet. A jelöléseket a [Microsoft icacls-leírása](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls) részletezi.
 
-### 13.9. Felhasználók és csoportok Linuxon
+### II.8.9. Felhasználók és csoportok Linuxon
 
 A felhasználónévhez a rendszer számszerű azonosítót (UID) rendel. A csoportokat GID azonosítja. A fájlrendszer ezekkel a számokkal tartja nyilván a tulajdonost és a csoportot. Egy fiók törlése után azonos néven létrehozott új fiók más UID-t kaphat, ezért a régi fájlok tulajdonjoga nem feltétlenül száll át rá.
 
@@ -165,7 +165,7 @@ A `-G` az új kiegészítő csoportlistát adja meg. A `-a` elhagyása ezért ko
 
 A fiókkezeléshez megfelelő jogosultság szükséges. A `sudo` a helyi szabályzat alapján engedélyezheti egy adott parancs más felhasználóként való futtatását. A `passwd -l anna` a jelszavas hitelesítést zárolja. Más hitelesítési módok és a már futó folyamatok ettől még működhetnek.
 
-### 13.10. Helyi felhasználók és csoportok Windowson
+### II.8.10. Helyi felhasználók és csoportok Windowson
 
 Egy iskolai gépen a saját helyi fiók és a központilag kezelt tartományi fiók megjelenített neve egyaránt lehet Anna. A `GEP01\Anna` és az `ISKOLA\Anna` mégis két külön identitás lehet. A `whoami /user` a név mellett a SID-et is megmutatja, a `whoami /groups` az aktuális token csoportjairól ad információt.
 
@@ -183,7 +183,7 @@ A `net user Anna * /add` helyi fiókot hoz létre, a csillag hatására a rendsz
 
 A rendszergazdai csoport tagja is dolgozhat korlátozott tokennel. A felhasználói fiókok felügyelete (UAC) jóváhagyást vagy hitelesítést kérhet az emelt jogosultságú indításhoz. A napi munkához elegendő jogokat célszerű csoportokhoz rendelni, és az emelt jogosultságot az adminisztráció idejére korlátozni.
 
-### 13.11. Parancstáblázat – Fájlok és könyvtárak
+### II.8.11. Parancstáblázat – Fájlok és könyvtárak
 
 <a id="parancslista"></a>
 
@@ -210,7 +210,7 @@ A táblázatok a fejezet teljes parancskészletét és további gyakori művelet
 
 Az üres fájl példái új névre vonatkoznak. Létező fájlnál a CMD átirányítása törölheti a tartalmat, a Linux touch az időbélyegeket frissíti. A dir a szabad helyről is ad tájékoztatást.
 
-### 13.12. Parancstáblázat – Keresés és szövegfeldolgozás
+### II.8.12. Parancstáblázat – Keresés és szövegfeldolgozás
 
 | Feladat | Linux · Bash | Windows · CMD | PowerShell |
 | --- | --- | --- | --- |
@@ -234,7 +234,7 @@ Az üres fájl példái új névre vonatkoznak. Létező fájlnál a CMD átirá
 
 A uniq és a Get-Unique egymás melletti ismétlődéseket szűr. A CMD where elérhető fájlokat keres, a Bash type a shell saját neveit is felismeri.
 
-### 13.13. Parancstáblázat – Folyamatok és munkamenetek
+### II.8.13. Parancstáblázat – Folyamatok és munkamenetek
 
 | Feladat | Linux · Bash | Windows · CMD | PowerShell |
 | --- | --- | --- | --- |
@@ -257,7 +257,7 @@ A uniq és a Get-Unique egymás melletti ismétlődéseket szűr. A CMD where el
 
 A resmon grafikus erőforrás-figyelőt nyit. A Stop-Process nem kínál TERM és KILL közötti választást. A CMD start és a PowerShell Start-Job eltérő életciklusú feladatot indít.
 
-### 13.14. Parancstáblázat – Jogosultságok és identitás
+### II.8.14. Parancstáblázat – Jogosultságok és identitás
 
 | Feladat | Linux · Bash | Windows · CMD | PowerShell |
 | --- | --- | --- | --- |
@@ -276,7 +276,7 @@ A resmon grafikus erőforrás-figyelőt nyit. A Stop-Process nem kínál TERM é
 
 A chmod módbiteket, az icacls hozzáférési bejegyzéseket kezel. A Set-Acl előkészített biztonsági leírót vár. A másik felhasználóként végzett indítás önmagában nem jelent jogosultságnövelést.
 
-### 13.15. Parancstáblázat – Helyi fiókok és csoportok
+### II.8.15. Parancstáblázat – Helyi fiókok és csoportok
 
 | Feladat | Linux · Bash | Windows · CMD | PowerShell |
 | --- | --- | --- | --- |
@@ -298,4 +298,4 @@ A chmod módbiteket, az icacls hozzáférési bejegyzéseket kezel. A Set-Acl el
 
 A getent a beállított címtárakból is olvashat. A csoportbejegyzésből hiányozhatnak azok, akiknek ez az elsődleges csoportjuk. A Linux-példa a fiók lejáratát állítja, illetve törli.
 
-[12. Terminál és parancssor](12-terminal.md) · [Tartalomjegyzék](jegyzet.md) · [14. Shellszkriptek](14-szkriptek.md)
+[II.7. Terminál és parancssor](12-terminal.md) · [Tartalomjegyzék](jegyzet.md) · [II.9. Shellszkriptek](14-szkriptek.md)

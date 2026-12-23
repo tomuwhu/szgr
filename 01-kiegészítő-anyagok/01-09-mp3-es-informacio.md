@@ -1,4 +1,4 @@
-# 01-09. Hangtömörítés és információ – MP3
+# I.1-09. Hangtömörítés és információ – MP3
 
 ### 1. Mit érdemes megőrizni egy hangból?
 

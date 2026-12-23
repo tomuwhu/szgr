@@ -1,9 +1,9 @@
 <!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>07 · Kernel és rendszerhívások</title>
+<title>II.2 · Kernel és rendszerhívások</title>
 <style>
 *{box-sizing:border-box}body{max-width:920px;margin:auto;padding:16px;background:#edf3f5;color:#18384b;font:17px/1.5 system-ui}a,h2{color:#00675e}h1{font-size:clamp(25px,5vw,39px);line-height:1.15}section{border-radius:16px;background:white;padding:20px;margin:18px 0}h2{font-size:22px;margin:0}button,input,select{font:inherit;padding:8px;border:1px solid #829ba8;border-radius:8px;margin:4px 0;background:white;color:inherit;max-width:100%}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:hover,button.main{background:#08695f;color:white}output{display:block;background:#e6f4f1;padding:12px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere;white-space:pre-wrap}p{margin:10px 0}label{display:inline-block;margin-right:8px}input[type=range]{accent-color:#08695f;vertical-align:middle}small{display:block}nav a{display:inline-block;padding:6px}.boxes{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0}.boxes span{padding:9px;background:#edf3f5;border-radius:6px;flex:auto;text-align:center}.boxes .on{background:#18455d;color:white}.boxes .hit{background:#ffdf91}#bytes span{font-family:monospace;white-space:pre}#bars i{display:block;background:#097767;min-height:12px;margin:5px 0 12px;border-radius:6px}#bars i:first-of-type{background:#18455d}ol{padding-left:24px}li.current{font-weight:bold;background:#ffedc1}li.future{color:#677784}code{overflow-wrap:anywhere}@media(max-width:600px){body{padding:9px}section{padding:12px}.boxes span{padding:6px}}
 </style>
-<a href="07-kernel.pdf">← 07. fejezet</a><h1>Egy olvasási kérés útja</h1>
+<a href="07-kernel.pdf">← II.2. fejezet</a><h1>Egy olvasási kérés útja</h1>
 <nav><a href="#call">1. Rendszerhívás</a><a href="#ipc">2. Architektúra</a><a href="#read">3. Fájlpozíció</a><a href="#cost">4. Pufferelés</a></nav>
 <section id="call"><h2>1. Kié most a vezérlés?</h2>
 <p>A program négy bájtot kér. A gép egyetlen magján közben egy másik szál is munkára kész. A folyamatábra egy lehetséges futást mutat.</p>

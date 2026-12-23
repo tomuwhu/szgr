@@ -1,4 +1,4 @@
-# 05-01. Kiszámíthatóság és Cantor diagonális érvelése
+# I.5-01. Kiszámíthatóság és Cantor diagonális érvelése
 
 ### 1. Hányféle függvénygépet lehet megírni?
 
@@ -18,7 +18,7 @@ A kérdésben két különböző követelmény szerepel. A matematikai függvén
 
 **Útiterv.** Először megszámozzuk a véges leírásokat. Utána megpróbáljuk ugyanígy megszámozni az összes végtelen bitsorozatot. Végül megvizsgáljuk, mit jelent az eredmény egy konkrét program futására nézve.
 
-[Interaktív Cantor-labor](05-01-labor.html) · [Vissza az 05. fejezethez](../05-fuggvenyek.md)
+[Interaktív Cantor-labor](05-01-labor.html) · [Vissza az I.5. fejezethez](../05-fuggvenyek.md)
 
 ### 2. Mit jelent a végtelenben az, hogy több?
 
@@ -195,7 +195,7 @@ Mivel $D$ maga is véges program volna, lenne egy $d$ indexe. Vizsgáljuk meg a 
 
 Mindkét jóslat hibás. A $K$ tehát jól definiált teljes matematikai függvény, de nincs minden bemeneten helyesen válaszoló programja.
 
-**Kapcsolat Cantorral.** Mindkét érvben ugyanazt az indexet használjuk a sor és a bemenet kiválasztására. Cantornál egy bitet fordítottunk meg, itt a megjósolt megállási viselkedést. A [04-01. részben](../04-kiegészítő-anyagok/04-01-elmelet.md) szereplő általános megállásvizsgáló ezt a speciális esetet is megoldaná.
+**Kapcsolat Cantorral.** Mindkét érvben ugyanazt az indexet használjuk a sor és a bemenet kiválasztására. Cantornál egy bitet fordítottunk meg, itt a megjósolt megállási viselkedést. Az [I.4-01. részben](../04-kiegészítő-anyagok/04-01-elmelet.md) szereplő általános megállásvizsgáló ezt a speciális esetet is megoldaná.
 
 ### 10. Mit bizonyít egy futtatás?
 

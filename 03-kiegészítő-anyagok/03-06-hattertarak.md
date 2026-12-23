@@ -1,4 +1,4 @@
-# 03-06. Háttértárak – a HDD és az SSD működése
+# I.3-06. Háttértárak – a HDD és az SSD működése
 
 ### 1. Mit jelent az, hogy elmentettünk egy fájlt?
 

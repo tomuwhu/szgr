@@ -1,4 +1,4 @@
-# 01-02. Információ a sejtben
+# I.1-02. Információ a sejtben
 
 ### 1. Mit olvas ki egy fehérje a DNS-ből?
 
@@ -29,7 +29,7 @@ A következő négy rész egy **szemléltető matematikai modellt** épít fel. 
 
 Vegyünk sok, azonos irányba rendezett, azonos hosszúságú kötőhelyet. Minden sor egy DNS-szakasz, minden oszlop egy adott hely a szakaszon belül. Legyen $p_i(b)$ annak valószínűsége, hogy az $i$-edik oszlopban $b$ bázis áll. A $q(b)$ háttéreloszlás azt mutatja meg, milyen gyakran számítanánk ugyanarra a bázisra a viszonyításul választott DNS-régióban.
 
-Az oszlop **megkülönböztető információját** a két eloszlás relatív entrópiájával mérjük. A 01-01. kiegészítésben tárgyalt divergenciát most kettes alapú logaritmussal számítjuk.
+Az oszlop **megkülönböztető információját** a két eloszlás relatív entrópiájával mérjük. Az I.1-01. kiegészítésben tárgyalt divergenciát most kettes alapú logaritmussal számítjuk.
 
 $$
 R_i=D_2(p_i\Vert q)
@@ -106,7 +106,7 @@ $$
 
 **A telítés próbája.** Ha mindkét szakasz szinte mindig foglalt, a foglaltságok aránya egyhez tart. A két dúsulás különbsége ekkor eltűnik, miközben a szabadenergiák különbsége változatlan maradhat. A bitek és az energia közötti átváltás tehát a mintavételi modelltől függ.
 
-A 01-01. jegyzet Landauer-korlátjában ugyancsak $k_{\mathrm B}T\ln 2$ szerepelt. Ott a memória entrópiacsökkenésének hőkövetkezményét vizsgáltuk. Itt a tényező a Boltzmann-súly természetes logaritmusának kettes alapra váltásából ered. [Stormo és Fields a specificitás és a szabadenergia kapcsolatáról](https://pubmed.ncbi.nlm.nih.gov/9581503/)
+Az I.1-01. jegyzet Landauer-korlátjában ugyancsak $k_{\mathrm B}T\ln 2$ szerepelt. Ott a memória entrópiacsökkenésének hőkövetkezményét vizsgáltuk. Itt a tényező a Boltzmann-súly természetes logaritmusának kettes alapra váltásából ered. [Stormo és Fields a specificitás és a szabadenergia kapcsolatáról](https://pubmed.ncbi.nlm.nih.gov/9581503/)
 
 ### 5. Egyetlen kötőhely mennyit árul el a sejtről?
 

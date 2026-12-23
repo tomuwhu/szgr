@@ -1,4 +1,4 @@
-# 04-03. Függvények növekedése, rendezések és prioritási sorok
+# I.4-03. Függvények növekedése, rendezések és prioritási sorok
 
 ### 1. Mitől függ egy algoritmus költsége?
 
@@ -333,7 +333,7 @@ Ha folyamatosan sürgős dokumentumok érkeznek, A korlátlan ideig várhat. Az 
 
 **1. Sok adatból csak a tíz legnagyobb kell.** Tartsunk fenn tízelemű minimumkupacot. A gyökér a megtartott elemek legkisebbike. Ha az új érték ennél nagyobb, lecseréljük a gyökeret, és lesüllyesztjük az új értéket. A többit elengedhetjük. Általánosan $2\le k\le n$ esetén $O(n\log k)$ idő és $O(k)$ tár elegendő. Rögzített tízes méretnél az idő lineáris.
 
-**2. A legrövidebb út keresése.** A [04.02. alfejezetben](../04-teruletek.md) Dijkstra algoritmusa mindig a legkisebb ideiglenes távolságot választotta. Most minimumkupacot érdemes használni. Javuló távolságnál új bejegyzést is beszúrhatunk. Kivételkor a már elavult, nagyobb értéket kihagyjuk. Így ugyanaz a csúcs többször szerepelhet a sorban.
+**2. A legrövidebb út keresése.** Az [I.4.02. alfejezetben](../04-teruletek.md) Dijkstra algoritmusa mindig a legkisebb ideiglenes távolságot választotta. Most minimumkupacot érdemes használni. Javuló távolságnál új bejegyzést is beszúrhatunk. Kivételkor a már elavult, nagyobb értéket kihagyjuk. Így ugyanaz a csúcs többször szerepelhet a sorban.
 
 **3. Reprodukálható mérés.** A mellékelt [JavaScript-fájl](04-03-algoritmusok.js) a kiegészítő anyagok mappájában Node.js segítségével indítható.
 
@@ -343,4 +343,4 @@ node 04-03-algoritmusok.js
 
 A `4 1 3 2` mintán mindkét rendezés hat kulcs-összehasonlítást végez. A buborékrendezés négy, a kupacrendezés hat cserét hajt végre. Egy ilyen kis példa jól szemlélteti a műveleteket, de nem dönti el, hogyan nő a költség nagy bemeneteken.
 
-[Labor](04-03-labor.html) · [04. fejezet](../04-teruletek.md) · [Tartalomjegyzék](../jegyzet.md)
+[Labor](04-03-labor.html) · [I.4. fejezet](../04-teruletek.md) · [Tartalomjegyzék](../jegyzet.md)

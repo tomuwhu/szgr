@@ -1,6 +1,6 @@
-# 25. Számítógép-hálózati protokollok
+# V.2. Számítógép-hálózati protokollok
 
-### 25.1. Miben kell megegyezniük a gépeknek?
+### V.2.1. Miben kell megegyezniük a gépeknek?
 
 Két számítógép között működő fizikai kapcsolat áll rendelkezésre. Az egyik elküld egy bájtsorozatot. Honnan tudja a másik, hol ér véget az üzenet, melyik programnak szól, és kell-e rá válaszolnia? Ezeket a kérdéseket a hálózati protokollok szabályozzák.
 
@@ -16,9 +16,9 @@ Sok protokoll működése állapotgéppel írható le. Ugyanannak az üzenetnek 
 
 **A szolgáltatás és a protokoll kapcsolata.** A távoli fájlátvitel egy szolgáltatás. Ezt többek között FTP, SFTP és HTTPS segítségével is megvalósíthatjuk. Az azonos cél ellenére a résztvevők eltérő üzeneteket és állapotokat használnak. Egy FTP-kliens ezért önmagában nem tud együttműködni egy kizárólag SFTP-t támogató szerverrel.
 
-A [24. fejezet](24-halozatok.md) az összeköttetések szerkezetével és teljesítményével foglalkozott. Most azt követjük végig, milyen szabályok szerint használják a gépek ezeket az összeköttetéseket.
+Az [V.1. fejezet](24-halozatok.md) az összeköttetések szerkezetével és teljesítményével foglalkozott. Most azt követjük végig, milyen szabályok szerint használják a gépek ezeket az összeköttetéseket.
 
-### 25.2. Rétegek és beágyazás
+### V.2.2. Rétegek és beágyazás
 
 Egy távoli dokumentum lekérésekor az alkalmazásnak ismernie kell a kérés és a válasz jelentését. Azt viszont, hogy a következő hálózati szakaszon optikai szál vagy rádiós kapcsolat továbbítja a jelet, másik réteg kezeli. A rétegezés lehetővé teszi, hogy az egyes feladatok megoldásai részben egymástól függetlenül változzanak.
 
@@ -38,7 +38,7 @@ Az OSI hét rétege fogalmi modell. Az internetes protokollkészlet az alkalmaz�
 
 Az útválasztó a beérkezett keretből kiemeli az IP-csomagot. A következő kapcsolaton új keretbe helyezi, és közben csökkenti a csomag élettartamát szabályozó mezőt. Az alkalmazás egyetlen üzenete több ilyen csomagra is szétosztható.
 
-### 25.3. MAC-cím, IP-cím, port és név
+### V.2.3. MAC-cím, IP-cím, port és név
 
 Ugyanaz a szerver egyszerre kínálhat webes felületet, levelezést és távoli terminált. A kézbesítés során többféle azonosítóra van szükség, mert más kérdés a célgép, a következő helyi állomás és a fogadó alkalmazás kiválasztása.
 
@@ -57,7 +57,7 @@ Egy távoli webhelyhez küldött első Ethernet-keret célcíme ilyenkor az átj
 
 A port 16 bites mező. A TCP és az UDP külön portnévteret használ, így ugyanaz a szám mindkét protokollban előfordulhat.
 
-### 25.4. IP és ICMP – kézbesítés és visszajelzés
+### V.2.4. IP és ICMP – kézbesítés és visszajelzés
 
 Az **Internet Protocol** feladata a csomagok továbbítása egymáshoz kapcsolt hálózatokon át. Az útválasztó a célcímet összeveti a továbbítási táblázat előtagjaival. Több illeszkedő útvonal közül a leghosszabb egyező előtag jelöli ki a legpontosabb bejegyzést.
 
@@ -75,9 +75,9 @@ Az **ICMP** a hálózati működéshez kapcsolódó vezérlő- és hibaüzenetek
 
 Egy ICMP-válasz igazolja, hogy az adott kérésre válasz érkezett. A webszerver állapotáról ettől még nincs információnk. Fordítva is lehetséges, hogy az ICMP-válaszokat szűrik, miközben a webes szolgáltatás működik.
 
-A helyi kézbesítés részletes leírása a [03-09. kiegészítőben](03-kiegészítő-anyagok/03-09-halozat.md) található.
+A helyi kézbesítés részletes leírása az [I.3-09. kiegészítőben](03-kiegészítő-anyagok/03-09-halozat.md) található.
 
-### 25.5. TCP – rendezett és megbízható bájtfolyam
+### V.2.5. TCP – rendezett és megbízható bájtfolyam
 
 A **Transmission Control Protocol** két végpont között kétirányú bájtfolyamot biztosít. A fogadó alkalmazás a bájtokat a küldés sorrendjében kapja meg. Ha a hálózat egy szegmenst elveszít, a TCP megpróbálja pótolni a hiányt. Tartós kapcsolatvesztés esetén a művelet hibával is végződhet.
 
@@ -101,7 +101,7 @@ A TCP az alkalmazási üzenetek határait nem őrzi meg. Két egymás utáni ír
 
 [A TCP specifikációja – RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html)
 
-### 25.6. UDP és QUIC – mit vállal a szállítási réteg?
+### V.2.6. UDP és QUIC – mit vállal a szállítási réteg?
 
 A **User Datagram Protocol** önálló adatüzeneteket, datagramokat továbbít. A fogadó az üzenethatárokat is érzékeli. Az UDP saját működésében nincs kapcsolatfelépítő kézfogás, sorszám szerinti újrarendezés vagy elveszett datagramokat pótló újraküldés.
 
@@ -121,7 +121,7 @@ A HTTP/3 ezt a lehetőséget használja ki. A QUIC jól mutatja, hogy az UDP fö
 
 [UDP – RFC 768](https://www.rfc-editor.org/rfc/rfc768.html) · [QUIC – RFC 9000](https://www.rfc-editor.org/rfc/rfc9000.html)
 
-### 25.7. DHCP és DNS – hogyan lesz a névből elérhető szolgáltatás?
+### V.2.7. DHCP és DNS – hogyan lesz a névből elérhető szolgáltatás?
 
 Amikor egy laptop csatlakozik egy új hálózathoz, két különböző feladat merül fel. A gépnek saját hálózati beállításokra van szüksége, majd meg kell találnia a keresett szolgáltatás címét.
 
@@ -142,7 +142,7 @@ Az A rekord IPv4-címet, az AAAA IPv6-címet, az MX levelezési kiszolgálót je
 
 Ha az átjáró elérhető, de a névfeloldás hibás, a böngésző már a webes kapcsolat létrehozása előtt elakadhat. A szolgáltatás IP-címe közben változatlanul elérhető lehet.
 
-### 25.8. HTTP és HTTPS – a web üzenetei
+### V.2.8. HTTP és HTTPS – a web üzenetei
 
 A **Hypertext Transfer Protocol** az erőforrásokra vonatkozó kéréseket és válaszokat írja le. A kliens megad egy műveletet, a cél erőforrást és a kérés értelmezéséhez szükséges további adatokat. A szerver állapotkóddal, fejlécmezőkkel és adott esetben tartalommal válaszol.
 
@@ -163,7 +163,7 @@ A **HTTPS** védett kapcsolaton közvetíti a HTTP üzeneteit. A HTTP/1.1 és a 
 
 [HTTP-szemantika – RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) · [HTTP/3 – RFC 9114](https://www.rfc-editor.org/rfc/rfc9114.html)
 
-### 25.9. TLS – mit jelent a védett kapcsolat?
+### V.2.9. TLS – mit jelent a védett kapcsolat?
 
 A **Transport Layer Security** több alkalmazási protokoll adatcseréjéhez használható. A webes kapcsolat mellett a levelezés és a fájlátvitel bizonyos változataiban is szerepet kap.
 
@@ -183,7 +183,7 @@ A TLS-kapcsolat és a webalkalmazásba történő bejelentkezés két külön fo
 
 [TLS 1.3 – RFC 8446](https://www.rfc-editor.org/rfc/rfc8446.html)
 
-### 25.10. SSH – távoli munkamenet
+### V.2.10. SSH – távoli munkamenet
 
 A **Secure Shell** védett kapcsolatot biztosít két hálózati végpont között. A felhasználó saját gépén jelenik meg a terminálablak, miközben a parancsértelmező és az általa indított programok egy távoli gépen futhatnak.
 
@@ -201,9 +201,9 @@ A korábban ismert gépkulcs változásának lehet szabályos oka, például sze
 
 Az SSH-kapcsolaton távoli terminál, önálló parancsvégrehajtás és fájlkezelési alrendszer is működhet. A tipikus kiszolgálói port a TCP 22.
 
-[Az SSH felépítése – RFC 4251](https://www.rfc-editor.org/rfc/rfc4251.html) · [13. Shellparancsok és jogosultságok](13-shell.md)
+[Az SSH felépítése – RFC 4251](https://www.rfc-editor.org/rfc/rfc4251.html) · [II.8. Shellparancsok és jogosultságok](13-shell.md)
 
-### 25.11. FTP, FTPS és SFTP – fájlátviteli protokollok
+### V.2.11. FTP, FTPS és SFTP – fájlátviteli protokollok
 
 A **File Transfer Protocol** külön kapcsolatot alkalmaz a vezérléshez és az adatátvitelhez. A vezérlőkapcsolaton a kliens műveleteket kér, a szerver pedig állapotüzenetekkel válaszol. A könyvtárlista vagy a fájl tartalma külön adatkapcsolaton érkezik.
 
@@ -224,7 +224,7 @@ Egy szerver támogathat kizárólag fájlkezelési hozzáférést úgy is, hogy 
 
 [FTP – RFC 959](https://www.rfc-editor.org/rfc/rfc959.html) · [FTP TLS-védelemmel – RFC 4217](https://www.rfc-editor.org/rfc/rfc4217.html)
 
-### 25.12. Az elektronikus levelezés protokolljai
+### V.2.12. Az elektronikus levelezés protokolljai
 
 Egy e-mail elküldése és elolvasása eltérő kommunikációs feladatokat jelent. A feladó alkalmazása átadja a levelet a saját szolgáltatójának. A szolgáltató továbbítja a címzett levelezőrendszeréhez, majd a címzett valamelyik eszközéről megnyitja a postafiókot.
 
@@ -248,7 +248,7 @@ A **POP3** elsősorban az üzenetek lekérésére épül. A kliens a beállítá
 
 [SMTP – RFC 5321](https://www.rfc-editor.org/rfc/rfc5321.html) · [IMAP4rev2 – RFC 9051](https://www.rfc-editor.org/rfc/rfc9051.html)
 
-### 25.13. Protokollok és szokásos portszámok
+### V.2.13. Protokollok és szokásos portszámok
 
 A portszámok közös kiindulópontot adnak a kliensnek és a kiszolgálónak. Az alábbi táblázat a gyakori alapértelmezéseket mutatja. Eltérő beállítás is lehetséges, ezért a portszám önmagában nem bizonyítja, hogy milyen alkalmazás működik az adott végponton.
 
@@ -271,4 +271,4 @@ Az FTP adatkapcsolata szándékosan nem kapott egyetlen általános célportot a
 
 **A rétegek összekapcsolása.** Egy webes jegyzet megnyitásakor a hálózati beállítások már rendelkezésre állhatnak, a DNS-válasz még érvényes lehet, és egy meglévő védett kapcsolat is újra felhasználható. Ezért két azonos oldalmegnyitás eltérő számú hálózati üzenettel járhat.
 
-[IANA – szolgáltatásnevek és portszámok](https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml) · [24. Hálózati topológiák](24-halozatok.md) · [Tartalomjegyzék](jegyzet.md) · [26. Internetes rendszerek](26-internetes-rendszerek.md)
+[IANA – szolgáltatásnevek és portszámok](https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml) · [V.1. Hálózati topológiák](24-halozatok.md) · [Tartalomjegyzék](jegyzet.md) · [V.3. Internetes rendszerek](26-internetes-rendszerek.md)

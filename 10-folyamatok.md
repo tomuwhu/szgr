@@ -1,8 +1,8 @@
-# 10. Folyamatok, szálak, CPU-ütemezés és erőforrás-allokáció
+# II.5. Folyamatok, szálak, CPU-ütemezés és erőforrás-allokáció
 
-### 10.1. Mit futtat a számítógép?
+### II.5.1. Mit futtat a számítógép?
 
-Egy tantermi gépen a böngésző PDF-et tölt le, a szerkesztőben gépelünk, a háttérben pedig egy program megszámolja a fájlokat. A háttértáron közben változatlanul ott van a [04-05. részben](04-kiegészítő-anyagok/04-05-c-nyelv.md) elkészített fájlszámláló. Ha kétszer indítjuk el, hány programunk és hány futó példányunk van?
+Egy tantermi gépen a böngésző PDF-et tölt le, a szerkesztőben gépelünk, a háttérben pedig egy program megszámolja a fájlokat. A háttértáron közben változatlanul ott van az [I.4-05. részben](04-kiegészítő-anyagok/04-05-c-nyelv.md) elkészített fájlszámláló. Ha kétszer indítjuk el, hány programunk és hány futó példányunk van?
 
 A **program** utasítások és adatok véges leírása. A **folyamat** (process, processzus) a végrehajtáshoz létrehozott környezet. A **szál** (thread, fonál) ezen belül egy önálló végrehajtási út. Egy programfájlból két indítással két külön folyamatot kaphatunk, mindegyikben saját kezdeti szállal.
 
@@ -18,9 +18,9 @@ A két példabeli folyamatazonosítót a szemléltetéshez választottuk. A két
 
 A fejezetben két döntésre keresünk választ. **Ki kapja meg a következő időszakra a processzort?** És **ki kaphat meg egy erőforrást úgy, hogy később a többi munka is befejeződhessen?** A processzort rendszeresen vissza lehet venni. Egy félig elvégzett nyomtatásnál vagy lefoglalt adatbázisrekordnál más megoldásra lehet szükség.
 
-[Interaktív labor](10-labor.html) · [09. Fájlrendszerek](09-fajlrendszerek.md) · [Tartalomjegyzék](jegyzet.md)
+[Interaktív labor](10-labor.html) · [II.4. Fájlrendszerek](09-fajlrendszerek.md) · [Tartalomjegyzék](jegyzet.md)
 
-### 10.2. A folyamat létrehozása és nyilvántartása
+### II.5.2. A folyamat létrehozása és nyilvántartása
 
 Egy parancs indításakor a rendszer azonosítja a futtatható állományt, létrehozza vagy előkészíti a végrehajtási környezetet, beállítja a program memóriaképét és az argumentumokat. A kezdeti szál ezután ütemezhetővé válik.
 
@@ -39,7 +39,7 @@ A tankönyvi **folyamatleíró blokk** (PCB) és **szálleíró blokk** (TCB) a 
 
 **Befejezés.** A program kilépési állapotot adhat vissza. A szülő ezt átveheti, így megkülönböztetheti a sikeres nulla találatot a sikertelen könyvtárbejárástól. Egy befejezett Unix-gyermekről az állapot átvételéig maradhat nyilvántartási bejegyzés. Az ilyen zombifolyamat már nem végez számítást.
 
-### 10.3. Életciklus és állapotátmenetek
+### II.5.3. Életciklus és állapotátmenetek
 
 A következő modellben egyetlen végrehajtási szálat követünk. Egyszálú folyamatnál az állapotok a folyamat viselkedését is jól leírják. Többszálú folyamatban az egyik szál várakozhat, miközben a másik fut.
 
@@ -58,7 +58,7 @@ A következő modellben egyetlen végrehajtási szálat követünk. Egyszálú f
 
 **Miért számít a különbség?** Ha egy program futásra készen áll sorban, több processzoridő segíthet. Ha hálózati válaszra vár, ugyanaz a beavatkozás alig változtat a befejezési időn. Visszatérhetünk a [rendszerhívási laborhoz](07-labor.html#call), ahol a háttértárra váró A helyett B kapja meg a magot.
 
-### 10.4. Mit osztanak meg a szálak?
+### II.5.4. Mit osztanak meg a szálak?
 
 Egy képfeldolgozó program négy szála ugyanazon kép négy különböző sávját szűri. A kép tárolására elég lehet egyetlen közös bemeneti tömb. A négy szál különböző helyen jár a ciklusban, ezért saját sorindexre és végrehajtási állapotra van szüksége.
 
@@ -77,7 +77,7 @@ Ha az eredeti képre írnánk vissza az eredményeket, egy szál már módosíto
 
 [Microsoft – folyamatok és szálak](https://learn.microsoft.com/en-us/windows/win32/procthread/about-processes-and-threads)
 
-### 10.5. Versenyhelyzet – amikor két növelésből egy marad
+### II.5.5. Versenyhelyzet – amikor két növelésből egy marad
 
 Két szál két külön könyvtárban talál egy-egy fájlt. A közös számláló értéke kezdetben 7. A növelést most három külön műveletre bontjuk: olvasás, helyi növelés, visszaírás.
 
@@ -98,7 +98,7 @@ A második írás ugyanazt a nyolcat rögzíti, pedig az eredménynek kilencnek 
 
 A labor külön-külön oszthatatlan lépéseket modellez. C-ben egy közös, nem atomi változó szinkronizálatlan, ütköző elérése adatsértő versengést okozhat, amelynek viselkedése nem definiált. A táblázat lehetséges gépi eseménysor, nem a C nyelv összes lehetséges eredményének felsorolása.
 
-### 10.6. Az ütemező és a környezetváltás
+### II.5.6. Az ütemező és a környezetváltás
 
 Az **ütemező** a futásra kész végrehajtási egységek közül választ. A döntés végrehajtásakor a rendszer elmenti a félretett szál folytatásához szükséges adatokat, majd visszaállítja a kiválasztott szál környezetét. Ezt nevezzük környezetváltásnak.
 
@@ -114,7 +114,7 @@ $$U=\frac{q}{q+s}.$$
 
 Ha $q=4$ ms és $s=0{,}1$ ms, akkor $U\approx97{,}6\%$. Ha $q=0{,}4$ ms, ugyanez az arány 80%. Ezek szemléltető paraméterek. A laborban először elhanyagoljuk a váltási időt, hogy a választási szabályokat közvetlenül hasonlíthassuk össze.
 
-### 10.7. Mit mérünk az idődiagramon?
+### II.5.7. Mit mérünk az idődiagramon?
 
 A következő példákban egyetlen mag dolgozik. Négy egyszálú feladat érkezik különböző időpontokban. Feladatonként egyetlen CPU-szakaszt feltételezünk, eszközvárakozás nélkül. A kisebb prioritásszám erősebb prioritást jelent.
 
@@ -141,7 +141,7 @@ Ha B a 2. időpontban érkezik, rögtön elindul, de csak a 9. időpontban fejez
 
 [3. kísérlet – az öt ütemező](10-labor.html#cpu) · [OSTEP – CPU-ütemezés](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf)
 
-### 10.8. Érkezési sorrend és a legrövidebb munka
+### II.5.8. Érkezési sorrend és a legrövidebb munka
 
 **FCFS – First Come, First Served.** A kész sor elejéről vesszük ki a legrégebben érkezett feladatot. A példában A indul. Mire a 7. időpontban befejezi a számítást, a többi három feladat már megérkezett.
 
@@ -165,7 +165,7 @@ A 7. időpontban C következik. Utána B és D azonos hosszúságú, ezért a ko
 
 A valódi rendszer általában nem ismeri előre a következő CPU-szakasz hosszát. Korábbi mérésekből becsülhet, az elhibázott becslés azonban módosítja a sorrendet.
 
-### 10.9. Megszakítható legrövidebb idő és prioritások
+### II.5.9. Megszakítható legrövidebb idő és prioritások
 
 **SRTF – Shortest Remaining Time First.** A döntéshez az eredeti futásigény helyett a még szükséges CPU-időt figyeljük. Egy új érkezés a pillanatnyilag futó munkát is kiszoríthatja.
 
@@ -186,9 +186,9 @@ Az A végül kilenc egységet vár, B egyet, C nullát, D kettőt. Az átlag há
 
 Ha mindig újabb magas prioritású feladatok érkeznek, egy alacsonyabb rangú feladat korlátlan ideig várhat. Ez a **kiéheztetés**. Az öregítés során a várakozással fokozatosan javítjuk egy feladat rangját.
 
-### 10.10. Round Robin – időosztás körkörös sorral
+### II.5.10. Round Robin – időosztás körkörös sorral
 
-A Round Robin (RR) a [04-04. részben](04-kiegészítő-anyagok/04-04-adatszerkezetek.md) látott sorra épít. Az első kész feladat legfeljebb egy kvantumig fut. Ha marad munkája, a sor végére kerül. A példában a kvantum két időegység. A határon újonnan érkezők a visszaálló feladat elé kerülnek.
+A Round Robin (RR) az [I.4-04. részben](04-kiegészítő-anyagok/04-04-adatszerkezetek.md) látott sorra épít. Az első kész feladat legfeljebb egy kvantumig fut. Ha marad munkája, a sor végére kerül. A példában a kvantum két időegység. A határon újonnan érkezők a visszaálló feladat elé kerülnek.
 
 ![Két időegységes Round Robin ütemezés idődiagrammal és a négy feladat kiszámított mutatóival.](10-panel.png)
 
@@ -200,7 +200,7 @@ A 2 egység felső határ. Ha egy munka korábban befejeződik, a maradék időt
 
 **Próba.** A [laborban](10-labor.html#cpu) állíts be 8-as kvantumot. Minden munka belefér az első időszeletébe. Az eredmény ezen az adatsoron megegyezik az FCFS ütemezésével.
 
-### 10.11. Az ütemezők összehasonlítása
+### II.5.11. Az ütemezők összehasonlítása
 
 Minden sorban ugyanazokat az érkezési időket és futásigényeket használjuk. Az átlagokat a négy feladatra számoljuk. Két különböző feladat közvetlen egymásutánját számítjuk váltásnak. Az első indítást és az üresjáratot kihagyjuk.
 
@@ -220,7 +220,7 @@ Ha a váltásokat utólag egyenként 0,1 egységgel terheljük, a rögzített RR
 
 **Önálló mérés.** A kezdőadatok visszaállítása után módosítsd A érkezését 8-ra. Most a legelső érkezés B lesz a 2. időpontban. Az első két cellában üresjáratot kell látnod. Ez az idő egyik feladat várakozásába sem számít bele.
 
-### 10.12. Többmagos gépek és valós ütemezők
+### II.5.12. Többmagos gépek és valós ütemezők
 
 Egy magon a szálak felváltva haladhatnak. Több magon egy időben több utasítássor is végrehajtható. A két lehetőség közötti különbség különösen akkor számít, amikor sok számítás és kevés eszközvárakozás van.
 
@@ -234,11 +234,11 @@ A példában tetszőlegesen sok maggal is legfeljebb ötszörös a gyorsulás. A
 
 **Terheléselosztás.** Egy szálat át lehet helyezni egy kevésbé terhelt magra. A korábbi mag gyorsítótárában maradt adatok miatt az áthelyezésnek lehet költsége. A CPU-affinitás azt korlátozhatja, mely logikai processzorokon futhat egy szál.
 
-**Valós példa.** A Linux EEVDF ütemezési elve nyilvántartja, hogy egy feladat az arányos részesedéséhez képest mennyi CPU-időt kapott. A választásra jogosultak közül a legkorábbi virtuális határidejűt részesíti előnyben. A virtuális határidő belső ütemezési adat. Nem azonos a [06. fejezetben](06-operacios-rendszerek.md) látott érzékelő fizikai határidejével.
+**Valós példa.** A Linux EEVDF ütemezési elve nyilvántartja, hogy egy feladat az arányos részesedéséhez képest mennyi CPU-időt kapott. A választásra jogosultak közül a legkorábbi virtuális határidejűt részesíti előnyben. A virtuális határidő belső ütemezési adat. Nem azonos a [II.1. fejezetben](06-operacios-rendszerek.md) látott érzékelő fizikai határidejével.
 
 [Linux kernel – EEVDF](https://docs.kernel.org/scheduler/sched-eevdf.html)
 
-### 10.13. Erőforrások allokálása – mennyiségek és szabályok
+### II.5.13. Erőforrások allokálása – mennyiségek és szabályok
 
 Az **allokáció** során a rendszer erőforrást rendel egy folyamathoz vagy feladatcsoporthoz. A felhasználás befejezésekor az újrahasználható erőforrás visszakerülhet a szabad készletbe. A kiosztás egységét az erőforrás tulajdonságai határozzák meg.
 
@@ -258,7 +258,7 @@ Egy 25 ms-os keret minden 100 ms-ban ezzel szemben felső korlátot szabhat. A g
 
 [Linux kernel – cgroup v2](https://docs.kernel.org/admin-guide/cgroup-v2.html)
 
-### 10.14. A bankáralgoritmus – miből áll egy biztonságos állapot?
+### II.5.14. A bankáralgoritmus – miből áll egy biztonságos állapot?
 
 Három folyamat kétféle újrahasználható erőforrást kér. X-ből és Y-ból egyaránt három példány van. Minden folyamat előre megadja a legnagyobb egyidejű igényét. Feltesszük, hogy ha a teljes hátralévő igényt megkapja, véges időn belül befejeződik és mindent visszaad.
 
@@ -283,7 +283,7 @@ Egy állapot **biztonságos**, ha találunk legalább egy olyan sorrendet, amely
 
 [Bankáralgoritmus és biztonságos állapotok – UIC](https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/7_Deadlocks.html)
 
-### 10.15. Ugyanaz a kérés két különböző folyamattól
+### II.5.15. Ugyanaz a kérés két különböző folyamattól
 
 A szabad készlet $(1,1)$. B és C külön-külön próbálkozik egyetlen X egység megszerzésével. Mindkét kérés belefér a saját hátralévő igénybe, és a kért egység ténylegesen rendelkezésre áll.
 
@@ -297,7 +297,7 @@ A maradék $(0,1)$. B visszaadja a nála lévő $(2,1)$ készletet, így $(2,2)$
 
 A **nem biztonságos állapot** azt jelenti, hogy a megadott maximumok mellett nincs garantált befejezési sorrend. Tényleges holtpont akkor állhat elő, ha a folyamatok már valóban olyan erőforrásokra várnak, amelyeket csak egymás előrehaladása révén kaphatnának meg. A maximumnál kisebb valós igény esetén még lehet kiút.
 
-### 10.16. Összefoglaló műhely – egy túlterhelt tantermi szerver
+### II.5.16. Összefoglaló műhely – egy túlterhelt tantermi szerver
 
 Egy tantermi gépen többen indítanak fordítást, egy program fájlokat keres, közben nyomtatási kérések is érkeznek. A felhasználók szerint „lassú a gép”. Milyen adatok alapján döntenénk a beavatkozásról?
 
@@ -316,4 +316,4 @@ A CPU oszlop felhalmozott processzoridő másodpercben. Egy órák óta működ�
 
 A következő fejezetben a memória kiosztását vizsgáljuk meg. Hogyan láthat több folyamat nagy saját címteret, és milyen következménye van, ha az éppen szükséges lapok már nem férnek el egyszerre a RAM-ban?
 
-[Interaktív labor](10-labor.html) · [Tartalomjegyzék](jegyzet.md) · [11. Memóriakezelés és virtuális memória](11-memoria.md)
+[Interaktív labor](10-labor.html) · [Tartalomjegyzék](jegyzet.md) · [II.6. Memóriakezelés és virtuális memória](11-memoria.md)

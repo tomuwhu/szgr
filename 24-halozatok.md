@@ -1,6 +1,6 @@
-# 24. Hálózati topológiák és a hálózatok jellemzői
+# V.1. Hálózati topológiák és a hálózatok jellemzői
 
-### 24.1. Mitől működik együtt több számítógép?
+### V.1.1. Mitől működik együtt több számítógép?
 
 Egy tanteremben a hallgatók elérik a helyi fájlszervert és a nyomtatót, de egyetlen külső weboldal sem töltődik be. A szomszéd teremben közben zavartalan az internetezés. Mielőtt újraindítanánk bármelyik eszközt, érdemes lerajzolni, melyik adatút melyik kapcsolaton halad át.
 
@@ -12,9 +12,9 @@ Az otthoni készülék egyetlen dobozban egyesítheti az útválasztó, a kapcso
 
 A fejezethez tartozó [interaktív labor](24-labor.html) három külön kérdést vizsgál. Maradt-e járható út? Mennyi idő alatt ér célba az adat? Mi történik, ha a csomagok gyorsabban érkeznek, mint amilyen gyorsan továbbíthatók?
 
-Az egyes készülékek belső működését a [03-09. Hálózati eszközök és az adat útja](03-kiegészítő-anyagok/03-09-halozat.md) kiegészítő tárgyalja.
+Az egyes készülékek belső működését az [I.3-09. Hálózati eszközök és az adat útja](03-kiegészítő-anyagok/03-09-halozat.md) kiegészítő tárgyalja.
 
-### 24.2. Kiterjedés, átviteli közeg és szervezés
+### V.1.2. Kiterjedés, átviteli közeg és szervezés
 
 A hálózatokat több, egymástól független szempont szerint osztályozhatjuk. Az egyetemi hálózat lehet egyszerre helyi kiterjedésű, fizikailag fa szerkezetű, részben vezeték nélküli, és működhetnek rajta központosított szolgáltatások.
 
@@ -34,7 +34,7 @@ A megnevezésekhez nem tartozik minden helyzetre érvényes méterhatár. A WLAN
 
 Tervezéskor ezért külön kérdés, hogy hol vannak az eszközök, hogyan kötjük össze őket, és milyen szolgáltatást nyújtanak egymásnak.
 
-### 24.3. A hálózat mint gráf
+### V.1.3. A hálózat mint gráf
 
 Az eszközöket pontokkal, a közvetlen kapcsolatokat élekkel ábrázoljuk. A gráf csúcsainak halmaza V, éleinek halmaza E. Az alábbi láncban hét pontot hat él köt össze.
 
@@ -54,7 +54,7 @@ A további topológiai ábrákon a sötét pontok a kiválasztott végpontok. A 
 
 A labor egy élt egy ugrásnak tekint. A rajzon ábrázolt fizikai kapcsolók száma ezért nem azonos automatikusan az IP-szinten mért ugrásszámmal.
 
-### 24.4. Sín – többen ugyanazon a közegen
+### V.1.4. Sín – többen ugyanazon a közegen
 
 A klasszikus **síntopológiában** az állomások közös gerincvezetékre csatlakoznak. A korai koaxiális Ethernet-hálózatokban a gerinc két végét az átviteli közeghez illeszkedő lezárással látták el, hogy csökkentsék a jel visszaverődését.
 
@@ -68,7 +68,7 @@ A közös gerinc nem azonos a lánccal. A láncban két szomszéd között kül�
 
 A [topológiai labor](24-labor.html#ut) pont–pont kapcsolatokat modellez, ezért a közös sín működését külön ábra szemlélteti. A közeg megosztása és az önálló kapcsolatok közötti különbség a mai vezetékes és rádiós hálózatok megértéséhez is szükséges.
 
-### 24.5. Csillag – egy központ, külön végponti kapcsolatok
+### V.1.5. Csillag – egy központ, külön végponti kapcsolatok
 
 A csillagban minden külső pont saját kapcsolattal éri el a központot. Egy számítógépteremben ez általában azt jelenti, hogy minden munkaállomástól külön kábel vezet a kapcsolószekrényhez.
 
@@ -82,7 +82,7 @@ A példában G a kapcsoló, A és D két számítógép. Az adat A-tól G-ig, ma
 
 A számláló a központi eszközt is beleszámítja a hét pontba. Ha kizárólag a hat tanulói gép közötti kapcsolatokat vizsgálnánk, már a kiinduló állapotban is csak 15 párunk lenne.
 
-### 24.6. Gyűrű – kerülőút egyetlen szakadás után
+### V.1.6. Gyűrű – kerülőút egyetlen szakadás után
 
 A gyűrűben minden pont két szomszédhoz kapcsolódik. Az ábrán az élek mindkét irányban járhatók. A és D között az A–B–C–D út három ugrás, az A–G–F–E–D négy ugrás.
 
@@ -96,7 +96,7 @@ Ha ezután az EF élt is megszakítjuk, az A, B, F, G pontok és a C, D, E ponto
 
 Ez a kétirányú gráf szerkezeti tulajdonsága. Az egyirányú gyűrű, a vezérjeles hozzáférés és a tartalék útra átkapcsoló hálózat külön működési szabályokat használhat. A kábelezés önmagában még nem garantálja az automatikus helyreállást.
 
-### 24.7. Fa – hálózati hierarchia egy iskolában
+### V.1.7. Fa – hálózati hierarchia egy iskolában
 
 Egy iskola két emeletén két-két tanterem működik. A és B az első, C és D a második emelet végpontjai. E és F az emeleti kapcsolók, G az épület központi kapcsolója.
 
@@ -114,7 +114,7 @@ Egy n pontból álló összefüggő fa pontosan n − 1 élet tartalmaz. Bármel
 
 A bevezető példában a működő helyi nyomtató és fájlszerver arra utalhat, hogy az emeleti hálózat ép. Ha mindkét szolgáltatás ugyanazon az emeleten van, érdemes megvizsgálni a felmenő kapcsolatot. A tünetből azonban önmagában még nem következik kábelhiba. Hibás alapértelmezett átjáró vagy névfeloldási probléma is okozhat hasonló jelenséget.
 
-### 24.8. Részleges és teljes háló – mennyibe kerül a tartalék út?
+### V.1.8. Részleges és teljes háló – mennyibe kerül a tartalék út?
 
 A részlegesen összekapcsolt hálóban (*partial mesh*) egyes pontok között közvetlen összeköttetés van, más pontok közvetítőkön át érik el egymást. A gyűrűt három további éllel egészítettük ki. A és D között így már az A–E–D út is választható.
 
@@ -130,7 +130,7 @@ $$
 
 Hét ponthoz 21, húszhoz 190, százhoz 4950 kapcsolat kellene. Egy újabb pont csatlakoztatásakor minden meglévő ponthoz új él szükséges. A teljes fizikai háló költségét a kábelek mellett a portok, a szerelés és az üzemeltetés is növeli. Ezért gyakran csak a legfontosabb csomópontok kapnak több független kapcsolatot.
 
-### 24.9. Hibrid hálózat és valódi hibatűrés
+### V.1.9. Hibrid hálózat és valódi hibatűrés
 
 A gyakorlatban egy épületben több topológia is találkozhat. Az alábbi hálózat két szélén csillagszerű elrendezés, középen háromszög található. Az előző iskolai fához képest egyetlen új vezeték jelent meg E és F között.
 
@@ -144,7 +144,7 @@ A [laborban](24-labor.html#ut) válasszuk a Hibrid hálózatot. A legrövidebb �
 
 A labor azonnal megtalálja a még létező legrövidebb utat. Egy valós hálózatban idő kell a kiesés felismeréséhez és a továbbítási állapot módosításához. Ezt a helyreállási időt külön kell mérni.
 
-### 24.10. A topológiák számszerű összehasonlítása
+### V.1.10. A topológiák számszerű összehasonlítása
 
 A táblázat azonos, hétpontos hálózatokat vizsgál ép állapotban. Minden él kétirányú, költsége egy. A kapcsolatok fizikai hossza a rajzon nem befolyásolja a számítást.
 
@@ -164,7 +164,7 @@ Az elérhető párok számításához minden működő pontból elindíthatunk e
 
 **A rövidebb út nem mindig gyorsabb.** Egy közvetlen rádiós kapcsolat késleltetése lehet 20 ms, míg két optikai szakasz egyenként 2 ms többletet jelent. Ha az időt akarjuk minimalizálni, az éleket időértékekkel kell súlyozni. Nemnegatív súlyokra például Dijkstra algoritmusa használható.
 
-### 24.11. Kapacitás, átviteli sebesség és hasznos adat
+### V.1.11. Kapacitás, átviteli sebesség és hasznos adat
 
 Egy kapcsoló három munkaállomást szolgál ki. Mindegyik egyszerre szeretne 60 Mbit/s sebességgel adatot küldeni ugyanarra a szerverre. A szerver felé egyetlen 100 Mbit/s-os kimenet vezet.
 
@@ -182,7 +182,7 @@ Ha a három folyam egyenlő részt kapna a kimenetből, egyenként körülbelül
 
 Egy 500 MB-os állomány 4 milliárd bit. A teljes 100 Mbit/s-ot hasznos adatokra fordítva 40 másodperc kellene az átvitelhez. A mért 80 Mbit/s-os hasznos sebesség mellett ugyanez 50 másodperc. Itt a mega előtag egymilliót, egy bájt nyolc bitet jelent.
 
-### 24.12. Késleltetés – miért nem érkezik meg azonnal a csomag?
+### V.1.12. Késleltetés – miért nem érkezik meg azonnal a csomag?
 
 Egy 1500 bájtos csomag 12 000 bitből áll. Ha az összeköttetés 12 Mbit/s-os, a bitek sorban történő kibocsátása egy ezredmásodpercig tart. Ettől független kérdés, mennyi idő alatt jut el a jel a vezeték másik végére.
 
@@ -204,7 +204,7 @@ Az **RTT** (*round-trip time*) az oda-vissza út ideje. Tartalmazhatja a válasz
 
 Egy webalkalmazásban húsz, egymás válaszára váró kérés 80 ms-os RTT mellett önmagában mintegy 1,6 másodpercnyi várakozást jelenthet. A párhuzamosítható kéréseknél ezek az időszakok részben átfedhetik egymást.
 
-### 24.13. Szimuláció – négy csomag három kapcsolaton
+### V.1.13. Szimuláció – négy csomag három kapcsolaton
 
 A [második szimulációban](24-labor.html#csomag) a forrás négy, egyenként 1500 bájtos csomagot küld. A három kapcsolat sebessége rendre 12, 6 és 12 Mbit/s. A köztes eszköz minden csomagot teljes egészében fogad, mielőtt továbbküldi. Ez a tárolva továbbítás (*store-and-forward*) modellje.
 
@@ -223,7 +223,7 @@ Az első csomag 4 ms alatt ér célba. A második már az első továbbításáv
 
 Emeljük a második kapcsolatot 12 Mbit/s-ra. Az első csomag ideje 3 ms, a negyediké 6 ms. Állítsunk most szakaszonként 1 ms terjedési időt is. Az első és az utolsó érkezés egyaránt 3 ms-mal későbbre tolódik, mert három szakaszon haladnak át.
 
-### 24.14. Szimuláció – várakozási sor, csomagvesztés és jitter
+### V.1.14. Szimuláció – várakozási sor, csomagvesztés és jitter
 
 A [harmadik szimulációban](24-labor.html#puffer) időlépésenként hét csomag érkezik, öt továbbítható, és nyolc maradhat a pufferben. A modellben az adott lépésben érkezők is részt vehetnek az azonnali kiszolgálásban. A nyolcas korlát a lépés végén várakozó csomagokra vonatkozik.
 
@@ -243,7 +243,7 @@ Növeljük a puffert 24-re. A tizenkettedik lépés végéig nincs veszteség, d
 
 A késleltetés ingadozását gyakran **jitternek** nevezik. Ha az egymást követő hangcsomagok hol 20, hol 65 ms alatt érkeznek meg, a lejátszó rövid ideig gyűjtheti őket az egyenletes lejátszáshoz. A hosszabb várakozás viszont beszélgetés közben érezhető késést okozhat.
 
-### 24.15. Vezetékes és vezeték nélküli hálózatok
+### V.1.15. Vezetékes és vezeték nélküli hálózatok
 
 Egy laborban húsz laptop ugyanahhoz a hozzáférési ponthoz csatlakozik. A hálózat ábrája csillagra emlékeztet, de a rádiós közeg használata másként alakul, mint húsz külön kapcsolóportra kötött számítógépnél.
 
@@ -260,7 +260,7 @@ A **rádiós adásidő** megértéséhez vegyünk két eszközt. Az egyik 100, a
 
 A lassú végpont így azonos adatmennyiség mellett is több közös időt használhat. A hozzáférési pont jó elhelyezése ezért más eszközök számára is javíthatja a rendelkezésre álló kapacitást.
 
-### 24.16. Esettanulmány – két informatikaterem hálózata
+### V.1.16. Esettanulmány – két informatikaterem hálózata
 
 Az iskola két termében egyenként 15 munkaállomás van. A két terem saját kapcsolója egy-egy 1 Gbit/s-os felmenő ággal csatlakozik az épület központi kapcsolójához. A helyi szerver egyetlen 1 Gbit/s-os porton érhető el. Az iskola internetkapcsolata 300 Mbit/s.
 
@@ -272,4 +272,4 @@ Az iskola két termében egyenként 15 munkaállomás van. A két terem saját k
 
 A topológia az útvonalakat határozza meg, a kapacitás az időegységenként továbbítható mennyiséget, a késleltetés az egyes csomagok útjának idejét. A következő fejezetben az adatcserét szabályozó protokollok kerülnek előtérbe.
 
-[Interaktív hálózati labor](24-labor.html) · [03-09. Hálózati eszközök](03-kiegészítő-anyagok/03-09-halozat.md) · [23. Külső JavaScript-könyvtárak](23-cdnjs.md) · [Tartalomjegyzék](jegyzet.md) · [25. Számítógép-hálózati protokollok](25-protokollok.md)
+[Interaktív hálózati labor](24-labor.html) · [I.3-09. Hálózati eszközök](03-kiegészítő-anyagok/03-09-halozat.md) · [IV.4. Külső JavaScript-könyvtárak](23-cdnjs.md) · [Tartalomjegyzék](jegyzet.md) · [V.2. Számítógép-hálózati protokollok](25-protokollok.md)

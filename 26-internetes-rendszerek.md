@@ -1,6 +1,6 @@
-# 26. Internetes rendszerek működése
+# V.3. Internetes rendszerek működése
 
-### 26.1. Egy kattintás útja
+### V.3.1. Egy kattintás útja
 
 Egy hallgató beírja az „A jegyzet átolvasása” címet, majd a Hozzáadás gombra kattint. A feladat megjelenik a listában. A lap újratöltése után is ott marad. Hol tárolódott az új sor, és kitől kapta a 4-es azonosítót?
 
@@ -10,9 +10,9 @@ A [mintaprojektben](26-labor.zip) a böngésző csak a címet küldi el. Az azon
 
 A **frontend** kezeli a felhasználóval való párbeszédet. A **backend** fogadja a kéréseket, érvényesíti a szolgáltatás szabályait és kezeli a közös adatokat. A **fullstack** kifejezés a kliensoldaltól a szerveroldalig terjedő teljes alkalmazásra, illetve az ezeket átfogó fejlesztési munkára utal.
 
-A [25. fejezetben](25-protokollok.md) a HTTP üzeneteit vizsgáltuk. Most azt követjük végig, hogyan lesz ezekből az üzenetekből egy működő alkalmazás.
+Az [V.2. fejezetben](25-protokollok.md) a HTTP üzeneteit vizsgáltuk. Most azt követjük végig, hogyan lesz ezekből az üzenetekből egy működő alkalmazás.
 
-### 26.2. Hol fut a program, és hol él az adat?
+### V.3.2. Hol fut a program, és hol él az adat?
 
 A webalkalmazás két oldalán akár ugyanaz a programozási nyelv is használható. A mintában a JavaScript a Chrome-ban és a Node.js környezetében is fut. A két program külön memóriát használ. A böngészőből elérhető `document` a megnyitott oldalhoz tartozik, a szerver pedig egymástól független böngészőablakok kéréseit is fogadhatja.
 
@@ -34,7 +34,7 @@ A két portot ugyanaz a Node.js-folyamat nyitja meg. A 8126-os kiszolgáló a fe
 
 Tartós rendszerben a modell például adatbázist használhat. A tartós tárolás, az adatokhoz való hozzáférés szabályozása és a több felhasználótól érkező egyidejű módosítások összehangolása külön tervezési feladat.
 
-### 26.3. MVC – modell, nézet és vezérlő
+### V.3.3. MVC – modell, nézet és vezérlő
 
 Az MVC (*Model–View–Controller*) a program részeinek felelősségét választja szét. A feladatlistában három különböző kérdést kell megválaszolni. Mi számít érvényes feladatnak? Hogyan jelenjen meg? Mit tegyen a rendszer, amikor új feladat érkezik?
 
@@ -52,7 +52,7 @@ Klasszikus szerveroldali MVC-ben a vezérlő a modell eredményét egy nézetsab
 
 A frontend és backend a végrehajtás helyét, az MVC a felelősségeket írja le. Ugyanabban a rendszerben mindkét felosztás hasznos lehet.
 
-### 26.4. JSON – a közös adatformátum
+### V.3.4. JSON – a közös adatformátum
 
 A JSON (*JavaScript Object Notation*) szöveges adatcsere-formátum. A szerver által visszaküldött feladatot más programnyelven írt kliens is feldolgozhatja, ha ismeri az egyes mezők jelentését.
 
@@ -79,9 +79,9 @@ Az `{"kesz":"false"}` és az `{"kesz":false}` egyaránt szabályos JSON. Az els�
 
 A JSON-ban nincs megjegyzés, záró vessző, függvény vagy `undefined` érték. A dátum formájáról külön megállapodás szükséges. A `null` mező és a hiányzó mező jelentése is eltérhet, különösen részleges módosításkor.
 
-A hálózaton cserélt JSON szöveget UTF-8-ban továbbítjuk. Az ékezetes címek bájtszáma ezért eltérhet a látható betűk számától. A kódolást a [15. fejezet](15-szovegfajlok.md), a formátumot az [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html) tárgyalja.
+A hálózaton cserélt JSON szöveget UTF-8-ban továbbítjuk. Az ékezetes címek bájtszáma ezért eltérhet a látható betűk számától. A kódolást a [III.1. fejezet](15-szovegfajlok.md), a formátumot az [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html) tárgyalja.
 
-### 26.5. Objektumból üzenet, üzenetből objektum
+### V.3.5. Objektumból üzenet, üzenetből objektum
 
 A böngészőben a feladat egy JavaScript-objektum. A szerver memóriájában egy másik objektum képviseli ugyanazt a feladatot. A két példány között az adat szöveges ábrázolása teremt kapcsolatot.
 
@@ -110,7 +110,7 @@ Az első esetben a JSON-értelmező nem tudja felépíteni az objektumot. A más
 
 A `Content-Type: application/json` fejléc a küldött törzs típusát jelöli. Az `Accept` fejlécben a kliens azt jelezheti, milyen válaszformátumokat fogad el.
 
-### 26.6. REST és az erőforrások
+### V.3.6. REST és az erőforrások
 
 Az API a programok közötti együttműködés felülete. A REST (*Representational State Transfer*) olyan architekturális stílus, amelyben a résztvevők azonosítható erőforrások reprezentációin keresztül kommunikálnak. A feladatlista egésze és egyetlen feladat is önálló erőforrás lehet.
 
@@ -130,7 +130,7 @@ A REST további elvei közé tartozik a gyorsítótárazhatóság, az egységes 
 
 [Fielding – a REST architekturális stílus](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm)
 
-### 26.7. Egy új feladat útja a szerveren
+### V.3.7. Egy új feladat útja a szerveren
 
 A felhasználó kitölti az űrlapot. Az eseménykezelő megakadályozza az oldal alapértelmezett újratöltését, és elküldi az új címet. A lényeges HTTP-mezőket az alábbi egyszerűsített üzenet mutatja.
 
@@ -160,7 +160,7 @@ A `Location` fejléc az új erőforrás címét közli az API eredetéhez viszon
 
 **Mi történik törlés után?** Ha a 4-es feladatot eltávolítjuk, az ötödik létrehozott feladat az 5-ös azonosítót kapja. Az azonosító így elkülönül a tömb aktuális pozíciójától. A törlés miatt a többi elem helye eltolódhat, az azonosítója azonban változatlan marad.
 
-### 26.8. AJAX, Fetch és az aszinkron végrehajtás
+### V.3.8. AJAX, Fetch és az aszinkron végrehajtás
 
 Az AJAX az *Asynchronous JavaScript and XML* rövidítése. A megnevezés olyan működésre utal, amelyben a böngésző egy már megnyitott oldalról kér további adatokat, majd azok alapján módosítja a dokumentum egy részét. A módszer XML mellett JSON-nal és más formátumokkal is használható.
 
@@ -189,7 +189,7 @@ A laborban a DELETE művelet 204-es sikerrel zárul. A válaszban ilyenkor nincs
 
 [MDN – a Fetch API használata](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
 
-### 26.9. CORS – ki olvashatja a választ?
+### V.3.9. CORS – ki olvashatja a választ?
 
 A böngésző az eredetet (*origin*) a séma, a gépnév és a port alapján különbözteti meg. A laborban a felület és az API ugyanazon a számítógépen fut, mégis különböző eredethez tartozik.
 
@@ -215,7 +215,7 @@ A CORS ellenőrzését a böngésző végzi. Az API-nak ettől függetlenül kel
 
 [MDN – CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS)
 
-### 26.10. Miért jelenik meg egy OPTIONS kérés?
+### V.3.10. Miért jelenik meg egy OPTIONS kérés?
 
 Egy új feladat felvételéhez egyszer kattintunk, a szerver naplójában mégis két kérés jelenhet meg. A böngésző bizonyos eredetközi műveletek előtt engedélyt kér a tervezett metódus és fejlécek használatára. Ezt nevezzük előzetes kérésnek (*preflight*).
 
@@ -244,7 +244,7 @@ A PATCH és a DELETE a metódusuk miatt is előzetes ellenőrzést igényelnek e
 
 A labor jobb oldali naplója az alkalmazás által indított műveleteket mutatja. Az automatikus OPTIONS kérést a [Chrome DevTools Network paneljén](21-devtools.md) vagy a szerver termináljában láthatjuk. A Network panelen az All nézetet válasszuk.
 
-### 26.11. Több kliens és részleges hibák
+### V.3.11. Több kliens és részleges hibák
 
 Anna és Béla külön ablakban ugyanazt a feladatlistát nézi. Mindkét ablakban három feladat látható. Anna létrehoz egy negyediket. A szerver és Anna böngészője már négy feladatról tud, Béla lapján továbbra is három sor marad.
 
@@ -263,7 +263,7 @@ Az **idempotencia** az ismételt azonos kérések szándékolt szerveroldali hat
 
 A labor egy ablakban a folyamatban lévő kérés idejére letiltja a vezérlőket. Ettől két külön ablak még küldhet egymással versengő módosításokat.
 
-### 26.12. Az interaktív mintaprojekt indítása
+### V.3.12. Az interaktív mintaprojekt indítása
 
 A [mintaprojekt ZIP](26-labor.zip) a kliens és a szerver teljes forrását tartalmazza. A futtatáshoz [Node.js](https://nodejs.org/) szükséges, például a 24-es LTS kiadás. A program beépített modulokat használ, így a kicsomagolás után külön csomagtelepítésre nincs szükség.
 
@@ -288,7 +288,7 @@ A szerver kizárólag a helyi gép `127.0.0.1` címén figyel. A minta ezt a pon
 | Csak a felület jelenik meg | Nézzük meg az API címét és a szerver terminálját. |
 | Újraindításkor eltűnnek az adatok | A modell szándékosan memóriában tárolja a változtatásokat. |
 
-### 26.13. Ellenőrzési forgatókönyv a böngészőben
+### V.3.13. Ellenőrzési forgatókönyv a böngészőben
 
 Frissen indított kiszolgálóval a kezdőállapot egy kész feladat a háromból. Nyissuk meg a Network panelt, majd töltsük újra az oldalt. A műveleteket azonos sorrendben végrehajtva a következő eredmények várhatók.
 
@@ -311,4 +311,4 @@ A jobb oldali üzenetnaplóban nyissuk ki a PATCH sort még az oldal újratölt�
 
 Egyik hibapróba sem módosítja a feladatokat. A Lista lekérése gombbal ellenőrizhető a tényleges szerverállapot. A következő fejezetben ugyanezt a kérés–válasz modellt külső szolgáltatások adatainak lekérésére használjuk.
 
-[Mintaprojekt](26-labor.zip) · [25. Hálózati protokollok](25-protokollok.md) · [Tartalomjegyzék](jegyzet.md) · [27. API-k használata](27-api.md)
+[Mintaprojekt](26-labor.zip) · [V.2. Hálózati protokollok](25-protokollok.md) · [Tartalomjegyzék](jegyzet.md) · [V.4. API-k használata](27-api.md)

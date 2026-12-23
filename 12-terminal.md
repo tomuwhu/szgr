@@ -1,6 +1,6 @@
-# 12. A terminál és a parancssor Windows és Linux alatt
+# II.7. A terminál és a parancssor Windows és Linux alatt
 
-### 12.1. Ki értelmezi a begépelt szöveget?
+### II.7.1. Ki értelmezi a begépelt szöveget?
 
 Ugyanabban a terminálablakban két lapot nyitunk. Az egyiken a `%TEMP%` szöveg egy könyvtár nevét jelöli, a másikon ugyanezt a szerepet a `$env:TEMP` tölti be. A két lap ugyanahhoz a Windows-rendszerhez tartozik. Mi magyarázza a különbséget?
 
@@ -18,7 +18,7 @@ A nyitó példában az első lapon a CMD, a másodikon a PowerShell fut. A nyelv
 
 A **prompt** a parancsértelmező készenléti jelzése. Megjelenítheti az aktuális könyvtárat, a gép vagy a felhasználó nevét. Egy program futása közben ugyanebben az ablakban már maga a program is olvashatja a bevitt szöveget. Ilyenkor a leütött billentyűk jelentését az éppen bemenetre váró program szabja meg.
 
-### 12.2. A parancs neve és a végrehajtás helye
+### II.7.2. A parancs neve és a végrehajtás helye
 
 Az interaktív munkamenetnek állapota van. Része az aktuális könyvtár, a változók értéke és a parancsértelmezőben meghatározott rövidítések készlete. Ezért ugyanaz a parancssor két ablakban eltérő eredményt adhat.
 
@@ -37,7 +37,7 @@ A PowerShell további alapegysége a **cmdlet**, a parancsértelmező környezet
 
 A könyvtárváltás jól mutatja a végrehajtás helyének jelentőségét. Ha egy külön elindított program megváltoztatja saját munkakönyvtárát, majd kilép, a szülő munkakönyvtára változatlan marad. Ahhoz, hogy a következő parancs már az új helyről induljon, a parancsértelmező saját állapotát kell módosítani.
 
-### 12.3. Kapcsolók, paraméterek és argumentumok
+### II.7.3. Kapcsolók, paraméterek és argumentumok
 
 Egy fájlkeresés leírásához többféle információ szükséges. Mi legyen a keresett szöveg? Melyik fájlban keressük? Számítson-e a kis- és nagybetűk különbsége? A parancs felülete határozza meg, hogyan rendelhető ezekhez a kérdésekhez érték.
 
@@ -57,7 +57,7 @@ A CMD-ből meghívható `findstr /I "hiba" naplo.txt` alakban a `/I` jelöli a b
 
 Az írásmódot az adott parancs szabályai határozzák meg. Windows alatt is előfordulnak kötőjeles opciók, és az azonos betűvel jelölt kapcsolók különböző programokban mást jelenthetnek.
 
-### 12.4. Szóközök, idézőjelek és helyettesítés
+### II.7.4. Szóközök, idézőjelek és helyettesítés
 
 Az `éves jelentés.txt` egyetlen fájlnév, a parancssorban mégis két szónak tűnhet. Az idézőjel a szöveg értelmezését irányítja. A `"éves jelentés.txt"` alak segítségével a szóköz a név része maradhat. Az idézőjelek ilyenkor nem tartoznak a fájlnévhez.
 
@@ -77,7 +77,7 @@ A CMD-ben az egyszeres idézőjel általában közönséges karakter. A Bashban 
 
 CMD-ben a mintát sokszor a meghívott parancs értelmezi. PowerShellben még ugyanazon műveleten belül is számít a paraméter. A `Get-ChildItem` esetén a `-Path` mintát fogadhat, míg a `-LiteralPath` a megadott útvonal karaktereit szó szerint kezeli.
 
-### 12.5. Szabványos adatfolyamok és átirányítás
+### II.7.5. Szabványos adatfolyamok és átirányítás
 
 Egy keresőprogram egyszerre kétféle üzenetet írhat ki. Az egyik fájlban megtalálta a keresett sort, a másik fájlt nem tudta megnyitni. A képernyőn a két üzenet egymás alatt jelenhet meg, későbbi feldolgozásukhoz mégis fontos megőrizni a különbséget.
 
@@ -95,7 +95,7 @@ A PowerShell saját parancsai további adatfolyamokat különböztetnek meg, pé
 
 A **kilépési kód** külön információ. Egy külső program befejezésének állapotát jelzi. A nulla többnyire sikert jelent, a többi érték értelmezése programfüggő. A GNU grep például külön kódot ad, ha nem talált egyezést, és másikat, ha tényleges hiba történt.
 
-### 12.6. Szűrők és csővezetékek
+### II.7.6. Szűrők és csővezetékek
 
 Egy szerver naplójában minden sor egy eseményt rögzít. Az üzemeltető arra kíváncsi, hány sor tartalmazza a „hiba” szót. A feladat két egyszerű műveletre bontható. Az első kiválasztja a megfelelő sorokat, a második megszámolja őket.
 
@@ -113,7 +113,7 @@ A `wc -l` a sorvégeket számolja. A soron belüli ismétlődés ezért nem növ
 
 A cső véges méretű pufferrel kapcsolja össze a folyamatokat. Ha a fogyasztó lassabb, a puffer megtelhet, és az író várakozásra kényszerülhet. Az olvasó is várhat, ha még nem érkezett adat. Egy soronként működő kereső már az első találatot továbbadhatja, miközben az összesített darabszám csak a bemenet végén válik ismertté.
 
-### 12.7. Szövegsor vagy objektum?
+### II.7.7. Szövegsor vagy objektum?
 
 Két fájl mérete 900 és 1200 bájt. Számként az 1200 a nagyobb. Ha viszont a méreteket számjegyekből álló szövegként, karakterenként hasonlítjuk össze, az „1200” megelőzi a „900” értéket. A rendezés eredményét az is meghatározza, hogy a következő szakasz milyen formában kapja meg az adatot.
 
@@ -131,7 +131,7 @@ A `Get-ChildItem -File | Sort-Object Length` kifejezésben a rendező szakasz a 
 
 A különbség külső program csatlakoztatásakor különösen fontos. Ha az adat egyszer már formázott szöveggé alakult, a következő programnak a mezőhatárokat és az adattípusokat ismét fel kell ismernie. Ezért célszerű az adatok kiválasztását és rendezését a végső formázás elé helyezni.
 
-### 12.8. Környezeti változók és öröklődés
+### II.7.8. Környezeti változók és öröklődés
 
 A **folyamat környezete** névhez rendelt szöveges értékek gyűjteménye. Egy program innen értesülhet például az ideiglenes fájlok számára kijelölt könyvtárról. Az argumentumok jellemzően egy adott indítás részleteit írják le, a környezet az egymás után indított programok közös beállításait is közvetítheti.
 
@@ -147,4 +147,4 @@ A **PATH** könyvtárak rendezett listája. Linuxon a bejegyzéseket kettőspont
 
 **Az öröklődés időpontja** a folyamat indítása. Ha egy szerkesztő elindításakor a környezetben a nyelv magyar, majd a szülőben angolra változik a beállítás, a már futó szerkesztő példánya ettől még magyar értéket őrizhet. Az újonnan indított program már az angol értéket kaphatja. A tartós felhasználói beállítás és egy futó folyamat aktuális környezete így eltérhet egymástól.
 
-[11. Memóriakezelés](11-memoria.md) · [Tartalomjegyzék](jegyzet.md) · [13. Shellparancsok](13-shell.md)
+[II.6. Memóriakezelés](11-memoria.md) · [Tartalomjegyzék](jegyzet.md) · [II.8. Shellparancsok](13-shell.md)

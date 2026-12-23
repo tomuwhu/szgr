@@ -1,6 +1,6 @@
-# 5. Számítási problémák és feladatok
+# I.5. Számítási problémák és feladatok
 
-### 5.1. A függvény mint matematikai objektum
+### I.5.1. A függvény mint matematikai objektum
 
 Egy iskolai automatába egy számot dobunk be. A gép a hetesre tizenötöt, a hármasra hetet ad. Mit fogunk kapni a következő hetesre? Ha a gép egyetlen rögzített függvényt valósít meg, akkor ismét tizenötöt. Ebből még nem derül ki, mit tenne a négyessel.
 
@@ -21,7 +21,7 @@ Az értékkészlet $\{1,3,5,7\}$. A 6 a célhalmazban van, de sohasem kapjuk ere
 
 **Fontos jelölés.** Az $f$ maga a függvény, az $f(3)$ pedig egy érték, jelen esetben 7.
 
-### 5.2. A függvénygép
+### I.5.2. A függvénygép
 
 ![A felső bedobóba a 7 kerül. A gép kétszerez és hozzáad egyet. Az alsó nyíláson a 15 érkezik meg.](05-gep.svg)
 
@@ -33,7 +33,7 @@ $$f:\{0,\ldots,127\}\to\{0,\ldots,255\},\qquad f(7)=2\cdot7+1=15.$$
 
 **Kísérlet.** Az [interaktív függvénygépen](05-labor.html) próbáld ki először a 0-t, a 7-et és a 127-et. Figyeld meg a jobb szélső bitet. Kettes számrendszerben a kétszerezés egy helyiértékkel balra tol, az egy hozzáadása pedig a felszabadult utolsó helyre egyest ír. Ezért páratlan minden kimenet.
 
-### 5.3. Mikor függvény egy hozzárendelés?
+### I.5.3. Mikor függvény egy hozzárendelés?
 
 A hozzárendelést rendezett párok halmazaként is megadhatjuk. A Descartes-szorzat $A\times B$ az összes lehetséges bemenet–kimenet párból áll. A függvény gráfja ezek közül pontosan azokat tartalmazza, amelyekre a második tag az elsőhöz rendelt érték.
 
@@ -53,7 +53,7 @@ A gép $2x+1$ szabálya injektív, hiszen $2x+1=2y+1$ esetén $x=y$. Az összes 
 
 **Visszafelé.** A páratlan kimenetből $x=(y-1)/2$ adja vissza az eredeti bemenetet. A maradékos gépen viszont a 3 és a 7 is 1-et ad. Egyetlen bitből már nem állítható helyre, melyiket dobtuk be.
 
-### 5.4. A függvény mint program
+### I.5.4. A függvény mint program
 
 A matematika megadja, melyik bemenethez mi tartozik. A program azt is leírja, milyen lépésekben kapjuk meg az eredményt. Két különböző JavaScript-program ugyanazt a függvényt valósíthatja meg.
 
@@ -81,11 +81,11 @@ A második megoldás egy hellyel balra tolja a biteket, majd bitenkénti VAGY m�
 
 Kapcsolódó példa a [JavaScript-műhelyben](04-kiegészítő-anyagok/04-06-labor.html) az 5. lecke a paraméterekről és visszatérési értékekről.
 
-### 5.5. Több bemenet, több kimenet, több gép
+### I.5.5. Több bemenet, több kimenet, több gép
 
 Egy összeadónak két bemenete van. A függvény definíciója mégis alkalmazható, ha a két számot egyetlen rendezett párként adjuk át. Ugyanígy több eredményt is összefoghatunk egy párba.
 
-A [02. fejezetből](02-adatformátumok.md) ismert nyolcbites összeadásnál legyen $D=\{0,\ldots,255\}$. Az összeg alsó nyolc bitje mellett az átvitelt is kérjük.
+Az [I.2. fejezetből](02-adatformátumok.md) ismert nyolcbites összeadásnál legyen $D=\{0,\ldots,255\}$. Az összeg alsó nyolc bitje mellett az átvitelt is kérjük.
 
 $$F:D\times D\to D\times\{0,1\},$$
 
@@ -104,7 +104,7 @@ A kompozíció jelölésében a jobb oldali függvényt alkalmazzuk először. A
 
 **Gondold végig.** Mit csinál az a gép, amelyik a kétszerező után a kettővel vett maradékot számítja? A teljes tartományon állandó nullát ad.
 
-### 5.6. Az eddigi informatika függvényekkel leírva
+### I.5.6. Az eddigi informatika függvényekkel leírva
 
 Vegyük elő az első négy fejezet példáit. Mindegyiknél ugyanazt keressük. Mit adunk át a képzeletbeli gépnek, mit kapunk vissza, és mit kell rögzíteni ahhoz, hogy az eredmény egyértelmű legyen?
 
@@ -124,7 +124,7 @@ Vegyük elő az első négy fejezet példáit. Mindegyiknél ugyanazt keressük.
 
 **Két különböző feladat.** A legrövidebb út hossza egyetlen szám lehet, miközben két útvonal is elérheti ezt a hosszúságot. Ha magát az útvonalat kérjük, megadhatunk sorrendi szabályt, vagy visszaadhatjuk az összes optimális út halmazát.
 
-### 5.7. Hogyan lehet minden bemenet szám?
+### I.5.7. Hogyan lehet minden bemenet szám?
 
 A [jel, adat és információ](01-bevezetes.md) tárgyalásakor láttuk, hogy ugyanazt a tartalmat többféle jellel is leírhatjuk. A digitális géphez érkező **minden véges bitmintát egyetlen természetes számmal kódolhatunk**. A kódolást úgy szeretnénk megválasztani, hogy az eredeti adatot pontosan visszakapjuk.
 
@@ -146,7 +146,7 @@ $$E(w)=2^{|w|}+\mathrm{val}_2(w)-1,\qquad
 
 **Visszaalakítás.** A 8-hoz adj egyet. A 9 kettes számrendszerben `1001`. Hagyd el az első egyest, és visszakapod a `001` szót. Bármely természetes számból elindulhatsz, így valódi bijekciót kaptunk a véges bitsorozatok és a nullát is tartalmazó természetes számok között.
 
-### 5.8. Betű, fénykép, hang és program mint szám
+### I.5.8. Betű, fénykép, hang és program mint szám
 
 A kijelzőre küldött `7` karakter és a számításban szereplő 7 eltérő kódot kaphat. A karakterhez először szövegkódolást választunk. UTF-8 esetén az „A” betű egy bájt, az „Á” két bájt.
 
@@ -165,7 +165,7 @@ Az „Á” két bájtjának előjel nélküli értéke $195\cdot256+129=50\,049
 
 A kódolás önmagában nem tömörítés. Egy óriási szám tárolásához ugyanúgy sok bit kell.
 
-### 5.9. Mikor látszik úgy, hogy ugyanarra más a válasz?
+### I.5.9. Mikor látszik úgy, hogy ugyanarra más a válasz?
 
 Az egyéni jegykapu zárt állapotban a $j$ jegyre kinyílik. Nyitott állapotban ugyanaz a $j$ hibát jelez. Ha kizárólag a jegyet tekintjük bemenetnek, hiányzik egy adat. A [véges automatánál](04-kiegészítő-anyagok/04-01-elmelet.md) ezt az állapotot már beépítettük az átmenetfüggvénybe.
 
@@ -189,7 +189,7 @@ Az állapotváltozást külön is leírhatjuk. Legyen $F(s)=(s+1,s+1)$, ahol az 
 
 **Mi történik, ha a gép sosem áll meg?** A számítás ekkor nem ad vissza értéket. Az ilyen viselkedést részleges függvénnyel írhatjuk le. Az $f:A\rightharpoonup B$ jelölés megengedi, hogy egyes bemeneteken ne legyen eredmény. Egy visszaadott hibaüzenet ezzel szemben jól meghatározott kimenet lehet.
 
-### 5.10. A számítási feladat megfogalmazása
+### I.5.10. A számítási feladat megfogalmazása
 
 Egy megállóban 23 óra 58 perckor azt kérdezik, hány perc van a következő indulásig. A menetrend szerint a járat 0 óra 7 perckor indul. Tegyük fel, hogy naponta egyszer közlekedik, a nap mindig 1440 perc, és a pontosan most induló járat még elérhető.
 
@@ -207,8 +207,8 @@ Visszafelé az egész hányados 1438, a maradék 7. A gép tehát a $k$ számot 
 
 **Zárókérdés.** Ha minden véges program és bemenet számmal kódolható, akkor minden matematikai függvényhez írható program? Nem. A véges programok sorba rendezhetők. A természetes számokon értelmezett összes 0–1 értékű függvény viszont nem. Bármely állítólag teljes $f_0,f_1,\ldots$ listából hiányzik a $g(n)=1-f_n(n)$ függvény, hiszen az $n$-edik függvénytől éppen az $n$ helyen eltér.
 
-[05-01. Kiszámíthatóság és Cantor diagonális érvelése](05-kiegészítő-anyagok/05-01-kiszamithatosag.md) · [PDF](05-kiegészítő-anyagok/05-01-kiszamithatosag.pdf) · [Cantor-labor](05-kiegészítő-anyagok/05-01-labor.html)
+[I.5-01. Kiszámíthatóság és Cantor diagonális érvelése](05-kiegészítő-anyagok/05-01-kiszamithatosag.md) · [PDF](05-kiegészítő-anyagok/05-01-kiszamithatosag.pdf) · [Cantor-labor](05-kiegészítő-anyagok/05-01-labor.html)
 
-[05-02. A megállási probléma és az eldönthetőség](05-kiegészítő-anyagok/05-02-megallas.md) · [PDF](05-kiegészítő-anyagok/05-02-megallas.pdf) · [Megállási labor](05-kiegészítő-anyagok/05-02-labor.html)
+[I.5-02. A megállási probléma és az eldönthetőség](05-kiegészítő-anyagok/05-02-megallas.md) · [PDF](05-kiegészítő-anyagok/05-02-megallas.pdf) · [Megállási labor](05-kiegészítő-anyagok/05-02-labor.html)
 
 [Függvénygép](05-labor.html) · [Előző fejezet](04-teruletek.md) · [Tartalomjegyzék](jegyzet.md)

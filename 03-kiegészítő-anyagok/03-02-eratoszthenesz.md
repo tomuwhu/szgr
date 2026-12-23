@@ -1,8 +1,8 @@
-# 03-02. Eratoszthenész szitája mini assemblerben
+# I.3-02. Eratoszthenész szitája mini assemblerben
 
 ### 1. Mitől szita a szita?
 
-[Mini assembler](https://gyakg.es6.eu/ass/) · [Utasításkészlet](https://schweigi.github.io/assembler-simulator/instruction-set.html) · [03-01. Kezelési útmutató](03-01-mini-assembler.md)
+[Mini assembler](https://gyakg.es6.eu/ass/) · [Utasításkészlet](https://schweigi.github.io/assembler-simulator/instruction-set.html) · [I.3-01. Kezelési útmutató](03-01-mini-assembler.md)
 
 Írd fel a számokat 2-től 31-ig. Karikázd be a 2-t, majd húzd át a nála nagyobb páros számokat. A következő érintetlen szám a 3. Karikázd be ezt is. Ha most minden harmadik számot áthúzol 9-től kezdve, mit tudsz mondani a 15-ről anélkül, hogy elosztanád bármivel?
 

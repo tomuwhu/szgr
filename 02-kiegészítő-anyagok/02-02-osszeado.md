@@ -1,4 +1,4 @@
-# 02-02. Egy teljes összeadó, két számértelmezés
+# I.2-02. Egy teljes összeadó, két számértelmezés
 
 ### 1. Mit tud az áramkör az előjelről?
 

@@ -1,4 +1,4 @@
-# 01-07. CT-képalkotás és inverz problémák
+# I.1-07. CT-képalkotás és inverz problémák
 
 ### 1. Mit mér a tomográf, és mit számít ki a számítógép?
 

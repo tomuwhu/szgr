@@ -1,16 +1,16 @@
-# 27. API-k használata
+# V.4. API-k használata
 
-### 27.1. Mit kell tudnia a kliensnek?
+### V.4.1. Mit kell tudnia a kliensnek?
 
 Mekkora Pikachu? Ha a program a válaszban a `"height": 4` mezőt találja, könnyen kiírhatja, hogy négy méter. A kérés sikerült, a JSON érvényes, a program mégis tízszeresére növelte a szereplőt. A PokéAPI deciméterben adja meg a magasságot. Honnan tudhatja ezt a fejlesztő?
 
-Az **API** (Application Programming Interface) egy program által más programok számára kínált felület. A [26. fejezetben](26-internetes-rendszerek.md) mi írtuk a feladatkezelő mindkét oldalát. Most csak a klienst tervezzük. A szolgáltató dokumentációjából kell kiderítenünk, hogyan kérhetünk adatot, milyen alakban kapjuk meg, és pontosan mit jelent.
+Az **API** (Application Programming Interface) egy program által más programok számára kínált felület. Az [V.3. fejezetben](26-internetes-rendszerek.md) mi írtuk a feladatkezelő mindkét oldalát. Most csak a klienst tervezzük. A szolgáltató dokumentációjából kell kiderítenünk, hogyan kérhetünk adatot, milyen alakban kapjuk meg, és pontosan mit jelent.
 
 A böngésző `fetch` függvénye maga is egy API része. Ezen keresztül érünk el egy másik, HTTP-alapú API-t. A két felület külön változhat. Ha egy könyvtár új mezőt ad a keresési eredményhez, attól még ugyanúgy hívhatjuk a `fetch` függvényt.
 
 [Interaktív műhely](27-labor/index.html) · [Letölthető mintaprojekt](27-labor.zip)
 
-### 27.2. A dokumentáció olvasása
+### V.4.2. A dokumentáció olvasása
 
 Egy **végpontot** a HTTP-metódussal és a címmel együtt érdemes feljegyezni. A dokumentáció példaválasza egy lehetséges esetet mutat. A kötelező mezőket, az értéktartományokat és a hiányzó adatok jelentését a leírásból keressük ki.
 
@@ -24,7 +24,7 @@ Egy **végpontot** a HTTP-metódussal és a címmel együtt érdemes feljegyezni
 
 A PokéAPI címében a `/pokemon/25/` útvonal egy konkrét erőforrást jelöl. Az Open Library címében a `?q=robot&page=2` a keresési feltételeket adja meg. A nyelvi modellnek küldött üzenetsorozatot a POST-kérés törzsébe tesszük. Ezek elhelyezését a szolgáltatás határozza meg.
 
-### 27.3. Egy közös JSON-olvasó
+### V.4.3. Egy közös JSON-olvasó
 
 A következő függvényt a későbbi példákban is használjuk. Az `async` függvény hívásakor Promise-t kapunk. Az `await` az adott függvény folytatását függeszti fel, így a böngésző közben kezelheti a felhasználó műveleteit.
 
@@ -45,7 +45,7 @@ A `fetch` már a válaszfejlécek megérkezésekor teljesülhet. A törzs beolva
 
 A terjedelmesebb válaszokból célszerű saját, kis adatobjektumot előállítani. Ettől a megjelenítő kódnak már csak az általunk választott mezőneveket és mértékegységeket kell ismernie. Ugyanezt az átalakítást egy előre eltárolt mintán is ellenőrizhetjük.
 
-### 27.4. Chuck Norris API – egyetlen mező
+### V.4.4. Chuck Norris API – egyetlen mező
 
 A [szolgáltatás leírása](https://api.chucknorris.io/) szerint a `/jokes/categories` végpont felsorolja a kategóriákat. A `/jokes/random` használatakor ezek egyikével szűkíthetjük a választást. A műhely a fejlesztői témájú `dev` kategóriát használja.
 
@@ -69,7 +69,7 @@ Az `elem` lehet például egy bekezdés, amelyet a `document.querySelector("p")`
 
 Két egymást követő GET eredménye eltérhet. A GET ismételhetősége az igényelt művelet szerveroldali hatására vonatkozik. A véletlen választás akár ugyanazt a találatot is adhatja kétszer. Ha az előző viccet szeretnénk visszamutatni, őrizzük meg a kapott objektumot. Tanórai bemutatáshoz érdemes előre kiválasztott szöveget használni, mert az élő tartalom változó.
 
-### 27.5. Open Library – keresés és lapozás
+### V.4.5. Open Library – keresés és lapozás
 
 [A kereső dokumentációja](https://openlibrary.org/dev/docs/api/search) különbséget tesz a mű és a kiadás között. A Pál utcai fiúk több kiadása tartozhat egyetlen műhöz. A mű első megjelenési éve ezért önmagában nem árulja el, mikor nyomtatták a kezünkben lévő példányt.
 
@@ -96,7 +96,7 @@ A `konyvek("C++ & Java", 2)` hívásban a két pluszjel és az és-jel a kereset
 
 **Három különböző eredmény** adódhat. A `{"docs":[]}` szabályos üres találati lista. A `{"docs":[{"title":"Napló"}]}` egy ismert című mű hiányos adatokkal. A `{}` esetében hiányzik maga a lista, így a program nem állíthatja, hogy nulla találat volt. Az opcionális láncolás (`?.`) a hiányzó szerzőtömb kezelését segíti, a `??` pedig csak `null` vagy `undefined` esetén ad alapértéket.
 
-### 27.6. PokéAPI – egységek és beágyazott tömbök
+### V.4.6. PokéAPI – egységek és beágyazott tömbök
 
 A [PokéAPI adatleírásában](https://pokeapi.co/docs/v2#pokemon) a magasság egysége deciméter, a tömegé hektogramm. Az alábbi részlet ugyanazokat az adatokat adja vissza felhasználói egységekben, akár a `25`, akár a `pikachu` azonosítót kapja.
 
@@ -116,7 +116,7 @@ async function adatlap(nev) {
 
 Pikachu esetében a 4 deciméter 0,4 méter, a 60 hektogramm 6 kilogramm. A `types` egyetlen típus esetén is tömb. A `types[0].type.name` csak az első típust mutatná. A különbség jól látszik a `bulbasaur` lekérésekor, amelynél a növény és a méreg típus is szerepel.
 
-### 27.7. StockfishOnline – hogyan írjunk le egy sakktáblát?
+### V.4.7. StockfishOnline – hogyan írjunk le egy sakktáblát?
 
 A sakkmotor számára fontos, hogy ki következik, és az is, hogy az állásban lehet-e még sáncolni. A puszta ábra ezekre nem mindig ad választ. A **Forsyth–Edwards-jelölés** (FEN) hat, szóközzel elválasztott mezőben írja le az állást.
 
@@ -143,7 +143,7 @@ rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
 
 A sáncolási jog megmaradt, bár a többi bábu még útban van. A gyaloglépés nullázta a féllépésszámlálót. Az állás ismétlődését egyetlen FEN-ből nem lehet megállapítani, ahhoz a korábbi állásokat is ismerni kell.
 
-### 27.8. A sakkmotor válaszának értelmezése
+### V.4.8. A sakkmotor válaszának értelmezése
 
 A [StockfishOnline REST API](https://stockfish.online/docs.php) a motorhoz biztosít webes hozzáférést. A műhely 10-es mélységet használ. A mélység a keresés paramétere, ezért sem a válaszidőt másodpercben, sem a kiírt lépések számát nem olvashatjuk ki belőle közvetlenül.
 
@@ -163,9 +163,9 @@ A `bestmove e2e4 ponder e7e5` mintában az első lépés a javaslat, a második 
 
 Az értékelés becslés. A 0,25 gyalogegység nem 25 százalékos győzelmi esély. Kényszerített matt esetén a szolgáltatás külön `mate` mezőt használ. Pozitív értéknél világos, negatívnál sötét ad mattot. A nulla már mattállást jelölhet, ezért az `if (d.mate)` vizsgálat hibás lenne. A `null` azt jelzi, hogy a válasz nem közöl kényszerített mattot.
 
-A [27-01. Sakkprogram a böngészőben](27-01-sakk.md) című kiegészítésben a helyben futó Stockfish rangsorolja a szabályos lépéseket. A [Sakkműhelyben](27-01-sakk/index.html) a kiválasztott bábu legjobb lépését is megmutatjuk.
+Az [V.4-01. Sakkprogram a böngészőben](27-01-sakk.md) című kiegészítésben a helyben futó Stockfish rangsorolja a szabályos lépéseket. A [Sakkműhelyben](27-01-sakk/index.html) a kiválasztott bábu legjobb lépését is megmutatjuk.
 
-### 27.9. Bionic – helyi nyelvi modell megszólítása
+### V.4.9. Bionic – helyi nyelvi modell megszólítása
 
 Az [LM Studio Bionic](https://lmstudio.ai/docs/bionic) példájában helyi modellt választunk. A mellékelt kliens olyan helyi kiszolgálót feltételez, amely biztosítja az [OpenAI-kompatibilis LM Studio végpontokat](https://lmstudio.ai/docs/developer/openai-compat). Ellenőrizzük a kiszolgáló címét, portját és a kiválasztott modell futtatási helyét. Egy helyi cím mögött is működhet felhőbe továbbító szolgáltatás.
 
@@ -197,11 +197,11 @@ A második hívás a `POST /v1/chat/completions` végpontra küld JSON-t. A köv
 
 Ha csak az utolsó kérdést küldjük el, hiányzik a „mező” értelmezéséhez szükséges előzmény. A mellékelt parancssori kliens minden futáskor egy új kérdést küld. Beszélgetéshez a kliensnek meg kell őriznie és újra el kell küldenie a szükséges előzményeket. Ezek is helyet foglalnak a modell véges kontextusablakában.
 
-A `stream: false` beállítással a teljes választ egyszerre olvassuk be. A szöveg tipikus elérési útja `data.choices[0].message.content`. A külső JSON sikeres feldolgozása még semmit sem mond a benne található állítások helyességéről. Ha a modell öt mezőt említ, a 27.7. részben felsorolt hat mezővel közvetlenül ellenőrizhetjük a tévedést.
+A `stream: false` beállítással a teljes választ egyszerre olvassuk be. A szöveg tipikus elérési útja `data.choices[0].message.content`. A külső JSON sikeres feldolgozása még semmit sem mond a benne található állítások helyességéről. Ha a modell öt mezőt említ, az V.4.7. részben felsorolt hat mezővel közvetlenül ellenőrizhetjük a tévedést.
 
 Ha a szerver hitelesítést kér, a kliens a `BIONIC_TOKEN` környezeti változóból veszi a Bearer tokent. A kulcsot hagyjuk ki a megosztott forrásból és a képernyőképekből. A böngészős műhely ehhez a példához kizárólag mintaválaszt használ.
 
-### 27.10. Hibák, időkorlátok és terhelés
+### V.4.10. Hibák, időkorlátok és terhelés
 
 | Megfigyelés | Elsőként ezt vizsgáljuk |
 |---|---|
@@ -219,13 +219,13 @@ Két párhuzamos keresés válasza fordított sorrendben érkezhet meg. Ilyenkor
 
 Időtúllépéskor a kliens abbahagyja a várakozást, de a kiszolgáló már elvégezhette a munkát. Egy újraküldött modellkérés ismét számítási kapacitást használhat, egy rendelést rögzítő POST pedig akár újabb rendelést hozhat létre. Automatikus ismétlés előtt tisztázni kell a művelet hatását.
 
-### 27.11. Interaktív műhely
+### V.4.11. Interaktív műhely
 
 A [ZIP-csomag](27-labor.zip) kibontása után nyissuk meg az [index.html](27-labor/index.html) fájlt. Az offline kísérletekhez elegendő egy böngésző. A tanminták rövidített, szemléltető adatok. A megjelenített kérés ebben az üzemmódban csak előnézet.
 
 1. **Hiányos rekord.** Az Open Library mintájában két könyvcím szerepel. Keressük meg a másodikhoz tartozó JSON-objektumot. A felület két helyen is saját helyettesítő szöveget használ.
 2. **Egységváltás.** A PokéAPI mintájában vessük össze a nyers 60-as értéket a kiírt tömeggel. Élő módban írjuk be a `bulbasaur` nevet, és figyeljük meg a típusok számát.
-3. **Álláscsere.** A StockfishOnline élő módjában másoljuk be a 27.7. rész második állását. Az URL-ben keressük meg a lépő felet jelző `b` mezőt. A javaslat most sötét lépése.
+3. **Álláscsere.** A StockfishOnline élő módjában másoljuk be az V.4.7. rész második állását. Az URL-ben keressük meg a lépő felet jelző `b` mezőt. A javaslat most sötét lépése.
 4. **Hibás szerkezet.** Az üres objektumot választva a JSON panelen `{}` látható. A megjelenítőnek jeleznie kell a hiányzó adatot. Ezt hasonlítsuk össze egy nem létező Pokémon élő lekérdezésével.
 5. **Generált válasz.** A Bionic mintájában kövessük az utat a `choices` tömbtől a szövegig. A [parancssori kliensben](27-labor/bionic.cjs) keressük meg ugyanezt a kifejezést.
 
@@ -233,4 +233,4 @@ A [ZIP-csomag](27-labor.zip) kibontása után nyissuk meg az [index.html](27-lab
 
 A fejezet eleji kérdésre így kapunk választ. A hálózati réteg eljuttatja hozzánk a 4-es számot, a JSON-olvasó számként értelmezi, a dokumentáció meghatározza az egységét, a program pedig átváltja a felhasználónak megfelelő alakra. A helyes eredményhez mind a négy lépés szükséges.
 
-[26. Internetes rendszerek működése](26-internetes-rendszerek.md) · [Tartalomjegyzék](jegyzet.md)
+[V.3. Internetes rendszerek működése](26-internetes-rendszerek.md) · [Tartalomjegyzék](jegyzet.md)

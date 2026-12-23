@@ -1,4 +1,4 @@
-# 03-07. Az alaplap, a buszrendszerek és az interfészek
+# I.3-07. Az alaplap, a buszrendszerek és az interfészek
 
 ### 1. Melyik úton jut el egy fénykép a meghajtóra?
 

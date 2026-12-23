@@ -1,4 +1,4 @@
-# 04-06. JavaScript az alapoktól a hálózati adatokig
+# I.4-06. JavaScript az alapoktól a hálózati adatokig
 
 ### 1. Az első program
 
@@ -388,4 +388,4 @@ fetch(forras)
 
 **Saját weboldalon** a `forras` helyett használd a `"./04-06-jaratok.json"` útvonalat, ha az oldal és az adat ugyanabban a kiszolgált mappában van. A `file:` címről történő fájlbetöltést a böngésző korlátozhatja.
 
-[Labor](04-06-labor.html) · [04. fejezet](../04-teruletek.md) · [Tartalomjegyzék](../jegyzet.md)
+[Labor](04-06-labor.html) · [I.4. fejezet](../04-teruletek.md) · [Tartalomjegyzék](../jegyzet.md)

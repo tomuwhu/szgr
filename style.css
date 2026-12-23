@@ -21,7 +21,9 @@ nav{overflow:auto;scrollbar-width:thin;padding-right:6px;font-size:14px}
 summary{cursor:pointer;color:var(--teal);font-weight:650;padding:9px 0}
 nav summary{color:var(--ink);font-size:15px}
 nav details{border-bottom:1px solid var(--line);padding:5px 0}
-nav .supplement-link{font-size:15px;font-weight:650;color:var(--teal);margin-top:8px}
+.supplement-link{font-size:15px;font-weight:650;color:var(--teal);margin-top:8px}
+#tananyag{padding:8px;margin:0 6px -14px 0;border-radius:6px;text-decoration:none}
+#tananyag:hover,#tananyag:focus-visible{background:var(--mint);text-decoration:underline}
 #kiegeszitok h3,#laborok h3,#pdfek h3{margin:28px 0 12px;color:var(--muted);font-size:17px}
 #pdf-summary{color:var(--muted)}
 #pdfek :is(h4,.extra){display:flex;align-items:center;justify-content:space-between;gap:12px}

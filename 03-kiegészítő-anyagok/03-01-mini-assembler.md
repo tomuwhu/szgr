@@ -1,4 +1,4 @@
-# 03-01. Mini assembler – a processzor lépésről lépésre
+# I.3-01. Mini assembler – a processzor lépésről lépésre
 
 ### 1. Első kísérlet a szimulátorban
 

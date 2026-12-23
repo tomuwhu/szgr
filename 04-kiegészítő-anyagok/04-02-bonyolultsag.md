@@ -1,8 +1,8 @@
-# 04-02. Bonyolultságelmélet
+# I.4-02. Bonyolultságelmélet
 
 ### 1. Mennyi munkát ér egyetlen bit?
 
-A [04-01. részben](04-01-elmelet.md) megmutattuk, hogy egy gép eldönti, szabályos-e egy jegysorozat. Most két olyan programot hasonlítunk össze, amelyek minden bemeneten megállnak és ugyanazt a helyes választ adják. Az egyiknél egyetlen újabb bemeneti bit akár meg is kétszerezheti a vizsgálandó esetek számát.
+Az [I.4-01. részben](04-01-elmelet.md) megmutattuk, hogy egy gép eldönti, szabályos-e egy jegysorozat. Most két olyan programot hasonlítunk össze, amelyek minden bemeneten megállnak és ugyanazt a helyes választ adják. Az egyiknél egyetlen újabb bemeneti bit akár meg is kétszerezheti a vizsgálandó esetek számát.
 
 Tegyük fel, hogy egy másodperc alatt egymillió lehetőséget tudunk kipróbálni. Egy $n$ kapcsolóból álló vezérlő minden kapcsolója kétállású. A teljes keresés $2^n$ beállítást jár be.
 
@@ -155,4 +155,4 @@ A korábbi általános korlát $O(t/\log t)$ volt. A [labor harmadik kísérlet�
 
 A táblázat függvényértékeket mutat. A rejtett konstansok és a szimuláció futásideje miatt ebből konkrét programra nem számíthatunk garantált gyorsulást. A P és NP, valamint a P és PSPACE viszonya továbbra is nyitott.
 
-[Labor](04-02-labor.html) · [04. fejezet](../04-teruletek.md) · [Tartalomjegyzék](../jegyzet.md)
+[Labor](04-02-labor.html) · [I.4. fejezet](../04-teruletek.md) · [Tartalomjegyzék](../jegyzet.md)

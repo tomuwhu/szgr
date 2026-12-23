@@ -1,12 +1,12 @@
 <!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GPU-műhely · 03–04</title>
+<title>I.3-04 · GPU-műhely</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;padding:26px 4%;max-width:1220px;background:#eff4f5;color:#142e44;font:16px/1.5 system-ui}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 h1,h2,p{margin:6px 0 15px}h1{font-size:clamp(28px,4vw,46px);letter-spacing:-.04em}small,b,output{color:#08685f;font-weight:650}nav{justify-content:start;margin:15px 0}
 button,select{font:inherit;padding:9px 14px;border:1px solid #b5c7cd;border-radius:8px;color:inherit;background:white;cursor:pointer}button.active,button:hover,#run{background:#09695e;color:white}button:disabled,select:disabled{opacity:.55}
 main{display:grid;grid-template-columns: minmax(0,2fr) minmax(280px,1fr);gap:18px}aside,article,details{background:white;border-radius:16px;padding:20px;min-width:0}canvas{width:100%;display:block;border-radius:10px;background:#10253b;margin-bottom:12px;touch-action:none}input[type=range]{width:100%;accent-color:#09695e}label{display:block;margin:10px 0}#note{padding:14px;background:#e6f4f1;border-radius:8px;margin-top:18px}summary{cursor:pointer}details{margin:18px 0}pre{overflow:auto;font:14px/1.5 Consolas,monospace}#result{white-space:pre-line;font-variant-numeric:tabular-nums}a{color:#08685f} @media(max-width:820px){main{grid-template-columns:1fr}body{padding:16px}article,aside{padding:12px}}
 </style>
-<header><div><small>03–04　 /　 SZÁMÍTÓGÉPES GRAFIKA</small><h1>GPU-műhely</h1></div><div><b id="adapter">WebGPU keresése…</b><label>Végrehajtás <select id="backend"><option>Automatikus</option><option>Csak CPU</option></select></label></div></header>
+<header><div><small>I.3-04　 /　 SZÁMÍTÓGÉPES GRAFIKA</small><h1>GPU-műhely</h1></div><div><b id="adapter">WebGPU keresése…</b><label>Végrehajtás <select id="backend"><option>Automatikus</option><option>Csak CPU</option></select></label></div></header>
 <nav id="tabs"></nav>
 <main><article><canvas id="view" width="640" height="400"></canvas><div class="line"><b id="engine"></b><button id="reset">Alaphelyzet</button></div><div id="result" aria-live="polite"></div></article>
 <aside><small id="number"></small><h2 id="title"></h2><p id="desc"></p><div id="controls"></div><div id="note"></div></aside></main>

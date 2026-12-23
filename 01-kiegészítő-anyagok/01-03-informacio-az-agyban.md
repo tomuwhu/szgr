@@ -1,4 +1,4 @@
-# 01-03. Információ az emberi agyban
+# I.1-03. Információ az emberi agyban
 
 ### 1. Egy elfordított rács útja a látórendszerben
 
@@ -160,7 +160,7 @@ L_n=\ln\frac{P(H_+)}{P(H_-)}
 +\sum_{k=1}^n\ln\frac{p(x_k\mid H_+)}{p(x_k\mid H_-)}.
 $$
 
-Egyetlen új megfigyelés átlagos hozzájárulása $H_+$ fennállásakor $D(p_+\Vert p_-)$ nat, míg $H_-$ mellett $-D(p_-\Vert p_+)$ nat. A 01-01. kiegészítés relatív entrópiája itt azt méri, milyen gyorsan gyűlik átlagosan a helyes hipotézis melletti bizonyíték megfigyelésenként.
+Egyetlen új megfigyelés átlagos hozzájárulása $H_+$ fennállásakor $D(p_+\Vert p_-)$ nat, míg $H_-$ mellett $-D(p_-\Vert p_+)$ nat. Az I.1-01. kiegészítés relatív entrópiája itt azt méri, milyen gyorsan gyűlik átlagosan a helyes hipotézis melletti bizonyíték megfigyelésenként.
 
 **Kidolgozott döntési pálya.** Induljunk egyenlő esélyekkel. Minden jelzés 75% valószínűséggel a helyes oldalra mutat. Egy pozitív jelzés háromszorozza, egy negatív harmadolja a jobbra dőlés esélyét. Álljunk meg, amint valamelyik hipotézis utólagos valószínűsége eléri a 95%-ot.
 

@@ -1,6 +1,6 @@
-# 15. Szövegfájlok és karakterkódolás
+# III.1. Szövegfájlok és karakterkódolás
 
-### 15.1. Mit tárol a szövegfájl?
+### III.1.1. Mit tárol a szövegfájl?
 
 Az **Árvíztűrő tükörfúrógép** kifejezésben mind a kilenc magyar ékezetes magánhangzó előfordul. Ha a két szót egyetlen szóközzel elválasztva mentjük, a fájl lehet 22, 31 vagy akár 46 bájtos is. A képernyőn közben ugyanazt a szöveget láthatjuk.
 
@@ -18,7 +18,7 @@ A táblázatban a bájtokat hexadecimálisan jelöltük. Egy számjegy négy bit
 
 A `.txt` kiterjesztés önmagában nem határozza meg a kódolást. A helyesen dekódolt szöveg megjelenítéséhez megfelelő betűkészlet is szükséges. Ha egyetlen jel helyén üres téglalap látszik, miközben másolás után egy másik alkalmazás helyesen jeleníti meg, érdemes a betűtípust is ellenőrizni.
 
-### 15.2. ASCII – hét bit és 128 lehetséges érték
+### III.1.2. ASCII – hét bit és 128 lehetséges érték
 
 Az ASCII hét biten ábrázol egy kódértéket. Minden bit kétféle állapotú lehet, így 2⁷ = 128 különböző érték adódik, 0-tól 127-ig. Nyolcbites bájtokban tárolva a legmagasabb helyi értékű bit nulla.
 
@@ -40,7 +40,7 @@ A 0–31 közötti értékek és a 127 vezérlőkódok. A 32–126 tartományban
 
 Az ASCII-ban az `o` kódja `6F`. Az ó, ö és ő betűkhöz nincs külön kód. Az ékezetek elhagyása információvesztéssel jár. A „kor” és a „kór” így azonos alakúvá válik.
 
-### 15.3. ISO-8859-2 – a közép-európai Latin-2
+### III.1.3. ISO-8859-2 – a közép-európai Latin-2
 
 Egy teljes bájt 256 különböző értéket vehet fel. Az ISO-8859-2 az ASCII nyomtatható karaktereit a megszokott helyükön őrzi meg, a `A0–FF` tartományban pedig további jeleket és közép-európai betűket helyez el. Minden ábrázolható karakter egy bájt hosszú.
 
@@ -62,7 +62,7 @@ A Windows-1250 szintén közép-európai egybájtos kódolás. Az ő és az ű h
 
 Forrás a [Unicode Consortium Latin-2 megfeleltetési táblázata](https://www.unicode.org/Public/MAPPINGS/ISO8859/8859-2.TXT).
 
-### 15.4. Unicode – karakterek, kódpontok és kódegységek
+### III.1.4. Unicode – karakterek, kódpontok és kódegységek
 
 Egy magyar és görög szöveget, matematikai jeleket és hangjegyeket tartalmazó dokumentumhoz a 256 lehetséges bájtérték kevés. A Unicode közös számozást és a karakterek feldolgozásához szükséges tulajdonságokat határoz meg.
 
@@ -82,7 +82,7 @@ A **kódegység** egy adott kódolási forma alapegysége. UTF-8 esetén 8 bites
 
 A tárolási mérettől külön kérdés, hány jelet érzékel az olvasó. Egy alapbetű és egy hozzá kapcsolódó ékezet együtt is alkothat egyetlen látható egységet.
 
-### 15.5. UTF-8 – a bájtsorozat felépítése
+### III.1.5. UTF-8 – a bájtsorozat felépítése
 
 Az UTF-8 egy skalárértéket egy, kettő, három vagy négy bájton tárol. Az első bájt eleje jelzi a sorozat hosszát, minden folytatóbájt `10` bitekkel kezdődik. A táblázatban az `x` helyekre kerülnek a kódpont bitjei, a legnagyobb helyi értéktől kezdve.
 
@@ -110,7 +110,7 @@ A `C5` önmagában a fájl végén csonka sorozat. A `C5 41` is hibás, mert a m
 
 A megengedett bájttartományokat az [RFC 3629](https://www.rfc-editor.org/rfc/rfc3629) részletezi.
 
-### 15.6. UTF-16 – egy vagy két 16 bites kódegység
+### III.1.6. UTF-16 – egy vagy két 16 bites kódegység
 
 Az UTF-16 az alap többnyelvű sík skalárértékeit egyetlen 16 bites kódegységben tárolja. Az ő kódegysége `0151`. A kiegészítő síkokhoz két egymást követő kódegység kell. Ezek együtt alkotják a **helyettesítő párt** (*surrogate pair*).
 
@@ -138,7 +138,7 @@ Az első kódegység a `D800–DBFF`, a második a `DC00–DFFF` tartományból 
 
 Egy magára maradt `D83D` hibás UTF-16 szöveget eredményez. Ha egy szerkesztő pontosan két kódegység között vágja el a párt, mindkét szövegrész megsérülhet.
 
-### 15.7. Bájtsorrend és BOM
+### III.1.7. Bájtsorrend és BOM
 
 Egy 16 bites kódegység két bájtból áll. Az `0151` kódegység nagyobb helyi értékű bájtja `01`, a kisebb `51`. A mentéskor el kell dönteni, melyik kerüljön a fájl elejéhez közelebb.
 
@@ -167,7 +167,7 @@ UTF-8-ban az alapegység egyetlen bájt, így a BOM itt csak a kódolás felisme
 
 További magyarázat a [Unicode Consortium összefoglalójában](https://www.unicode.org/faq/utf_bom.html).
 
-### 15.8. Hány karakterből áll egy szöveg?
+### III.1.8. Hány karakterből áll egy szöveg?
 
 Az ő kétféleképpen is előállítható. Az egyik változat egyetlen `U+0151` kódpont. A másikban az `U+006F` kis o után az `U+030B` kombináló kettős éles ékezet következik. A két sorozat kanonikusan egyenértékű, bár a tárolt számok eltérnek.
 
@@ -198,7 +198,7 @@ A JavaScript `length` UTF-16-kódegységeket számol. A szétterítés kódponto
 
 Forrás a [Unicode normalizálási szabványa](https://www.unicode.org/reports/tr15/).
 
-### 15.9. Sorvégek, tabulátorok és láthatatlan bájtok
+### III.1.9. Sorvégek, tabulátorok és láthatatlan bájtok
 
 A képernyőn ugyanúgy nézhet ki két fájl, amelyekben az egyik sor végén egy, a másikban két vezérlőkarakter áll. A CR eredeti szerepe az írófej visszavitele volt a sor elejére, az LF pedig a következő sorra léptetett.
 
@@ -223,7 +223,7 @@ A két döntés független. Egy UTF-8-fájl tartalmazhat CRLF sorvégeket, és e
 
 Egy tabulátor a következő tabulátorpozícióra léptet. A megjelenített hézag az aktuális oszloptól és a szerkesztő beállításától függ. A tabulátor szóközökre cserélése ezért egy táblázatos adatfájl mezőhatárait is eltüntetheti.
 
-### 15.10. Hibás dekódolás és adatmentés
+### III.1.10. Hibás dekódolás és adatmentés
 
 A `C5 91` bájtpár UTF-8 szerint ő. Ha egy szerkesztő Windows-1252 szerint olvassa be, az első bájt Å, a második bal oldali egyszeres idézőjel lesz. A képernyőn így „Å‘” jelenik meg. A fájl eredeti bájtjai ekkor még sértetlenek lehetnek.
 
@@ -240,7 +240,7 @@ A javítást érdemes érintetlen másolatról kezdeni. Az új kódolással ment
 
 A kódolás felismerésének vannak elvi határai. Az `41 42 43` bájtsor ASCII, Latin-2 és UTF-8 szerint egyaránt „ABC”. A bájtok alapján nem dönthető el, melyik beállítást választotta a fájl készítője.
 
-### 15.11. Öt mintafájl összehasonlítása
+### III.1.11. Öt mintafájl összehasonlítása
 
 A mellékelt fájlok egyetlen szóközt tartalmaznak a két szó között. A végükön nincs sorlezárás. A négy ékezetes változatban a betűk előre összeállított alakban szerepelnek. Az ASCII-mintához az ékezeteket elhagytuk.
 
@@ -271,4 +271,4 @@ C3 81 72 76 C3 AD 7A 74 C5 B1 72 C5 91 20
 74 C3 BC 6B C3 B6 72 66 C3 BA 72 C3 B3 67 C3 A9 70
 ```
 
-[14. Shellszkriptek](14-szkriptek.md) · [Tartalomjegyzék](jegyzet.md) · [16. Formázott szöveg](16-formazott-szoveg.md)
+[II.9. Shellszkriptek](14-szkriptek.md) · [Tartalomjegyzék](jegyzet.md) · [III.2. Formázott szöveg](16-formazott-szoveg.md)

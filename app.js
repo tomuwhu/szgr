@@ -38,7 +38,7 @@ function catalog(md) {
   let group, parent;
   for (const line of md.split(/\r?\n/)) {
     if (line.startsWith('## ')) {
-      group = {name:line.slice(3), items:[]};
+      group = {name:line.slice(3), id:'temakor-'+(groups.length+1), items:[]};
       groups.push(group);
       continue;
     }
@@ -49,13 +49,15 @@ function catalog(md) {
     const item = {title,path,file:path.split('#')[0],refs,children:[],group};
     pages.push(item);
     if (line.startsWith('-')) {
-      item.num = group.name.split('.')[0]+'.'+(group.items.length+1);
-      item.title = title.replace(/^\d+\. /,'');
+      item.num = title.match(/^([IVX]+\.\d+)\. /)?.[1] || group.name.split('.')[0]+'.'+(group.items.length+1);
+      item.title = title.replace(/^(?:[IVX]+\.)?\d+\. /,'');
       parent = item;
       chapters.push(item);
       group.items.push(item);
     } else {
       item.parent = parent;
+      const suffix = title.match(/^(?:[IVX]+\.)?\d+(-\d+)\./)?.[1];
+      if (suffix) item.legacy = parent.file.slice(0,2)+suffix;
       parent.children.push(item);
     }
   }
@@ -71,11 +73,19 @@ function sidebar() {
   nav.replaceChildren();
   for (const g of groups) {
     const box = element('details',nav);
-    element('summary',box,g.name);
+    const summary = element('summary',box,g.name);
+    summary.onclick = event => {
+      event.preventDefault();
+      const opening = !box.open;
+      for (const other of nav.querySelectorAll('details')) other.open = opening && other===box;
+      if (!opening) return;
+      const section = document.getElementById(g.id);
+      if (section) section.scrollIntoView({block:'start'});
+    };
     for (const item of g.items) {
       for (const p of q ? [item,...item.children] : [item]) {
         const name = p.num ? p.num+'. '+p.title : p.title;
-        if (!fold(name).includes(q)) continue;
+        if (!fold(name).includes(q) && !p.legacy?.includes(q)) continue;
         const a = link(box,name,route(p.path));
         if (p === current || (!q && p === current?.parent)) {
           box.open = true;
@@ -84,8 +94,9 @@ function sidebar() {
       }
     }
     if (!box.querySelector('a')) box.remove();
-    if (q || (!current && g === groups[0])) box.open = true;
+    if (!q && !current && g === groups[0]) box.open = true;
   }
+  if (q && !nav.querySelector('details[open]') && nav.firstElementChild) nav.firstElementChild.open = true;
   for (const section of $('#supplements').content.querySelectorAll('section')) {
     const title = section.querySelector('h2').textContent;
     if (!fold(title).includes(q)) continue;
@@ -102,6 +113,7 @@ function home() {
   $('#stats').textContent = groups.length+' témakör  ·  '+chapters.length+' fejezet  ·  '+(pages.length-chapters.length)+' kiegészítő anyag';
   for (const group of groups) {
     const section = element('section',main);
+    section.id = group.id;
     element('h2',section,group.name);
     for (const item of group.items) {
       const unit = element('div',section,'','unit');
@@ -212,15 +224,6 @@ function article(md,file) {
   const body = element('article',main);
   // Csak a projekt saját Markdown-fájljai kerülnek ide.
   body.innerHTML = marked.parse(md);
-  if (current?.num) {
-    // A webes címsorok számozása független a fájlok eredeti sorszámától.
-    const old = Number(file.slice(0,2));
-    const prefix = new RegExp('^0?'+old+'(?=[.])');
-    for (const heading of body.querySelectorAll('h1,h2,h3,h4,h5,h6')) {
-      const first = heading.firstChild;
-      if (first?.nodeType===Node.TEXT_NODE) first.data = first.data.replace(prefix,current.num);
-    }
-  }
   for (const a of body.querySelectorAll('a[href]')) a.href = target(a.getAttribute('href'),file);
   for (const img of body.querySelectorAll('[src]')) img.src = new URL(img.getAttribute('src'),new URL(file,root));
   extras(main,current);
@@ -276,6 +279,13 @@ async function init() {
   marked.use({extensions:[math(true),math(false)]});
   catalog(await read('jegyzet.md'));
   search.oninput = sidebar;
+  $('#tananyag').onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    search.value = '';
+    if (location.hash === '#/') show();
+    else location.hash = '#/';
+  };
   $('#menu').onclick = () => menu(!$('#side').classList.contains('open'));
   document.addEventListener('keydown',e=>{if(e.key==='Escape') menu(false)});
   document.addEventListener('click',e=>{

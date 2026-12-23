@@ -1,4 +1,4 @@
-# 03-08. Beviteli és kiviteli perifériák
+# I.3-08. Beviteli és kiviteli perifériák
 
 ### 1. Mennyi idő alatt jelenik meg egy leütött betű?
 

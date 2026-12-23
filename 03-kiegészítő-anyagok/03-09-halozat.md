@@ -1,4 +1,4 @@
-# 03-09. Hálózati eszközök és az adat útja
+# I.3-09. Hálózati eszközök és az adat útja
 
 ### 1. Miért az átjáró kapja a szervernek címzett adatot?
 

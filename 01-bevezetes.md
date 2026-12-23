@@ -1,10 +1,10 @@
-# 1. Bevezetés az informatikába – alapfogalmak
+# I.1. Bevezetés az informatikába – alapfogalmak
 
-## 1.1. Jel, adat, információ
+## I.1.1. Jel, adat, információ
 
-[01. Fogalmak – BSc–MSc alapozó](01-kiegészítő-anyagok/01-fogalmak.md) · [43 oldalas PDF](01-kiegészítő-anyagok/01-fogalmak.pdf) · [Fogalommutató](01-kiegészítő-anyagok/01-fogalmak.md#f40)
+[I.1-00. Fogalmak – BSc–MSc alapozó](01-kiegészítő-anyagok/01-fogalmak.md) · [43 oldalas PDF](01-kiegészítő-anyagok/01-fogalmak.pdf) · [Fogalommutató](01-kiegészítő-anyagok/01-fogalmak.md#f40)
 
-### 1.1.1. Mit tudunk meg egy számból?
+### I.1.1.1. Mit tudunk meg egy számból?
 
 Egy laboratórium számítógépén megnyitunk egy fájlt. Az első sorban egyetlen szám áll, **84**. Meg tudjuk mondani, hogy páros, osztható héttel, és nagyobb nyolcvannál. Azt viszont, hogy kell-e szólnunk a labor vezetőjének, egyelőre nem tudjuk eldönteni.
 
@@ -24,7 +24,7 @@ Ezek ugyanannak a folyamatnak különböző nézőpontjai. Amikor a számítóg�
 
 **Gondoljuk végig!** A déli mérés alapján kijelenthetjük-e, hogy a hűtő egész délelőtt túl meleg volt? Egyetlen időpontról van adatunk. A korábbi állapotok megismeréséhez további mérésekre lenne szükség.
 
-### 1.1.2. A jel és fizikai hordozója
+### I.1.1.2. A jel és fizikai hordozója
 
 Ha valaki az ablakból egy lámpával üzen, a fény eljut a megfigyelőhöz. A megfigyelő mérheti a fény erősségét, figyelheti a színét, vagy számolhatja a felvillanásokat. Hogy melyik tulajdonság hordozza az üzenetet, azt a két fél megállapodása dönti el. Ha két rövid villanás jelenti azt, hogy „indulhatunk”, akkor egy erősebb izzóval is elküldhetjük ugyanazt az üzenetet.
 
@@ -50,7 +50,7 @@ $$
 
 A két állandót az érzékelő leírásából vagy ismert hőmérsékleteken végzett összehasonlító mérésekből kaphatjuk meg. Más típusú érzékelő esetén ugyanahhoz a feszültséghez más hőmérséklet tartozhat. Ezért a műszer cseréjekor a feldolgozóprogram beállításait is ellenőrizni kell.
 
-### 1.1.3. Folytonos és diszkrét jelek
+### I.1.1.3. Folytonos és diszkrét jelek
 
 Képzeljünk el egy tollat, amely lassan mozgó papírszalagra rajzolja a hőmérséklet alakulását. A görbén elvileg bármelyik időponthoz kereshetünk értéket. Ha percenként leolvassuk a görbét, és az eredményeket egy füzetbe írjuk, a füzetben már csak meghatározott időpontok szerepelnek. Ettől független kérdés, hogy a leolvasott számokat egész fokra vagy tizedfokra kerekítjük-e.
 
@@ -71,7 +71,7 @@ Az **analóg** ábrázolásban egy folytonosan változtatható mennyiség képvi
 
 Hogyan lehet egy folytonosan változó feszültséggel kétféle értéket közölni? A vevő például az alacsony feszültségek egy tartományát 0-nak, a magasakét 1-nek tekinti. Így két kissé eltérő feszültség ugyanazt a számjegyet képviselheti. A köztes tartományban a vevő döntése bizonytalanná válhat.
 
-### 1.1.4. Mintavétel – milyen gyakran mérjünk?
+### I.1.1.4. Mintavétel – milyen gyakran mérjünk?
 
 A hűtő adatrögzítője 12:00-kor és 12:10-kor egyaránt 6 °C-ot mutatott. Valaki 12:02-kor kinyitotta az ajtót, majd három perc múlva becsukta. Ha a hőmérséklet 12:10-re visszaállt, a két adatból sem az ajtónyitást, sem az esetleges felmelegedést nem tudjuk kimutatni.
 
@@ -95,7 +95,7 @@ Például 4 kHz-ig terjedő hangjelhez a 10 kHz-es mintavétel megfelel ennek a 
 
 **Tervezési kérdés.** Ha minden legalább kétperces ajtónyitást észlelni szeretnénk, az ajtó kapcsolójának percenkénti leolvasása elegendő lehet. A levegő hőmérséklete viszont késve változhat. Az érzékelő kiválasztása éppúgy része a feladatnak, mint a mérési időköz megadása.
 
-### 1.1.5. Kvantálás – mit jelent egy mérési lépcső?
+### I.1.1.5. Kvantálás – mit jelent egy mérési lépcső?
 
 A mintavétel után még nyitott kérdés, hogyan írjuk le egyetlen minta értékét véges számú számjeggyel. Tegyük fel, hogy egy egyszerű műszer csak nyolcféle kódot képes kiadni. A 0 °C-tól 8 °C-ig terjedő mérési tartományt nyolc egyforma széles részre osztjuk. Az egyes részekbe eső értékeket közös kóddal jelöljük. Ezt a műveletet **kvantálásnak** nevezzük.
 
@@ -115,7 +115,7 @@ Itt $x$ a bemenet, $\hat{x}$ a kódból visszaállított érték. A képlet a m�
 
 **Mi történne a bevezetőben mért 8,4 °C-kal?** Ez az érték kívül esik a példaműszer tartományán. Ha a műszer minden túl nagy értékhez a 111 kódot rendeli, a kijelzett érték 7,5 °C marad. A 8 °C feletti riasztás így sohasem szólalna meg. A megoldás lehet szélesebb mérési tartomány vagy a túlcsordulás külön jelzése.
 
-### 1.1.6. Bit, bájt és kódolás
+### I.1.1.6. Bit, bájt és kódolás
 
 Egy **bit** egyetlen kétértékű számjegy. Két bit esetén az első helyen két lehetőségünk van, mindkettőhöz kétféle második számjegyet választhatunk. Így kapjuk a 00, 01, 10 és 11 sorozatokat. Minden újabb hely megkétszerezi a lehetőségek számát. Nyolc bitet egy **bájtnak** nevezünk, ennek jele B.
 
@@ -139,7 +139,7 @@ $$
 
 Egy bájt 256 különböző mintát vehet fel. Előjel nélküli egészként a legkisebb érték 0, a legnagyobb 255, hiszen a nulla is elfoglal egy kódot. Ha a program az ábrán látható bájtot hűtőazonosítóként olvassa, a 22-es berendezést választja ki. Tizedfokban tárolt hőmérsékletként ugyanez a bájt 2,2 °C-ot jelent.
 
-### 1.1.7. Az adat értelmezése és minősége
+### I.1.1.7. Az adat értelmezése és minősége
 
 Az **adat** egy megfigyelés, tény vagy fogalom rögzített, meghatározott szabályok szerint értelmezhető ábrázolása. Lehet szám, szöveg, kép vagy akár egyetlen igen–nem válasz. A táblázat egy sora egy összetartozó adategyüttest, más néven rekordot alkot. Az egyes oszlopok a rekord mezőinek felelnek meg.
 
@@ -169,7 +169,7 @@ Ha a hibás mérés helyére nullát írnánk, az eredmény $246/40=6{,}15$ °C 
 
 A hibátlanul kitöltött táblázat is félrevezethet, ha az érzékelőt a hűtőn kívül felejtették. Az adatok ellenőrzéséhez ezért a keletkezésük körülményeit is ismernünk kell.
 
-### 1.1.8. Adatátvitel és hibafelismerés
+### I.1.1.8. Adatátvitel és hibafelismerés
 
 A hűtő vezérlője egy másik helyiségben működő számítógépnek továbbítja a méréseket. Az **adó** a bitsorozathoz fizikai jelet rendel. A jel az átviteli **csatornán** halad keresztül. A **vevő** a hozzá érkező jelből megpróbálja visszaállítani az elküldött bitsorozatot. A csatorna lehet rézvezeték, optikai szál vagy rádióhullámokat közvetítő tér.
 
@@ -191,7 +191,7 @@ Minden egyes bit átfordulása megváltoztatja az egyesek számának párosság�
 
 A pluszbit **redundanciát** jelent. Értéke az adatból kiszámítható, így az eredeti négy bit ismeretében már előre tudjuk, mi lesz az ötödik. Éppen ez a kötöttség teszi lehetővé az ellenőrzést. A példában négy helyett öt bitet küldünk, így az átvitt adatmennyiség 25%-kal nő.
 
-### 1.1.9. Mennyi információt hordoz egy üzenet?
+### I.1.1.9. Mennyi információt hordoz egy üzenet?
 
 Nyolc azonos hűtő közül pontosan egy jelez hibát. A berendezéseket A-tól H-ig betűztük, és mindegyiket egyformán valószínű hibaforrásnak tartjuk. Egy kollégánk látja a kijelzőt, de csak igennel vagy nemmel válaszolhat. Hány kérdéssel tudjuk biztosan azonosítani a hibás hűtőt?
 
@@ -217,7 +217,7 @@ $$
 
 Ha a hűtő 0,99 valószínűséggel rendben működik, és 0,01 valószínűséggel hibás, az entrópia körülbelül 0,081 bit állapotjelzésenként. Ettől még egy egyszerű napló minden állapothoz egy teljes bitet foglalhat. Az entrópia a bizonytalanságot méri. Egy riasztás gyakorlati jelentőségét az dönti el, milyen következményei vannak a hibának.
 
-### 1.1.10. Összefoglaló példa és önellenőrzés
+### I.1.1.10. Összefoglaló példa és önellenőrzés
 
 **Egy napi mérési napló mérete.** Egy épületben 22 hűtő működik. Mindegyik percenként egyszer küld adatot. Egy rekordban az azonosító 1 bájtot, az időpont 4 bájtot, a hőmérséklet 2 bájtot, az állapotjelző 1 bájtot foglal el. A rekordokat egymás után tároljuk, fejléc, kitöltés és tömörítés nélkül.
 
@@ -246,26 +246,26 @@ A kilobájt és a kibibájt eltérő egység. Mivel $1\,\mathrm{kB}=1000\,\mathr
 4. $13=8+4+1$, így a kód 01101. A három egyes mellé még egy kell, tehát a továbbított sorozat 011011.
 5. $-\log_2(1/16)=4$ bit. A két állapot jelöléséhez egy bit elegendő. A két szám más kérdésre válaszol. Az első a közlés meglepetésértékét, a második a kód hosszát adja meg.
 
-> **Kutatási szintű kiegészítés az 1.1. alfejezethez** · [Az információ fizikája](01-kiegészítő-anyagok/01-01-informacio-es-fizika.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-01-informacio-es-fizika.pdf)
+> **Kutatási szintű kiegészítés az I.1.1. alfejezethez** · [Az információ fizikája](01-kiegészítő-anyagok/01-01-informacio-es-fizika.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-01-informacio-es-fizika.pdf)
 >
-> **01-02. Bioinformatikai kiegészítés** · [Információ a sejtben](01-kiegészítő-anyagok/01-02-informacio-a-sejtben.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-02-informacio-a-sejtben.pdf)
+> **I.1-02. Bioinformatikai kiegészítés** · [Információ a sejtben](01-kiegészítő-anyagok/01-02-informacio-a-sejtben.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-02-informacio-a-sejtben.pdf)
 >
-> **01-03. Idegtudományi kiegészítés** · [Információ az emberi agyban](01-kiegészítő-anyagok/01-03-informacio-az-agyban.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-03-informacio-az-agyban.pdf)
+> **I.1-03. Idegtudományi kiegészítés** · [Információ az emberi agyban](01-kiegészítő-anyagok/01-03-informacio-az-agyban.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-03-informacio-az-agyban.pdf)
 >
-> **01-04. Mesterséges intelligencia** · [Információ a mesterséges neurális hálózatokban](01-kiegészítő-anyagok/01-04-informacio-a-neuralis-halozatokban.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-04-informacio-a-neuralis-halozatokban.pdf)
+> **I.1-04. Mesterséges intelligencia** · [Információ a mesterséges neurális hálózatokban](01-kiegészítő-anyagok/01-04-informacio-a-neuralis-halozatokban.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-04-informacio-a-neuralis-halozatokban.pdf)
 >
-> **01-05. Kvantuminformatika** · [Információ a kvantumszámítógépben](01-kiegészítő-anyagok/01-05-informacio-a-kvantumszamitogepben.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-05-informacio-a-kvantumszamitogepben.pdf)
+> **I.1-05. Kvantuminformatika** · [Információ a kvantumszámítógépben](01-kiegészítő-anyagok/01-05-informacio-a-kvantumszamitogepben.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-05-informacio-a-kvantumszamitogepben.pdf)
 >
-> **01-06. Asztrofizika** · [Fekete lyukak és információ](01-kiegészítő-anyagok/01-06-fekete-lyukak-es-informacio.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-06-fekete-lyukak-es-informacio.pdf)
+> **I.1-06. Asztrofizika** · [Fekete lyukak és információ](01-kiegészítő-anyagok/01-06-fekete-lyukak-es-informacio.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-06-fekete-lyukak-es-informacio.pdf)
 >
-> **01-07. Alkalmazott informatika** · [CT-képalkotás és inverz problémák](01-kiegészítő-anyagok/01-07-ct-es-inverz-problemak.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-07-ct-es-inverz-problemak.pdf) · [Szimuláció](01-kiegészítő-anyagok/01-07-ct-demo.cjs)
+> **I.1-07. Alkalmazott informatika** · [CT-képalkotás és inverz problémák](01-kiegészítő-anyagok/01-07-ct-es-inverz-problemak.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-07-ct-es-inverz-problemak.pdf) · [Szimuláció](01-kiegészítő-anyagok/01-07-ct-demo.cjs)
 >
-> **01-08. Képtömörítés** · [JPEG és információ](01-kiegészítő-anyagok/01-08-jpeg-es-informacio.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-08-jpeg-es-informacio.pdf) · [JPEG-kódoló](01-kiegészítő-anyagok/01-08-jpeg-demo.cjs)
+> **I.1-08. Képtömörítés** · [JPEG és információ](01-kiegészítő-anyagok/01-08-jpeg-es-informacio.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-08-jpeg-es-informacio.pdf) · [JPEG-kódoló](01-kiegészítő-anyagok/01-08-jpeg-demo.cjs)
 >
-> **01-09. Hangtömörítés** · [MP3 és információ](01-kiegészítő-anyagok/01-09-mp3-es-informacio.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-09-mp3-es-informacio.pdf) · [Hangminták és elemzés](01-kiegészítő-anyagok/01-09-mp3-demo.cjs)
+> **I.1-09. Hangtömörítés** · [MP3 és információ](01-kiegészítő-anyagok/01-09-mp3-es-informacio.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-09-mp3-es-informacio.pdf) · [Hangminták és elemzés](01-kiegészítő-anyagok/01-09-mp3-demo.cjs)
 >
-> **01-10. Videótömörítés** · [H.264 és információ](01-kiegészítő-anyagok/01-10-h264-es-informacio.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-10-h264-es-informacio.pdf) · [Videóminta](01-kiegészítő-anyagok/videok/01-10-p-cabac.mp4) · [Szimuláció](01-kiegészítő-anyagok/01-10-h264-demo.cjs)
+> **I.1-10. Videótömörítés** · [H.264 és információ](01-kiegészítő-anyagok/01-10-h264-es-informacio.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-10-h264-es-informacio.pdf) · [Videóminta](01-kiegészítő-anyagok/videok/01-10-p-cabac.mp4) · [Szimuláció](01-kiegészítő-anyagok/01-10-h264-demo.cjs)
 >
-> **01-11. Veszteségmentes adattömörítés** · [ZIP és információ](01-kiegészítő-anyagok/01-11-zip-es-informacio.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-11-zip-es-informacio.pdf) · [ZIP-író](01-kiegészítő-anyagok/01-11-zip-demo.cjs) · [Minta](01-kiegészítő-anyagok/tomorites/minta.zip)
+> **I.1-11. Veszteségmentes adattömörítés** · [ZIP és információ](01-kiegészítő-anyagok/01-11-zip-es-informacio.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-11-zip-es-informacio.pdf) · [ZIP-író](01-kiegészítő-anyagok/01-11-zip-demo.cjs) · [Minta](01-kiegészítő-anyagok/tomorites/minta.zip)
 >
-> **01-12. Hibajavító kódolás** · [QR és Reed–Solomon](01-kiegészítő-anyagok/01-12-qr-es-hibajavitas.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-12-qr-es-hibajavitas.pdf) · [QR-kódoló és hibajavító](01-kiegészítő-anyagok/01-12-qr-demo.cjs)
+> **I.1-12. Hibajavító kódolás** · [QR és Reed–Solomon](01-kiegészítő-anyagok/01-12-qr-es-hibajavitas.md) · [Nyomtatható változat](01-kiegészítő-anyagok/01-12-qr-es-hibajavitas.pdf) · [QR-kódoló és hibajavító](01-kiegészítő-anyagok/01-12-qr-demo.cjs)
