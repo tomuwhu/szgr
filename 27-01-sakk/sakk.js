@@ -3,7 +3,12 @@ import { Chess } from './vendor/chess.js';
 const $ = s => document.querySelector(s);
 const game = new Chess(), board = $('#board'), cells = new Map();
 const names = {p:'gyalog',r:'bástya',b:'futó',n:'huszár',q:'vezér',k:'király'};
-const icons = {p:'♟',r:'♜',b:'♝',n:'♞',q:'♛',k:'♚'};
+// Az iOS a fekete gyalog karakterét a CSS-színt felülíró emojiként is kirajzolhatja.
+const pawn = document.createElementNS('http://www.w3.org/2000/svg','svg');
+pawn.setAttribute('viewBox','0 0 48 48');
+pawn.setAttribute('aria-hidden','true');
+pawn.innerHTML = '<path fill="currentColor" stroke="#172c30" stroke-width="1.7" stroke-linejoin="round" d="M19 18a8 8 0 1 1 10 0q6 2 6 8H13q0-6 6-8ZM17 26h14q0 7 8 11v5H9v-5q8-4 8-11ZM9 37h30"/>';
+const icons = {r:'♜',b:'♝',n:'♞',q:'♛',k:'♚'};
 let engine, ready=false, selected='', hover='', drag, legal=[], ranked=[], lines=[];
 const own = sq => sq && game.get(sq)?.color === 'w';
 const square = el => el?.closest('[data-square]')?.dataset.square || '';
@@ -27,7 +32,8 @@ function draw() {
   for (const [sq,cell] of cells) {
     const piece=game.get(sq), icon=cell.querySelector('span');
     icon.className='glyph'+(piece?.color==='w'?' white':'');
-    icon.textContent=piece?icons[piece.type]:'';
+    if (piece?.type==='p') icon.replaceChildren(pawn.cloneNode(true));
+    else icon.textContent=piece?icons[piece.type]:'';
     cell.classList.toggle('last',sq===last?.from || sq===last?.to);
     cell.classList.toggle('check',piece?.type==='k' && piece.color===game.turn() && game.isCheck());
     cell.setAttribute('aria-label',sq+(piece?(piece.color==='w'?' világos ':' sötét ')+names[piece.type]:''));

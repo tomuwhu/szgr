@@ -17,6 +17,7 @@ button{border:none;cursor:pointer;color:inherit;font:inherit}
 #board .check{background:#ef8974}
 #board button:focus-visible{outline:3px solid #2328ba;outline-offset:-4px}
 .glyph{position:absolute;inset:0;display:grid;place-items:center;font:10cqw/1 "Segoe UI Symbol","DejaVu Sans",serif;color:#172c30;pointer-events:none}
+.glyph svg{width:1em;height:1em;display:block;pointer-events:none}
 .white{color:#fffdf6;-webkit-text-stroke:.025em #182f32;filter:drop-shadow(0 2px 0 #182f32)}
 .ghost{position:fixed;inset:auto;z-index:3;transform:translate(-50%,-50%)}
 #board b{position:absolute;font:bold 1.9cqw system-ui;color:#264e43;left:4%;top:1%}
