@@ -18,6 +18,16 @@ label{border:1px solid #b9c9cd;padding:10px 12px;border-radius:9px;color:var(--m
 label:focus-within{outline:2px solid var(--teal)}
 input{font:inherit;font-size:15px;min-width:0;width:100%;border:0;outline:none}
 nav{overflow:auto;scrollbar-width:thin;padding-right:6px;font-size:14px}
+#results{overflow:auto;scrollbar-width:thin;font-size:14px;overflow-wrap:anywhere}
+#status{color:var(--muted);padding:6px 4px}
+#matches h3{margin:12px 0 3px;font-size:15px}
+#matches a{display:block;text-decoration:none;padding:10px 6px;border-bottom:1px solid var(--line)}
+#matches a:hover,#matches [aria-current]{background:var(--mint)}
+#matches span{display:block;color:var(--ink);margin-top:5px}
+#matches .context{color:var(--muted);font-size:13px;margin-top:3px}
+#matches button{font:inherit;color:var(--teal);background:none;border:1px solid var(--line);border-radius:8px;cursor:pointer;margin:8px 0;padding:7px;width:100%}
+mark.hit{background:#ffdf80;color:#142e43;border-radius:3px;scroll-margin-block:110px}
+article .math-hit{outline:2px solid #e5a80c;background:#fff2c7}
 summary{cursor:pointer;color:var(--teal);font-weight:650;padding:9px 0}
 nav summary{color:var(--ink);font-size:15px}
 nav details{border-bottom:1px solid var(--line);padding:5px 0}
