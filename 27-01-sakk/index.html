@@ -4,16 +4,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>V.4-01 · Sakkműhely</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="sakk.css?v=3">
+<link rel="stylesheet" href="sakk.css?v=4">
 <main>
 <header><a href="../27-01-sakk.pdf">← V.4-01 · Magyarázat</a><span>STOCKFISH 19 LITE</span></header>
+<div class="toolbar">
 <h1>Sakkműhely</h1>
+<div class="settings">
+<label>Színem
+<select id="side"><option value="w">Világos</option><option value="b">Sötét</option></select>
+</label>
+<label>Gép erőssége <output id="level" for="skill">20 / 20</output>
+<input type="range" min="0" max="20" value="20" step="1" id="skill">
+</label>
+</div>
+</div>
 <div class="layout">
 <div id="board" aria-label="Sakktábla"></div>
 <aside>
-<small>VILÁGOS · TE &nbsp; / &nbsp; SÖTÉT · GÉP</small>
+<small id="players"></small>
 <h2 role="status">A motor indul…</h2>
-<p>Mutass egy világos bábura, majd húzd a célmezőre, vagy kattints a két mezőre.</p>
+<p>Mutass egy saját bábura, majd húzd a célmezőre, vagy kattints a két mezőre.</p>
 <div class="key"><i></i>Szabályos lépés</div>
 <div class="key"><i class="gold"></i>A bábu legjobb lépése</div>
 <div class="analysis"><small>A KIVÁLASZTOTT BÁBU</small><strong id="piece">—</strong>
@@ -27,5 +37,5 @@
 <p class="credits"><a href="https://github.com/nmrugg/stockfish.js">Stockfish.js 19</a> · <a href="vendor/Copying.txt">GPLv3</a> · <a href="vendor/LICENSE">chess.js 1.4.0 · BSD</a></p>
 </main>
 <dialog><h2>Gyalogátváltozás</h2><form method="dialog"><button value="q">Vezér</button><button value="r">Bástya</button><button value="b">Futó</button><button value="n">Huszár</button></form></dialog>
-<script type="module" src="sakk.js?v=3"></script>
+<script type="module" src="sakk.js?v=4"></script>
 </html>

@@ -26,21 +26,29 @@ for (const button of document.querySelectorAll('dialog button')) {
   button.prepend(icons[button.value].cloneNode(true));
 }
 let engine, ready=false, selected='', hover='', drag, legal=[], ranked=[], lines=[];
-const own = sq => sq && game.get(sq)?.color === 'w';
+let player=$('#side').value;
+const humanTurn = () => game.turn()===player;
+const own = sq => sq && game.get(sq)?.color === player;
 const square = el => el?.closest('[data-square]')?.dataset.square || '';
 const coord = m => m.from+m.to+(m.promotion || '');
 const pretty = m => m ? m.slice(0,2)+' → '+m.slice(2,4)+(m[4]?' · '+names[m[4]]:'') : '—';
 
-for (let i=0;i<64;i++) {
-  const sq = 'abcdefgh'[i%8]+(8-Math.floor(i/8));
-  const cell = document.createElement('button');
-  cell.dataset.square = sq;
-  cell.classList.toggle('dark', (i%8+Math.floor(i/8))%2===1);
-  if (i%8===0) cell.innerHTML='<b>'+sq[1]+'</b>';
-  if (i>=56) cell.innerHTML+='<b class="file">'+sq[0]+'</b>';
-  cell.append(document.createElement('span'));
-  board.append(cell);
-  cells.set(sq,cell);
+function orientBoard(){
+  $('#players').textContent=player==='w'?'VILÁGOS · TE  /  SÖTÉT · GÉP':'SÖTÉT · TE  /  VILÁGOS · GÉP';
+  cells.clear();
+  board.replaceChildren();
+  for (let i=0;i<64;i++) {
+    const index=player==='w'?i:63-i;
+    const sq = 'abcdefgh'[index%8]+(8-Math.floor(index/8));
+    const cell = document.createElement('button');
+    cell.dataset.square = sq;
+    cell.classList.toggle('dark', (i%8+Math.floor(i/8))%2===1);
+    if (i%8===0) cell.innerHTML='<b>'+sq[1]+'</b>';
+    if (i>=56) cell.innerHTML+='<b class="file">'+sq[0]+'</b>';
+    cell.append(document.createElement('span'));
+    board.append(cell);
+    cells.set(sq,cell);
+  }
 }
 
 function draw() {
@@ -62,7 +70,7 @@ function draw() {
     list.append(row);
   }
   list.scrollTop=list.scrollHeight;
-  $('#back').disabled=!moves.length;
+  $('#back').disabled=!moves.some(move=>move.color===player);
   highlight();
 }
 function highlight(){
@@ -80,7 +88,7 @@ function highlight(){
   $('#best').textContent=ready?pretty(ranked[0]):'—';
 }
 function finish(){
-  if(game.isCheckmate()) return game.turn()==='w'?'Matt · a gép nyert':'Matt · nyertél!';
+  if(game.isCheckmate()) return humanTurn()?'Matt · a gép nyert':'Matt · nyertél!';
   if(game.isStalemate()) return 'Patt · döntetlen';
   if(game.isThreefoldRepetition()) return 'Háromszori ismétlés · döntetlen';
   if(game.isInsufficientMaterial()) return 'Elégtelen anyag · döntetlen';
@@ -115,11 +123,13 @@ function position(){
   legal=[]; ranked=[];
   draw();
   const end=finish();
-  $('h2').textContent=end || (game.turn()==='w'?'Lépések elemzése…':'A gép gondolkodik…');
+  $('h2').textContent=end || (humanTurn()?'Lépések elemzése…':'A gép gondolkodik…');
   if(end){trace(end);return}
   const history=game.history({verbose:true}).map(coord);
   send('position startpos'+(history.length?' moves '+history.join(' '):''));
-  if(game.turn()==='w') send('go perft 1');
+  // A könnyített játék csak a gép saját lépését érinti.
+  send('setoption name Skill Level value '+(humanTurn()?20:$('#skill').value));
+  if(humanTurn()) send('go perft 1');
   else {
     send('setoption name MultiPV value 1');
     send('go depth 11');
@@ -136,14 +146,14 @@ function receive(line){
     return;
   }
   const pv=line.match(/ multipv (\d+) .*? pv (\S+)/);
-  if(pv && game.turn()==='w'){
+  if(pv && humanTurn()){
     ranked[Number(pv[1])-1]=pv[2];
     if(line.startsWith('info depth 6 ')) trace(line);
   }
   if(!line.startsWith('bestmove ')) return;
   trace(line);
   const move=line.split(' ')[1];
-  if(game.turn()==='b'){
+  if(!humanTurn()){
     game.move(move);
     position();
   } else {
@@ -213,11 +223,29 @@ board.onpointerup=e=>{
 };
 board.onpointercancel=clearDrag;
 board.onclick=e=>{if(e.detail===0)activate(square(e.target))};
-$('#reset').onclick=()=>{game.reset();start()};
+function newGame(){
+  game.reset();
+  orientBoard();
+  start();
+}
+$('#side').onchange=()=>{
+  if(!$('#back').disabled && !game.isGameOver() && !confirm('A színváltás új partit indít. Folytatod?')){
+    $('#side').value=player;
+    return;
+  }
+  player=$('#side').value;
+  newGame();
+};
+function updateSkill(){
+  $('#level').value=$('#skill').value+' / 20';
+}
+$('#skill').oninput=updateSkill;
+$('#reset').onclick=newGame;
 $('#back').onclick=()=>{
   game.undo();
-  if(game.turn()==='b')game.undo();
+  if(!humanTurn())game.undo();
   start();
 };
-start();
+updateSkill();
+newGame();
 

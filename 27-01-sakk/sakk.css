@@ -49,5 +49,11 @@ dialog form button{padding:8px 3px}
 button:disabled{opacity:.5;cursor:default}
 details{margin-top:22px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .credits{font-size:13px}
+.toolbar,.settings{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.settings label{font-size:14px;font-weight:600}
+.settings select,.settings input{display:block;width:100%;margin:4px 0 0;height:36px;font:inherit;cursor:pointer;accent-color:#135748}
+.settings select{background:white;border:1px solid #90aba2;border-radius:7px;padding:0 12px;color:inherit}
+.settings output{display:inline-block;min-width:60px;text-align:right;font-variant-numeric:tabular-nums;color:#135748}
+@media(max-width:720px){.toolbar{display:block}.settings{margin-bottom:14px;gap:12px}.settings label:last-child{flex:1;max-width:260px}.settings output{float:right}}
 @media(max-width:850px){.layout{grid-template-columns:1fr;gap:16px}main{max-width:620px;margin-top:12px}aside{padding:16px}header span{font-size:9px}h1{margin:10px 0}}
 
