@@ -86,9 +86,10 @@ function sidebar() {
     if (!box.querySelector('a')) box.remove();
     if (q || (!current && g === groups[0])) box.open = true;
   }
-  const title = $('#supplements').content.querySelector('h2').textContent;
-  if (fold(title).includes(q)) {
-    const jump = link(nav,title,'#/#kiegeszitok');
+  for (const section of $('#supplements').content.querySelectorAll('section')) {
+    const title = section.querySelector('h2').textContent;
+    if (!fold(title).includes(q)) continue;
+    const jump = link(nav,title,'#/#'+section.id);
     jump.className = 'supplement-link';
     if (location.hash === jump.hash) jump.setAttribute('aria-current','location');
   }
@@ -112,16 +113,43 @@ function home() {
     }
   }
   main.append($('#supplements').content.cloneNode(true));
-  const index = $('#kiegeszitok');
+  groupedIndex($('#kiegeszitok'), item=>item.children.length, extraRows);
+  groupedIndex($('#laborok'), item=>[item,...item.children].some(p=>projects(p).length), projectRows);
+}
+function groupedIndex(index, include, render) {
   for (const group of groups) {
-    const parents = group.items.filter(item=>item.children.length);
+    const parents = group.items.filter(include);
     if (!parents.length) continue;
     element('h3',index,group.name);
     for (const item of parents) {
       const block = element('div',index,'','supplement-group');
       link(element('h4',block),item.num+'. '+item.title,route(item.path));
-      extraRows(block,item);
+      render(block,item);
     }
+  }
+}
+function projects(page) {
+  return page.refs.filter(([,label,path]) =>
+    /\.(html?|zip|cjs|js|c|asm|sh|cmd|ps1)(?:[?#]|$)/i.test(path) ||
+    /szimulátor|forráskód/i.test(label)
+  ).filter(([,label])=>label!=='Utasításkészlet');
+}
+function projectRows(block,item) {
+  for (const page of [item,...item.children]) {
+    const refs = projects(page);
+    if (!refs.length) continue;
+    const row = element('div',block,'','extra');
+    if (page !== item) link(row,page.title,route(page.path));
+    const bar = element('div',row,'','links');
+    for (const [,label,path] of refs) {
+      const source = /\.(cjs|js|c|asm|sh|cmd|ps1)$/i.exec(path);
+      const download = source || path.endsWith('.zip');
+      const text = source ? label+' (.'+source[1]+')' : label;
+      const a = link(bar,(download?'↓ ':'')+text,target(path,'jegyzet.md'));
+      if (download) a.download = '';
+      if (/\.html?$/i.test(path) || label==='Szimulátor') a.className='launch';
+    }
+    if (page.file==='26-internetes-rendszerek.md') element('small',row,'Helyi Node.js-szerver szükséges');
   }
 }
 function extras(node,item) {
@@ -225,7 +253,7 @@ async function init() {
   document.addEventListener('click',e=>{
     if (e.target.closest('a')?.href===location.href) {
       menu(false);
-      if (location.hash==='#/#kiegeszitok') $('#kiegeszitok')?.scrollIntoView();
+      if (location.hash.startsWith('#/#')) document.getElementById(location.hash.slice(3))?.scrollIntoView();
     }
   });
   window.addEventListener('hashchange',show);

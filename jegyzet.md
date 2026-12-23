@@ -21,7 +21,7 @@
   - [02-02. Egy teljes összeadó, két számértelmezés](02-kiegészítő-anyagok/02-02-osszeado.md) · [PDF](02-kiegészítő-anyagok/02-02-osszeado.pdf) · [Bitlabor](02-kiegészítő-anyagok/02-02-osszeado.html) · [Ellenőrzés](02-kiegészítő-anyagok/02-02-ellenorzes.cjs)
 - [Informatikai eszközök, működésük és jellemzőik](03-eszkozok.md) · [PDF](03-eszkozok.pdf) · [Interaktív képműhely](03-kepmuhely.html)
   - [03-01. Mini assembler – a processzor lépésről lépésre](03-kiegészítő-anyagok/03-01-mini-assembler.md) · [PDF](03-kiegészítő-anyagok/03-01-mini-assembler.pdf) · [Szimulátor](https://gyakg.es6.eu/ass/) · [Utasításkészlet](https://schweigi.github.io/assembler-simulator/instruction-set.html)
-  - [03-02. Eratoszthenész szitája és három további mintaprogram](03-kiegészítő-anyagok/03-02-eratoszthenesz.md) · [PDF](03-kiegészítő-anyagok/03-02-eratoszthenesz.pdf) · [Szita forráskódja](03-kiegészítő-anyagok/03-02-szita.asm)
+  - [03-02. Eratoszthenész szitája és három további mintaprogram](03-kiegészítő-anyagok/03-02-eratoszthenesz.md) · [PDF](03-kiegészítő-anyagok/03-02-eratoszthenesz.pdf) · [Szita forráskódja](03-kiegészítő-anyagok/03-02-szita.asm) · [Fibonacci](03-kiegészítő-anyagok/03-02-fibonacci.asm) · [Prímösszeg](03-kiegészítő-anyagok/03-02-primosszeg.asm) · [Bitek](03-kiegészítő-anyagok/03-02-bitek.asm)
   - [03-03. Buborékrendezés, minimumkiválasztás és beszúró rendezés](03-kiegészítő-anyagok/03-03-rendezesek.md) · [PDF](03-kiegészítő-anyagok/03-03-rendezesek.pdf) · [Buborék](03-kiegészítő-anyagok/03-03-buborek.asm) · [Minimum](03-kiegészítő-anyagok/03-03-minimum.asm) · [Beszúrás](03-kiegészítő-anyagok/03-03-beszuras.asm)
   - [03-04. A grafikus processzor működése](03-kiegészítő-anyagok/03-04-gpu.md) · [PDF](03-kiegészítő-anyagok/03-04-gpu.pdf) · [Interaktív GPU-műhely](03-kiegészítő-anyagok/03-04-labor.html)
   - [03-05. Memóriahierarchia, RAM és cache](03-kiegészítő-anyagok/03-05-memoria.md) · [PDF](03-kiegészítő-anyagok/03-05-memoria.pdf) · [Interaktív memórialabor](03-kiegészítő-anyagok/03-05-labor.html)
@@ -64,7 +64,7 @@
 ## IV. Böngésző és funkciói
 
 - [20. A böngésző és funkciói – Chrome, Firefox, Edge és Safari beállításai](20-bongeszo.md) · [PDF](20-bongeszo.pdf)
-- [21. A Chrome fejlesztői eszközei – DevTools](21-devtools.md) · [PDF](21-devtools.pdf) · [Mintaprojekt ZIP](21-labor.zip)
+- [21. A Chrome fejlesztői eszközei – DevTools](21-devtools.md) · [PDF](21-devtools.pdf) · [Interaktív képtár](21-labor/index.html) · [Mintaprojekt ZIP](21-labor.zip)
 - [22. HTML-, CSS- és JavaScript-hibakeresés a Chrome DevTools segítségével](22-debug.md) · [PDF](22-debug.pdf) · [Interaktív labor](22-labor/index.html) · [Mintaprojekt ZIP](22-labor.zip)
 - [23. Külső JavaScript-könyvtárak a cdnjs-ről – Chart.js, Vis.js és KaTeX](23-cdnjs.md) · [PDF](23-cdnjs.pdf) · [Interaktív labor](23-labor/index.html) · [Mintaprojekt ZIP](23-labor.zip)
 
@@ -72,5 +72,5 @@
 - [24. Hálózati topológiák és a hálózatok jellemzői](24-halozatok.md) · [PDF](24-halozatok.pdf) · [Interaktív hálózati labor](24-labor.html) · [Ábrák](24-abrak/)
 - [25. Számítógép-hálózati protokollok – TCP/IP, DNS, HTTP, SSH, FTP és levelezés](25-protokollok.md) · [PDF](25-protokollok.pdf)
 - [26. Internetes rendszerek működése – MVC, fullstack, REST API, AJAX, CORS és JSON](26-internetes-rendszerek.md) · [PDF](26-internetes-rendszerek.pdf) · [Mintaprojekt ZIP](26-labor.zip) · [Forráskód](26-labor/)
-- [27. API-k használata – Chuck Norris, Open Library, PokéAPI, Stockfish, FEN és Bionic](27-api.md) · [PDF](27-api.pdf) · [Interaktív műhely](27-labor/index.html) · [Mintaprojekt ZIP](27-labor.zip)
+- [27. API-k használata – Chuck Norris, Open Library, PokéAPI, Stockfish, FEN és Bionic](27-api.md) · [PDF](27-api.pdf) · [Interaktív műhely](27-labor/index.html) · [Mintaprojekt ZIP](27-labor.zip) · [Bionic-kliens](27-labor/bionic.cjs)
   - [27-01. Sakkprogram a böngészőben – JavaScript és Stockfish](27-01-sakk.md) · [PDF](27-01-sakk.pdf) · [Sakkműhely](27-01-sakk/index.html) · [Mintaprojekt ZIP](27-01-sakk.zip)
